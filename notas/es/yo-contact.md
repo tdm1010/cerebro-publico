@@ -8,4 +8,4 @@ origen: pagina
 
 # Contacto
 
-Por LinkedIn. Siempre me da gusto platicar de IA que resuelve un problema real.
+Por LinkedIn. Siempre me da gusto platicar de IA que resuelve un problema real. Mi trabajo público está en GitHub, como tdm1010.

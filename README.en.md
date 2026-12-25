@@ -1,6 +1,6 @@
 # My public brain
 
-[Español](README.md) · [Open the page](https://tdm1010.github.io)
+[Español](README.md) · [Open the page](https://tdm1010.github.io) · [LinkedIn](https://www.linkedin.com/in/tomas-diaz-mancilla/) · [My GitHub profile](https://github.com/tdm1010)
 
 This is where my personal page answers from: plain-text notes joined by links, three demos with invented data and a small function that talks to Claude.
 

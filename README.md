@@ -1,6 +1,6 @@
 # Mi cerebro público
 
-[English](README.en.md) · [Abrir la página](https://tdm1010.github.io)
+[English](README.en.md) · [Abrir la página](https://tdm1010.github.io) · [LinkedIn](https://www.linkedin.com/in/tomas-diaz-mancilla/) · [Mi perfil de GitHub](https://github.com/tdm1010)
 
 De aquí contesta mi página personal. Son notas de texto unidas por enlaces, tres demos con datos inventados y una función pequeña que habla con Claude.
 
