@@ -1,0 +1,21 @@
+retail/top-productos: 422573 ← La Lumen 13 aparece en 3 colores, que juntos suman 422,573 USD.
+retail/ventas-mes: 70 ← Noviembre es el mejor mes: **1,344,073 USD**, 70 % más que octubre.
+retail/paises: 46 ← **Estados Unidos** concentra **9,721 pedidos**, el 46 % del total.
+retail/vip: 3.7 ← Un cliente **VIP** lleva comprados **4,865 USD** este año, 3.7 veces lo que un cliente estándar.
+retail/vip: 6.6 ← Los 307 VIP son el 6.6 % de los compradores y dejan el 18.8 % de las ventas.
+retail/vip: 18.8 ← Los 307 VIP son el 6.6 % de los compradores y dejan el 18.8 % de las ventas.
+retail/sueldos: 2.9 ← **Operations** tiene el más bajo: 41,000 USD, 2.9 veces menos.
+farmacia/top-entregados: 12 ← El **Losartán genérico** va primero con **2,629 piezas** en 12 meses.
+farmacia/top-entregados: 8 ← 8 de los 10 son genéricos.
+farmacia/controlados: 46 ← **Medicina general** receta más: **152 controlados**, el 46 % del total.
+farmacia/sucursales: 7 ← 7 de las 10 están en el centro de su ciudad.
+farmacia/aseguradoras: 62 ← Las aseguradoras cubren cerca del **62 %** de lo que se cobra a sus pacientes.
+farmacia/aseguradoras: 65 ← El 65 % de las entregas es de pacientes **sin seguro**: 23,859.
+farmacia/margen: 37 ← Los **antidiabéticos** dejan **1,413,707 MXN**, el 37 % del margen total.
+farmacia/entregas-mes: 25 ← De junio a noviembre crecieron 25 %.
+clinica/estudios: 8 ← 8 de los 10 son de laboratorio.
+clinica/cobranza: 2091732 ← Faltan por cobrar **2,091,732 MXN**, el 10 % de lo facturado.
+clinica/cobranza: 10 ← Faltan por cobrar **2,091,732 MXN**, el 10 % de lo facturado.
+clinica/margen: 54 ← **Laboratorio** deja **3,835,271 MXN**, el 54 % del margen.
+clinica/citas-mes: 79 ← En octubre se realizó el 79 % de las citas.
+clinica/referidos: 1948 ← Los tres primeros suman 1,948 citas.

@@ -137,7 +137,7 @@ cuidado: algunas medicinas lo causan: coméntalo, no las suspendas por tu cuenta
 fuente: https://medlineplus.gov/spanish/constipation.html https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-digestivas/estrenimiento
 
 == hemorroides | Hemorroides | hemorroides almorranas hemorrhoids piles
-que: Venas inflamadas en el ano. Dan comezón, dolor o un poco de sangre roja.
+que: Son venas inflamadas en el ano. Dan comezón, dolor o un poco de sangre roja.
 casa: baños de asiento con agua tibia; más fibra y agua; no hacer esfuerzo; no pasar mucho rato sentado en el baño
 producto: digestion
 urgencias: sangras mucho o te mareas
