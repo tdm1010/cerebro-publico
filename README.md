@@ -33,7 +33,7 @@ Necesita Node 24.
 | `npm run prueba` | Corre las pruebas |
 | `node herramientas/guarda.js` | Comprueba las preguntas guardadas contra los datos |
 
-En Vercel se conecta el repo y se agrega `ANTHROPIC_API_KEY`. Opcionales: `MODELO`, `ORIGENES` (qué páginas pueden usarla), `POR_MINUTO`, `POR_PERSONA`, `POR_HORA` y `POR_DIA`.
+En Vercel se conecta el repo y se agrega `ANTHROPIC_API_KEY`. Con `ANTHROPIC_API_KEY_RESPALDO`, de otro espacio con su propio tope, sigue contestando con un modelo más barato cuando la primera llega al suyo. Opcionales: `MODELO`, `ORIGENES` (qué páginas pueden usarla), `POR_MINUTO`, `POR_PERSONA`, `POR_HORA` y `POR_DIA`.
 
 ## Candados contra abuso
 

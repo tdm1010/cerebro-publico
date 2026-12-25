@@ -11,7 +11,7 @@ export function OPTIONS(r) { const o = origen(r); return o ? new Response(null, 
 export async function POST(r) { const o = origen(r); if (!o) return new Response('No', {status:403});
   if (!cabe((r.headers.get('x-real-ip') || r.headers.get('x-forwarded-for') || 'x').split(',')[0].trim())) return json({error:'espera'}, 429, o);
   if (+r.headers.get('content-length') > 48000) return json({error:'largo'}, 413, o); const crudo = await r.text(); if (crudo.length > 24000) return json({error:'largo'}, 413, o); let p = null; try { p = arma(JSON.parse(crudo)); } catch {} if (!p) return json({error:'pregunta'}, 400, o);
-  if (!process.env.ANTHROPIC_API_KEY && !globalThis.CONVERSA) return json({error:'ia'}, 503, o);
+  if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_API_KEY_RESPALDO && !globalThis.CONVERSA) return json({error:'ia'}, 503, o);
   const e = new TextEncoder(), corta = new AbortController(); r.signal?.addEventListener('abort', () => corta.abort());
   return new Response(new ReadableStream({ async start(c) { let abierto = true; const manda = x => { if (abierto) try { c.enqueue(e.encode(`data: ${JSON.stringify(x)}\n\n`)); } catch { abierto = false; } }; const late = setInterval(() => manda({late:1}), 5000); if (p.ids) manda({paso:{k:'notas', ids:p.ids}});
       try { const x = await (globalThis.CONVERSA || conversa)(p, manda, corta.signal); if (x.alarma) manda({alarma:1}); else { if (!p.vivo || x.rechazo) manda({t:x.texto}); const f = p.alFin?.(x.texto); if (f) manda(f); } manda({fin:1}); console.log(JSON.stringify({modo:p.modo, ...x.uso, ...(x.revisado ? {revisado:1} : {})})); }
