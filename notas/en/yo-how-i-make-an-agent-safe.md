@@ -1,0 +1,12 @@
+---
+id: yo-how-i-make-an-agent-safe
+tipo: sobre-mi
+titulo: How I make an agent safe
+resumen: How do you keep an agent safe?
+origen: pagina
+---
+
+# How I make an agent safe
+
+The critical rules go in code, not in the prompt. And permissions go in the data, so the AI can’t show what a person shouldn’t see.
+Try to break it:

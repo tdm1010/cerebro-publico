@@ -1,0 +1,52 @@
+---
+id: finops-dashboards-on-aws
+tipo: proyecto
+titulo: Tableros de FinOps en AWS
+resumen: Meta: ver el gasto en menos de un día
+origen: pagina
+---
+
+# Tableros de FinOps en AWS
+
+## Qué es
+Una empresa de software de logística se enteraba de su gasto en la nube 20 o 30 días después. Lideré el plan y los tableros para verlo en menos de 24 horas. La solución funcionó en un ambiente de prueba. Fechas: 2026.
+
+## El reto
+Una empresa de software de logística se enteraba de su gasto en la nube 20 o 30 días después, cuando ya era tarde para actuar.
+
+## Qué hice
+- Lideré el proyecto: la propuesta, el plan y el método.
+- Partimos de los tableros abiertos de la propia AWS, en lugar de hacerlos desde cero.
+- Diseñamos cómo juntar el gasto de 3 cuentas en un solo lugar.
+- Decidí que ese lugar fuera una cuenta del propio cliente, así la solución es suya aunque cambie de proveedor.
+- Lo ensayamos primero en un ambiente de prueba, con todo y permisos y costos.
+
+## Arquitectura, paso a paso
+1. Lo que gasta cada cuenta (Reporte de costos de AWS)
+2. Todo llega a una cuenta del cliente (Amazon S3)
+3. Se ordena en tablas (AWS Glue)
+4. Se puede consultar (Amazon Athena)
+5. Tableros para decidir (Amazon QuickSight)
+
+## Por qué está hecha así
+La meta era ver el gasto en menos de un día, cuando todavía se puede hacer algo.
+
+## Componentes
+- **AWS Cost and Usage Report**: El detalle de lo que gasta cada servicio, recurso por recurso.
+- **Amazon S3**: Reúne los reportes de todas las cuentas.
+- **AWS Glue**: Ordena los reportes en tablas.
+- **Amazon Athena**: Permite preguntar por el gasto con SQL.
+- **Amazon QuickSight**: Lo muestra con los Cloud Intelligence Dashboards.
+
+## Resultado
+La solución funcionó en un ambiente de prueba. La meta: ver el gasto en menos de 24 horas.
+
+## Lo que aprendí
+Hay que ensayar en casa antes de pedirle accesos al cliente.
+
+## Herramientas
+FinOps · AWS Glue · Amazon Athena · Amazon QuickSight
+
+## Ver también
+- [[e-commerce-data-lake|Data lake de e-commerce]]
+- [[pharmacy-data-platform|Plataforma de datos para farmacias]]

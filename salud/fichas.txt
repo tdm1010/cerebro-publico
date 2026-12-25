@@ -1,0 +1,389 @@
+# Fichas de salud de la demo. Escritas con palabras propias a partir de fuentes públicas (la última línea de cada una).
+# Orientan, no diagnostican. Sin dosis a propósito: eso va en la caja o lo dice un profesional.
+
+== dolor-de-cabeza | Dolor de cabeza | cabeza migraña jaqueca headache migraine
+que: Casi siempre es por tensión, mal sueño, saltarse comidas o tomar poca agua.
+casa: descansar en un lugar oscuro y silencioso; tomar agua; comer algo si te saltaste una comida; dejar las pantallas; paño fresco en la frente
+producto: analgesico
+urgencias: es el peor dolor de tu vida o llegó de golpe; viene con fiebre y cuello rígido; con confusión, debilidad de un lado, problemas para hablar o ver; empezó tras un golpe
+medico: dura más de unos días, se repite seguido o cada vez es más fuerte; tomas algo para el dolor varios días por semana
+cuidado: en el embarazo, un dolor fuerte se revisa el mismo día; después de los 50, un dolor nuevo también
+fuente: https://medlineplus.gov/spanish/headache.html
+
+== fiebre-adultos | Fiebre en adultos | fiebre calentura temperatura fever adulto
+que: Suele ser la forma en que el cuerpo pelea contra una infección.
+casa: tomar líquidos seguido; ropa ligera; descansar; medir la temperatura cada pocas horas
+producto: analgesico
+urgencias: hay confusión, convulsiones, cuello rígido, dificultad para respirar o manchas moradas en la piel
+medico: pasa de 39 °C, dura más de tres días o no baja
+cuidado: si tienes las defensas bajas, estás embarazada o llevas una enfermedad crónica, consulta desde el primer día
+fuente: https://medlineplus.gov/spanish/fever.html
+
+== fiebre-ninos | Fiebre en niños | fiebre calentura nino bebe hijo child baby fever
+que: En los niños es común con infecciones de virus. Importa más cómo se ve el niño que el número.
+casa: ofrecer líquidos o pecho seguido; ropa ligera, sin envolverlo; dejarlo descansar
+producto: pediatra
+urgencias: tiene menos de 3 meses y fiebre; respira con trabajo; no despierta bien; convulsiona; tiene el cuello rígido o manchas moradas
+medico: dura más de dos días, no quiere tomar líquidos, orina poco o llora sin consuelo
+cuidado: la cantidad de cualquier medicina depende del peso: la define su pediatra; nunca aspirina en niños ni adolescentes
+fuente: https://medlineplus.gov/spanish/fever.html
+
+== gripa-resfriado | Gripa y resfriado | gripa gripe resfriado catarro congestion mocos nariz cold flu runny
+que: El resfriado empieza poco a poco y casi siempre se quita en una semana o poco más. La influenza llega de golpe, con fiebre y cuerpo cortado.
+casa: descansar; tomar líquidos tibios; lavar la nariz con solución salina; lavarte las manos y cubrirte al toser
+producto: nasal, analgesico, garganta
+urgencias: te falta el aire, te duele o aprieta el pecho, hay confusión o los labios se ven azules
+medico: la fiebre dura más de tres días, mejoras y luego empeoras, o dura más de diez días
+cuidado: con influenza, los mayores de 65, embarazadas y personas con asma, diabetes o enfermedad del corazón deben consultar pronto; los antibióticos no sirven contra virus
+fuente: https://medlineplus.gov/spanish/commoncold.html https://medlineplus.gov/spanish/flu.html
+
+== tos | Tos | tos toser flema cough phlegm
+que: Casi siempre viene con un resfriado y puede tardar unas semanas en irse por completo.
+casa: líquidos tibios; dormir con la cabeza un poco alta; evitar humo y polvo; miel, solo en mayores de un año
+producto: tos, garganta
+urgencias: te cuesta respirar, toses sangre, te duele el pecho o los labios se ven azules
+medico: dura más de tres semanas, hay fiebre alta, silbido en el pecho o bajas de peso
+cuidado: nada de jarabes para la tos en niños pequeños sin su pediatra
+fuente: https://medlineplus.gov/spanish/cough.html
+
+== garganta | Dolor de garganta | garganta anginas tragar throat swallow
+que: Lo más común es un virus, y mejora en unos días.
+casa: gárgaras de agua tibia con sal; líquidos tibios o fríos, lo que alivie; descansar la voz; evitar humo
+producto: garganta, analgesico
+urgencias: no puedes tragar ni tu saliva, te cuesta respirar o abrir la boca
+medico: hay fiebre alta, puntos blancos, ganglios inflamados o dura más de una semana
+cuidado: solo un médico puede saber si hace falta antibiótico
+fuente: https://medlineplus.gov/spanish/sorethroat.html
+
+== alergia-respiratoria | Alergia: estornudos y ojos llorosos | alergia estornudos polen polvo ojos llorosos rinitis allergy sneezing pollen
+que: El cuerpo reacciona a algo del aire, como polvo, polen o pelo de animales.
+casa: alejarte de lo que la provoca; ventilar y sacudir con paño húmedo; lavar cara y nariz al llegar a casa
+producto: antialergico, nasal
+urgencias: se hinchan la cara, los labios o la lengua, o te cuesta respirar
+medico: no te deja dormir o trabajar, o escuchas un silbido en el pecho
+cuidado: algunos antialérgicos dan sueño: no manejes
+fuente: https://medlineplus.gov/spanish/allergy.html
+
+== ronchas | Ronchas y comezón | ronchas urticaria comezon piel hives rash itch
+que: Muchas veces es una reacción a comida, medicina, calor o algo que tocó la piel, y se va en horas o días.
+casa: paños frescos; ropa suelta de algodón; no rascarse; evitar jabones con perfume
+producto: antialergico, piel
+urgencias: se hinchan los labios, la lengua o la cara, te cuesta respirar o te mareas
+medico: dura más de unos días, vuelve seguido, hay fiebre o empezó con una medicina nueva
+cuidado: si empezó tras una medicina, anota cuál fue y coméntalo antes de volver a tomarla
+fuente: https://medlineplus.gov/spanish/hives.html
+
+== agruras | Agruras y acidez | agruras acidez reflujo ardor estomago heartburn acid reflux
+que: El ácido del estómago sube y arde. Pasa después de comidas grandes, con grasa o picante.
+casa: porciones chicas; esperar dos o tres horas antes de acostarte; menos café, alcohol, picante y grasa; levantar la cabecera
+producto: acidez
+urgencias: el dolor aprieta el pecho o se va al brazo o la mandíbula, vomitas sangre o el excremento es negro
+medico: pasa dos o más veces por semana, te cuesta tragar o bajas de peso
+cuidado: si tomas otras medicinas, espera la opinión del farmacéutico: los antiácidos pueden estorbarles
+fuente: https://medlineplus.gov/spanish/gerd.html
+
+== indigestion | Indigestión y gases | indigestion empacho gases inflamado lleno indigestion bloating gas
+que: Suele venir de comer mucho, rápido o cosas pesadas.
+casa: comer despacio; porciones chicas; caminar un poco; evitar refrescos, fritos y lo que te cae mal
+producto: acidez, gases
+urgencias: el dolor es muy fuerte, el vientre está duro o viene con dolor de pecho
+medico: dura más de dos semanas, bajas de peso o vomitas seguido
+cuidado: después de los 55, una indigestión nueva se revisa
+fuente: https://medlineplus.gov/spanish/indigestion.html
+
+== diarrea-adultos | Diarrea en adultos | diarrea suelto estomago diarrhea loose stool
+que: Lo más común es una infección que se quita en uno a tres días. Lo importante es no deshidratarte.
+casa: suero oral a sorbos; comida suave; evitar alcohol, café, lácteos y grasa; lavarte bien las manos
+producto: hidratacion
+urgencias: hay mucha sangre, desmayo, confusión o casi no orinas
+medico: dura más de dos días, hay fiebre alta, sangre, o dolor fuerte
+cuidado: si hay fiebre o sangre, no tomes algo para cortarla sin preguntar antes
+fuente: https://medlineplus.gov/spanish/diarrhea.html https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-digestivas/diarrea
+
+== diarrea-ninos | Diarrea en niños | diarrea nino bebe hijo child baby diarrhea
+que: Un niño se deshidrata más rápido que un adulto. Lo primero es que tome suero.
+casa: suero oral a cucharaditas, seguido; seguir con pecho o fórmula; comida normal en cuanto la acepte
+producto: hidratacion, pediatra
+urgencias: no despierta bien, llora sin lágrimas, tiene los ojos hundidos, no orina en 6 horas o hay sangre
+medico: dura más de un día, vomita todo o tiene fiebre; en bebés de menos de 6 meses, el mismo día
+cuidado: no des medicinas para cortar la diarrea a un niño; ni refresco ni jugo en lugar de suero
+fuente: https://medlineplus.gov/spanish/diarrhea.html https://medlineplus.gov/spanish/dehydration.html
+
+== nausea-vomito | Náusea y vómito | nausea vomito asco devolver nausea vomiting throw up
+que: Casi siempre es una infección del estómago o algo que cayó mal, y pasa en uno o dos días.
+casa: sorbos pequeños de suero o agua; esperar un rato después de vomitar; comida seca y suave; evitar olores fuertes
+producto: hidratacion
+urgencias: hay sangre o algo parecido a café molido, dolor fuerte de vientre o de pecho, cuello rígido o confusión
+medico: no retienes líquidos por un día, o dura más de dos días
+cuidado: en el embarazo es común, pero si no retienes nada hay que consultar; si llegó tras un golpe en la cabeza, es urgencia
+fuente: https://medlineplus.gov/spanish/nauseaandvomiting.html
+
+== deshidratacion | Deshidratación | deshidratacion sed boca seca suero dehydration thirsty
+que: Pierdes más agua de la que tomas, por calor, ejercicio, diarrea, vómito o fiebre.
+casa: suero oral a sorbos; ir a un lugar fresco; descansar
+producto: hidratacion
+urgencias: hay confusión, desmayo, pulso muy rápido o no has orinado en 8 horas
+medico: no mejoras al tomar líquidos, o eres mayor o tienes una enfermedad crónica
+cuidado: si tienes enfermedad del corazón o del riñón, pregunta cuánto líquido puedes tomar; el suero trae azúcar y sal
+fuente: https://medlineplus.gov/spanish/dehydration.html
+
+== estrenimiento | Estreñimiento | estrenimiento estrenido constipation constipated
+que: Suele ser por poca fibra, poca agua, poco movimiento o aguantarse las ganas.
+casa: más fruta, verdura y granos enteros, poco a poco; más agua; caminar; ir al baño a la misma hora
+producto: digestion
+urgencias: el dolor de vientre es fuerte y no puedes expulsar ni gases, o vomitas
+medico: dura más de tres semanas, hay sangre, bajas de peso o cambió de repente
+cuidado: algunas medicinas lo causan: coméntalo, no las suspendas por tu cuenta
+fuente: https://medlineplus.gov/spanish/constipation.html https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-digestivas/estrenimiento
+
+== hemorroides | Hemorroides | hemorroides almorranas hemorrhoids piles
+que: Venas inflamadas en el ano. Dan comezón, dolor o un poco de sangre roja.
+casa: baños de asiento con agua tibia; más fibra y agua; no hacer esfuerzo; no pasar mucho rato sentado en el baño
+producto: digestion
+urgencias: sangras mucho o te mareas
+medico: es la primera vez que ves sangre, o no mejora en una semana
+cuidado: la sangre no siempre viene de hemorroides: vale la pena revisarla
+fuente: https://medlineplus.gov/spanish/hemorrhoids.html
+
+== dolor-muscular | Dolor muscular y de espalda | espalda muscular musculo lumbalgia cuello back muscle pain
+que: Casi siempre viene de un esfuerzo o de una mala postura, y mejora en días o semanas.
+casa: seguir en movimiento con suavidad; frío los primeros dos días y luego calor; cuidar cómo te sientas y cargas
+producto: muscular, analgesico
+urgencias: pierdes fuerza en una pierna, no controlas la orina o el dolor llegó tras una caída fuerte
+medico: dura más de dos semanas, baja por la pierna con hormigueo, o hay fiebre
+cuidado: si tomas anticoagulantes o tienes problema de riñón o estómago, evita los antiinflamatorios
+fuente: https://medlineplus.gov/spanish/backpain.html
+
+== torcedura | Torcedura | torcedura esguince tobillo rodilla muneca golpe sprain ankle
+que: Un movimiento brusco estira o lastima un ligamento. Se hincha y duele.
+casa: reposo; frío con un paño, por ratos; venda sin apretar de más; levantar la pierna o el brazo
+producto: muscular, curacion
+urgencias: el hueso se ve chueco, la piel está fría o sin sensibilidad, o hay herida abierta
+medico: no puedes apoyar, el dolor es fuerte o no mejora en unos días
+cuidado: no pongas hielo directo en la piel
+fuente: https://medlineplus.gov/spanish/sprainsandstrains.html
+
+== colico-menstrual | Cólico menstrual | colico regla menstruacion periodo cramps period
+que: Son comunes y suelen durar de uno a tres días.
+casa: calor en el vientre; caminar o estirarte; descansar; líquidos tibios
+producto: analgesico
+urgencias: el dolor es muy fuerte y de golpe, te desmayas o podrías estar embarazada
+medico: es más fuerte de lo normal, no te deja hacer tu día, o viene con fiebre o flujo distinto
+cuidado: si podrías estar embarazada, no tomes nada antes de confirmarlo
+fuente: https://medlineplus.gov/spanish/periodpain.html
+
+== picaduras | Picaduras de insectos | picadura mosquito abeja insecto bite sting bug
+que: Casi siempre dan roncha, comezón y un poco de hinchazón que se va en días.
+casa: lavar con agua y jabón; retirar el aguijón raspando; frío con un paño; no rascarse
+producto: piel, antialergico
+urgencias: se hincha la cara o la garganta, te cuesta respirar, te mareas, o fue un alacrán o una araña venenosa
+medico: la zona se pone más roja, caliente o con pus, o aparece fiebre días después
+cuidado: si ya tuviste una reacción fuerte a una picadura, ve a urgencias desde el inicio
+fuente: https://medlineplus.gov/spanish/insectbitesandstings.html
+
+== quemadura-de-sol | Quemadura de sol | sol quemadura insolacion sunburn
+que: La piel arde y se pone roja unas horas después. Mejora en unos días.
+casa: baños frescos; paños fríos sin hielo; tomar agua; ropa suelta; no reventar ampollas
+producto: solar, piel
+urgencias: hay confusión, desmayo, fiebre alta o vómito
+medico: hay ampollas grandes, mucho dolor, o es un bebé
+cuidado: nada de mantequilla ni pasta de dientes; no vuelvas al sol hasta que sane
+fuente: https://medlineplus.gov/spanish/sunexposure.html
+
+== heridas | Cortadas y raspones | herida cortada raspon curar cut scrape wound
+que: Las pequeñas sanan solas si se mantienen limpias.
+casa: presionar con gasa limpia hasta que pare la sangre; lavar con agua y jabón suave; cubrir y cambiar la curación cada día
+producto: curacion
+urgencias: la sangre no para tras 10 minutos de presión, la herida es profunda o abierta, o hay algo enterrado
+medico: la mordió un animal, está sucia u oxidada, o se pone roja, caliente o con pus
+cuidado: si no recuerdas tu última vacuna contra el tétanos, pregunta; con diabetes, revisa toda herida en los pies
+fuente: https://medlineplus.gov/spanish/woundsandinjuries.html
+
+== quemadura-leve | Quemadura leve | quemadura aceite agua caliente plancha burn
+que: Una quemadura leve es roja, duele y es más pequeña que la palma de tu mano.
+casa: agua fresca corriente por 10 a 20 minutos; quitar anillos; cubrir con gasa limpia que no se pegue
+producto: curacion, piel
+urgencias: es grande, blanca o negra, está en cara, manos, pies o genitales, o fue por electricidad o químicos
+medico: hay ampollas grandes o señales de infección
+cuidado: ni hielo, ni mantequilla, ni pasta de dientes; no reventar ampollas
+fuente: https://medlineplus.gov/spanish/burns.html
+
+== insomnio | Dormir mal | insomnio dormir sueno desvelo insomnia sleep
+que: Suele venir de los nervios, los horarios cambiados, la cafeína o las pantallas.
+casa: mismo horario todos los días; sin pantallas una hora antes; sin café por la tarde; cuarto oscuro y fresco; si no te duermes, levántate un rato
+producto: ninguno
+urgencias: piensas en hacerte daño
+medico: dura más de un mes, roncas y despiertas ahogándote, o te afecta de día
+cuidado: las medicinas para dormir pueden crear dependencia: solo con receta
+fuente: https://medlineplus.gov/spanish/insomnia.html
+
+== ansiedad | Nervios y ansiedad | ansiedad nervios estres angustia anxiety stress
+que: Sentir nervios es normal. Es distinto cuando casi todos los días te frena.
+casa: respirar lento; caminar; dormir bien; menos cafeína y alcohol; hablar con alguien de confianza
+producto: ninguno
+urgencias: piensas en hacerte daño, o hay dolor de pecho o falta de aire que no pasa
+medico: dura semanas, evitas cosas por miedo o tienes ataques de pánico
+cuidado: hay tratamientos que funcionan: un médico o un psicólogo te puede ayudar
+fuente: https://medlineplus.gov/spanish/anxiety.html
+
+== infeccion-urinaria | Ardor al orinar | orinar orina ardor urinaria vejiga urinary pee burning
+que: Ardor y ganas de orinar a cada rato suelen ser señal de una infección, y esa la trata un médico.
+casa: tomar agua; no aguantarte las ganas
+producto: receta
+urgencias: hay fiebre con escalofríos, dolor en la espalda baja a un lado, o vómito
+medico: el mismo día o al siguiente: hace falta un análisis para elegir el tratamiento
+cuidado: embarazadas, hombres, niños y personas con diabetes deben consultar el mismo día
+fuente: https://medlineplus.gov/spanish/urinarytractinfections.html
+
+== presion-alta | Presión alta | presion hipertension blood pressure hypertension
+que: Casi nunca se siente. Por eso se mide seguido, aunque te sientas bien.
+casa: menos sal; caminar casi todos los días; no fumar; poco alcohol; anotar tus mediciones
+producto: medidor
+urgencias: 180/120 o más con dolor de pecho, falta de aire, dolor de cabeza fuerte, visión borrosa o debilidad de un lado
+medico: mides 130/80 o más en varias ocasiones, o 180/120 sin síntomas (el mismo día)
+cuidado: no suspendas tu medicina aunque te sientas bien; evita antiinflamatorios y descongestionantes sin preguntar
+fuente: https://medlineplus.gov/spanish/highbloodpressure.html
+
+== diabetes | Diabetes tipo 2: el día a día | diabetes azucar glucosa diabetes sugar
+que: El azúcar en la sangre sube porque el cuerpo no usa bien la insulina. Se controla con hábitos y tratamiento.
+casa: comer a tus horas; más verdura y menos bebidas dulces; caminar; medir tu azúcar como te indicaron; revisar tus pies a diario
+producto: medidor
+urgencias: hay confusión, vómito, respiración rápida o aliento a fruta con el azúcar muy alta
+medico: tus mediciones salen altas varios días, o tienes una herida que no sana
+cuidado: revisa que jarabes y sueros no traigan azúcar
+fuente: https://medlineplus.gov/spanish/diabetestype2.html
+
+== azucar-baja | Azúcar baja | azucar baja hipoglucemia temblor sudor low sugar hypoglycemia
+que: Da temblor, sudor, hambre y confusión. Pasa sobre todo con insulina o algunas pastillas para la diabetes.
+casa: si estás despierto y puedes tragar, toma algo dulce ya, como jugo o refresco normal; mide de nuevo a los 15 minutos; después come algo
+producto: ninguno
+urgencias: la persona no despierta, convulsiona o no puede tragar (no le des nada por la boca)
+medico: te pasa seguido: quizá haya que ajustar tu tratamiento
+cuidado: no manejes hasta sentirte bien
+fuente: https://medlineplus.gov/spanish/hypoglycemia.html
+
+== pie-diabetico | Cuidado de los pies con diabetes | pie pies diabetico herida feet foot diabetes
+que: Con diabetes puedes no sentir una herida pequeña, y tarda más en sanar.
+casa: revisar los pies cada día; lavarlos y secarlos bien; crema, pero no entre los dedos; nunca andar descalzo
+producto: piel, curacion
+urgencias: la piel está negra, huele mal, o hay fiebre
+medico: cualquier herida, ampolla o cambio de color, el mismo día
+cuidado: no cortes callos en casa ni uses productos para quitarlos
+fuente: https://medlineplus.gov/spanish/diabeticfoot.html
+
+== colesterol | Colesterol alto | colesterol trigliceridos grasa cholesterol
+que: No da síntomas. Se sabe con un análisis de sangre.
+casa: menos fritos y embutidos; más avena, frijol, fruta y verdura; caminar; no fumar
+producto: ninguno
+urgencias: hay dolor de pecho, o debilidad o problemas para hablar de golpe
+medico: para saber tus números y si te hace falta tratamiento
+cuidado: si tomas medicina para el colesterol y te duelen los músculos, avisa a tu médico
+fuente: https://medlineplus.gov/spanish/cholesterol.html
+
+== dolor-de-pecho | Dolor de pecho | pecho corazon infarto chest heart
+que: Puede venir de un músculo o de la acidez, pero no se puede saber en un chat.
+casa: no esperes en casa si aprieta, si sudas frío o si te falta el aire
+producto: ninguno
+urgencias: aprieta, dura más de unos minutos, se va al brazo, la espalda o la mandíbula, o viene con sudor frío, náusea o falta de aire
+medico: aunque se quite, cuéntaselo hoy a un médico
+cuidado: en mujeres, mayores y personas con diabetes puede sentirse distinto: cansancio, náusea o falta de aire
+fuente: https://medlineplus.gov/spanish/chestpain.html
+
+== hongos-pies | Hongos en los pies | hongos pie atleta pies athlete foot fungus
+que: Dan comezón, piel que se pela y mal olor, sobre todo entre los dedos.
+casa: secar bien entre los dedos; cambiar calcetines a diario; sandalias en regaderas públicas; no compartir toallas
+producto: hongos
+urgencias: con diabetes, hay herida, pus o hinchazón que sube por la pierna
+medico: no mejora en dos a cuatro semanas, o está en las uñas
+cuidado: si tienes diabetes, consulta antes de ponerte algo
+fuente: https://medlineplus.gov/spanish/athletesfoot.html
+
+== ojos | Ojos rojos | ojo ojos rojo lagana conjuntivitis eye pink
+que: Suele ser alergia, resequedad o una infección leve que se contagia fácil.
+casa: paños limpios y frescos; lavarte las manos; no tallarte; quitarte los lentes de contacto
+producto: ojos
+urgencias: cambió tu vista, el dolor es fuerte, cayó un químico o hubo un golpe
+medico: hay pus, la luz molesta mucho o no mejora en dos días; en un recién nacido, de inmediato
+cuidado: no uses gotas que le sobraron a alguien más
+fuente: https://medlineplus.gov/spanish/pinkeye.html
+
+== mareo-viaje | Mareo en viajes | mareo viaje carro barco avion motion sickness travel
+que: El oído y los ojos le mandan señales distintas al cerebro.
+casa: mirar al horizonte; sentarte adelante; aire fresco; no leer; comer ligero antes
+producto: digestion
+urgencias: el mareo viene con debilidad de un lado, problemas para hablar o dolor de cabeza muy fuerte
+medico: te mareas también sin viajar
+cuidado: algunas medicinas para el mareo dan sueño: no manejes
+fuente: https://medlineplus.gov/spanish/motionsickness.html
+
+== oido | Dolor de oído | oido oidos ear earache
+que: A veces es presión por un resfriado y a veces una infección.
+casa: paño tibio sobre la oreja; no meter cotonetes ni nada
+producto: analgesico
+urgencias: hay hinchazón detrás de la oreja, mucha fiebre o mareo fuerte
+medico: dura más de un día, sale líquido, oyes menos o es un niño pequeño
+cuidado: no pongas gotas si sale líquido del oído
+fuente: https://medlineplus.gov/spanish/earinfections.html
+
+== calor | Golpe de calor y agotamiento | calor golpe insolacion heat stroke
+que: El cuerpo se calienta más de lo que puede enfriarse.
+casa: ir a la sombra; aflojar la ropa; mojar la piel; suero o agua a sorbos
+producto: hidratacion
+urgencias: hay confusión, desmayo, piel muy caliente o convulsiones: enfría a la persona mientras llega la ayuda
+medico: no mejoras en una hora
+cuidado: bebés, mayores y quienes trabajan al sol corren más riesgo
+fuente: https://medlineplus.gov/spanish/heatillness.html
+
+== asma | Asma | asma silbido inhalador asthma wheeze inhaler
+que: Los bronquios se cierran y cuesta sacar el aire.
+casa: usar tu inhalador de rescate como te lo indicaron; sentarte derecho; alejarte de humo, polvo o frío
+producto: receta
+urgencias: te cuesta hablar, los labios se ven azules o tu inhalador no te alivia
+medico: usas el de rescate más de dos veces por semana o despiertas de noche
+cuidado: algunos antiinflamatorios pueden provocar una crisis en personas con asma
+fuente: https://medlineplus.gov/spanish/asthma.html
+
+== acne | Acné | acne granos barros espinillas pimples
+que: Los poros se tapan con grasa y se inflaman. Mejorar toma semanas.
+casa: lavar la cara dos veces al día con jabón suave; no exprimir; productos sin aceite
+producto: piel
+urgencias: la cara se hincha mucho, duele y hay fiebre
+medico: deja marcas, duele o no mejora en dos o tres meses
+cuidado: en el embarazo, pregunta antes de usar cualquier tratamiento
+fuente: https://medlineplus.gov/spanish/acne.html
+
+== medicinas-embarazo | Medicinas en el embarazo | embarazo embarazada lactancia pecho pregnant breastfeeding
+que: Muchas medicinas y hierbas pasan al bebé, incluso las que se venden sin receta.
+casa: descanso, líquidos y las medidas sin medicina de cada malestar
+producto: ninguno
+urgencias: hay sangrado, dolor fuerte de vientre, dolor de cabeza con visión borrosa, o el bebé se mueve menos
+medico: antes de tomar cualquier cosa, aunque sea natural
+cuidado: no suspendas un tratamiento que ya llevas sin hablarlo con tu médico
+fuente: https://medlineplus.gov/spanish/pregnancyandmedicines.html
+
+== medicinas-ninos | Medicinas para niños | nino nina bebe hijo medicina jarabe child medicine
+que: Un niño no es un adulto pequeño: la cantidad depende de su peso y edad.
+casa: medir con la jeringa o vasito que trae la caja, nunca con cuchara de cocina
+producto: pediatra
+urgencias: tomó una medicina por accidente o de más, aunque se vea bien
+medico: antes de dar cualquier medicina a menores de 2 años
+cuidado: nunca aspirina en niños ni adolescentes; guarda las medicinas donde no alcancen
+fuente: https://medlineplus.gov/spanish/medicinesandchildren.html
+
+== venta-libre | Medicinas sin receta: cómo usarlas bien | venta libre mezclar combinar alcohol caducada otc mix
+que: Sin receta no quiere decir sin riesgo.
+casa: leer la caja; revisar que dos productos no traigan lo mismo; no mezclar con alcohol; no usar caducadas
+producto: ninguno
+urgencias: tomaste de más, aunque te sientas bien; o te cuesta respirar después de tomar algo
+medico: si ya tomas otras medicinas o tienes problema de hígado, riñón, estómago o corazón
+cuidado: muchos productos para la gripa ya traen paracetamol: no lo dupliques
+fuente: https://medlineplus.gov/spanish/overthecountermedicines.html
+
+== antibioticos | Antibióticos | antibiotico antibioticos amoxicilina antibiotic
+que: Sirven contra bacterias, no contra virus como la gripa o la mayoría de los dolores de garganta.
+casa: seguir las indicaciones completas; no guardar sobrantes; no compartirlos
+producto: receta
+urgencias: se hincha la cara o te cuesta respirar después de tomarlo
+medico: para saber si hace falta y cuál
+cuidado: tomarlos sin necesitarlos hace que dejen de funcionar
+fuente: https://medlineplus.gov/spanish/antibiotics.html https://www.cdc.gov/antibiotic-use/es/about/index.html

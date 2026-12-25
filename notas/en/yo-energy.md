@@ -1,0 +1,16 @@
+---
+id: yo-energy
+tipo: sobre-mi
+titulo: Energy
+resumen: And in energy?
+origen: pagina
+---
+
+# Energy
+
+I started there, with forecasts for Mexico’s electricity market. Later I worked on the smart meter data of a US utility: I corrected how it was aggregated and brought processing times down. I also assessed an energy company’s data lake.
+
+See also:
+- [[smart-meter-lakehouse|Smart Meter Lakehouse]]: A US power company
+- [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]]: Is the design right before investing more?
+- [[electricity-market-forecasting|Electricity Market Forecasting]]: Models to plan ahead

@@ -1,0 +1,19 @@
+{
+  "name": "cerebro-publico",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "El cerebro público de Tomás Díaz: notas, tres demos con datos inventados y la función de IA que contesta con ellos.",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "datos": "node herramientas/empresas.js",
+    "cerebro": "node herramientas/indice.js",
+    "vercel-build": "node herramientas/empresas.js && node herramientas/indice.js",
+    "prueba": "node --test pruebas/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

@@ -1,0 +1,15 @@
+---
+id: yo-my-work-at-ey
+tipo: sobre-mi
+titulo: My work at EY
+resumen: What do you do at EY?
+origen: pagina
+---
+
+# My work at EY
+
+I design data, cloud and AI solutions for large pharma and energy companies, with teams in the US and India. Some of what I’ve done there:
+
+- **6** developers I guide
+- **3 to 6 min** to turn a clinical study into standard data
+- **Minutes** instead of 2 hours to explain a failure (proof of concept)

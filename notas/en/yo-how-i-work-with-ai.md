@@ -1,0 +1,12 @@
+---
+id: yo-how-i-work-with-ai
+tipo: sobre-mi
+titulo: How I work with AI
+resumen: How do you work with AI?
+origen: pagina
+---
+
+# How I work with AI
+
+With a memory I built. Before any work starts, my AI agents read what was decided, why, what failed and what comes next. One session coordinates, others work in parallel, and I review.
+That memory is the world on this page: 734 notes joined by 2,133 links.
