@@ -39,11 +39,11 @@ fuente: https://medlineplus.gov/spanish/commoncold.html https://medlineplus.gov/
 
 == tos | Tos | tos toser flema cough phlegm
 que: Casi siempre viene con un resfriado y puede tardar unas semanas en irse por completo.
-casa: líquidos tibios; dormir con la cabeza un poco alta; evitar humo y polvo; miel, solo en mayores de un año
+casa: líquidos tibios; en adultos, dormir con la cabeza un poco alta; evitar humo y polvo; miel, solo en mayores de un año
 producto: tos, garganta
 urgencias: te cuesta respirar, toses sangre, te duele el pecho o los labios se ven azules
 medico: dura más de tres semanas, hay fiebre alta, silbido en el pecho o bajas de peso
-cuidado: nada de jarabes para la tos en niños pequeños sin su pediatra
+cuidado: nada de jarabes para la tos en niños pequeños sin su pediatra; un bebé duerme boca arriba, en superficie plana y sin almohadas
 fuente: https://medlineplus.gov/spanish/cough.html
 
 == garganta | Dolor de garganta | garganta anginas tragar throat swallow
