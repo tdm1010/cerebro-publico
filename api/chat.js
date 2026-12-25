@@ -1,6 +1,6 @@
 // La función de Vercel. Recibe una pregunta de la página y contesta en pedacitos. No guarda lo que se escribe.
 import Anthropic from '@anthropic-ai/sdk'; import { arma } from '../lib/modos.js'; import { conversa } from '../lib/motor.js';
-const ORIGENES = (process.env.ORIGENES || 'https://tdm1010.github.io').split(','), POR_MINUTO = +process.env.POR_MINUTO || 12, POR_HORA = +process.env.POR_HORA || 200, POR_DIA = +process.env.POR_DIA || 600, POR_PERSONA = +process.env.POR_PERSONA || 60;
+const ORIGENES = (process.env.ORIGENES || 'https://tdm1010.github.io').split(','), POR_MINUTO = +process.env.POR_MINUTO || 12, POR_HORA = +process.env.POR_HORA || 80, POR_DIA = +process.env.POR_DIA || 200, POR_PERSONA = +process.env.POR_PERSONA || 40;
 // Freno rápido en memoria. El tope que de verdad manda es el de gasto, en la Console de Anthropic.
 const veces = new Map(); let hora = [0, 0], dia = [0, 0];
 const cabe = ip => { const a = Date.now(); if (a - hora[0] > 36e5) hora = [a, 0]; if (a - dia[0] > 864e5) { dia = [a, 0]; veces.clear(); } const v = veces.get(ip) || {L:[], n:0}; v.L = v.L.filter(t => a - t < 6e4); if (v.L.length >= POR_MINUTO || v.n >= POR_PERSONA || hora[1] >= POR_HORA || dia[1] >= POR_DIA) return false; v.L.push(a); v.n++; hora[1]++; dia[1]++; if (veces.size > 5000) veces.clear(); veces.set(ip, v); return true; };
