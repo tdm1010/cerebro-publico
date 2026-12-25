@@ -26,4 +26,4 @@ Es una copia para probar del [[lakehouse-analyst-agent|Agente Lakehouse Analyst]
 Se parece en lo importante: mismas preguntas, mismos tres tipos de empresa, permisos por columna y SQL a la vista. En el original los datos están en Amazon S3 con Apache Iceberg, la consulta corre en Athena y los permisos los pone Lake Formation. Aquí todo cabe en una función, para que mantenerla casi no cueste.
 
 ## Los datos
-Son inventados. Los crea un programa con una semilla fija, así que siempre dan los mismos números. Llegan hasta el 30 de noviembre de 2026.
+Los productos, medicinas y equipos son conocidos; las ventas, clientes, pacientes y precios son inventados. Los crea un programa con una semilla fija, así que siempre dan los mismos números. Llegan hasta el 30 de noviembre de 2026.

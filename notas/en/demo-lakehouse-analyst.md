@@ -26,4 +26,4 @@ It is a copy you can try of the [[lakehouse-analyst-agent|Lakehouse Analyst Agen
 The important parts are the same: same kind of questions, same three kinds of company, permissions by column and the SQL in plain sight. In the original the data lives in Amazon S3 with Apache Iceberg, Athena runs the query and Lake Formation sets the permissions. Here everything fits in one function, so it costs nothing to keep running.
 
 ## The data
-It is invented. A program creates it from a fixed seed, so it always gives the same numbers. It runs until November 30, 2026.
+Products, medicines and machines are well known; sales, customers, patients and prices are invented. A program creates them from a fixed seed, so it always gives the same numbers. It runs until November 30, 2026.

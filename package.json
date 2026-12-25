@@ -8,9 +8,8 @@
     "node": "24.x"
   },
   "scripts": {
-    "datos": "node herramientas/empresas.js",
     "cerebro": "node herramientas/indice.js",
-    "vercel-build": "node herramientas/empresas.js && node herramientas/indice.js",
+    "vercel-build": "node herramientas/indice.js",
     "prueba": "node --test pruebas/"
   },
   "dependencies": {

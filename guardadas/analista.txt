@@ -1,122 +1,122 @@
 # Hallazgos de cada pregunta guardada, en los dos idiomas. herramientas/guarda.js comprueba cada cifra contra las filas.
 == top-productos
 Productos más vendidos de 2026 | Best-selling products of 2026
-- La **Lumen 13 Laptop - Black** va primero con **184,813 USD**. | - The **Lumen 13 Laptop - Black** leads with **184,813 USD**.
-- En piezas gana otro: los **Aria Wireless Earbuds - Black**, con 1,314 unidades. | - By units the winner is another one: the **Aria Wireless Earbuds - Black**, with 1,314.
-- La Lumen 13 aparece en 3 colores, que juntos suman 422,573 USD. | - The Lumen 13 shows up in 3 colors that add up to 422,573 USD.
+- La **Sony Alpha 7 IV Camera - Blue** va primero con **1,871,850 USD**. | - The **Sony Alpha 7 IV Camera - Blue** leads with **1,871,850 USD**.
+- En piezas gana otro: la **Sony Bravia 55 X90L TV - Black**, con 782 unidades. | - By units the winner is another one: the **Sony Bravia 55 X90L TV - Black**, with 782.
+- La Samsung 65 QLED aparece en 3 colores, que juntos suman 2,957,517 USD. | - The Samsung 65 QLED shows up in 3 colors that add up to 2,957,517 USD.
 - El valor es a precio de lista, sin descuentos. | - The value is at list price, before discounts.
 == ventas-mes
 Ventas por mes de 2026 | Monthly sales in 2026
-- Noviembre es el mejor mes: **1,344,073 USD**, 70 % más que octubre. | - November is the best month: **1,344,073 USD**, 70% above October.
-- El salto viene de más pedidos (3,437 contra 2,032), no de compras más grandes: el ticket casi no cambió. | - The jump comes from more orders (3,437 vs. 2,032), not bigger ones: the average order barely moved.
-- En lo que va del año suman 7,954,295 USD, sin cancelados ni devueltos. | - The year so far adds up to 7,954,295 USD, without cancelled or returned orders.
+- Noviembre es el mejor mes: **6,321,739 USD**, 31 % más que octubre. | - November is the best month: **6,321,739 USD**, 31% above October.
+- El salto viene de más pedidos (2,207 contra 1,603), no de compras más grandes: el ticket hasta bajó un poco. | - The jump comes from more orders (2,207 vs. 1,603), not bigger ones: the average order even dipped a little.
+- En lo que va del año suman 45,399,961 USD, sin cancelados ni reembolsados. | - The year so far adds up to 45,399,961 USD, without cancelled or refunded orders.
 == margen-categoria
 Margen por categoría en 2026 | Margin by category in 2026
-- **Beauty** deja el mejor margen: **68.7 %**. | - **Beauty** has the best margin: **68.7%**.
-- **Electronics** vende casi 5 veces más, pero deja el menor margen: 41.5 %. | - **Electronics** sells almost 5 times as much, but has the lowest margin: 41.5%.
+- **Beauty** deja el mejor margen, **71.2 %**, y **Fashion** la sigue con 70.2 %. | - **Beauty** has the best margin, **71.2%**, and **Fashion** follows with 70.2%.
+- **Electronics** trae el 76 % de las ventas, pero con un margen de 42.5 %. | - **Electronics** brings 76% of sales, but with a 42.5% margin.
 - El margen ya descuenta las promociones de cada renglón. | - The margin already takes out the discount on each line.
 == devoluciones
-Devoluciones por categoría en 2026 | Returns by category in 2026
-- **Sports** es la más alta con **6.8 %**, pero por muy poco. | - **Sports** is the highest at **6.8%**, but only just.
-- Todas están entre 6.4 % y 6.8 %: la categoría no explica las devoluciones. | - They all sit between 6.4% and 6.8%: category doesn’t explain returns.
+Reembolsos por categoría en 2026 | Refunds by category in 2026
+- **Beauty** es la más alta con **17.8 %**, pero por muy poco. | - **Beauty** is the highest at **17.8%**, but only just.
+- Todas están entre 16.4 % y 17.8 %: la categoría no explica los reembolsos. | - They all sit between 16.4% and 17.8%: category doesn’t explain refunds.
 - Un pedido con varias categorías cuenta en cada una. | - An order with several categories counts in each one.
 == paises
 Pedidos por país en 2026 | Orders by country in 2026
-- **Estados Unidos** concentra **9,721 pedidos**, el 46 % del total. | - The **United States** has **9,721 orders**, 46% of the total.
-- **México** va segundo con 4,240. | - **Mexico** is second with 4,240.
-- **Alemania** es el país con menos pedidos, pero sus clientes son los que más repiten: 4.5 pedidos cada uno. | - **Germany** has the fewest orders, but its customers come back the most: 4.5 orders each.
+- **México** concentra **10,693 pedidos**, el 69 % del total. | - **Mexico** has **10,693 orders**, 69% of the total.
+- **Perú** va segundo con 798. | - **Peru** is second with 798.
+- Los clientes de **España** son los que más repiten: 3.8 pedidos cada uno. | - Customers in **Spain** come back the most: 3.8 orders each.
 == vip
 Compra por tipo de cliente en 2026 | Spend by customer type in 2026
-- Un cliente **VIP** lleva comprados **4,865 USD** este año, 3.7 veces lo que un cliente estándar. | - A **VIP** customer has spent **4,865 USD** this year, 3.7 times a standard one.
-- Los 307 VIP son el 6.6 % de los compradores y dejan el 18.8 % de las ventas. | - The 307 VIPs are 6.6% of buyers and bring 18.8% of sales.
-- El grupo que más vende en total es **standard**, porque es el más grande: 2,927 clientes. | - The group with the most total sales is **standard**, because it is the largest: 2,927 customers.
+- Un cliente **VIP** lleva comprados **22,467 USD** este año, 2.6 veces lo que un cliente estándar. | - A **VIP** customer has spent **22,467 USD** this year, 2.6 times a standard one.
+- Los 255 VIP son el 5.6 % de los compradores y dejan el 12.6 % de las ventas. | - The 255 VIPs are 5.6% of buyers and bring 12.6% of sales.
+- El grupo que más vende en total es **standard**, porque es el más grande: 2,796 clientes. | - The group with the most total sales is **standard**, because it is the largest: 2,796 customers.
 == sueldos
 Sueldo promedio por departamento | Average salary by department
-- **Engineering** tiene el promedio más alto: **117,898 USD**. | - **Engineering** has the highest average: **117,898 USD**.
-- **Operations** tiene el más bajo: 41,000 USD, 2.9 veces menos. | - **Operations** has the lowest: 41,000 USD, 2.9 times less.
-- Finance y Customer Support son equipos chicos (11 y 21 personas): su promedio se mueve con pocos cambios. | - Finance and Customer Support are small teams (11 and 21 people): a few changes move their average.
+- **Operations** tiene el promedio más alto: **163,045 USD**. | - **Operations** has the highest average: **163,045 USD**.
+- **Finance** tiene el más bajo: 100,908 USD. | - **Finance** has the lowest: 100,908 USD.
+- Son equipos de 32 a 36 personas: unos cuantos directivos mueven el promedio. | - These are teams of 32 to 36 people: a few executives move the average.
 == inventario
 Productos con poco inventario | Products running low
-- Los 4 primeros se acaban en unos **4 días** al ritmo de los últimos 30. | - The first 4 run out in about **4 days** at the pace of the last 30.
-- El más urgente por volumen es **Daily Sunscreen SPF50 - Black**: quedan 38 y se vendieron 277. | - The most urgent by volume is **Daily Sunscreen SPF50 - Black**: 38 left and 277 sold.
+- La **Sony Bravia 55 X90L TV - Black** se acaba en **1 día**: quedan 3 y se vendieron 108 en 30 días. | - The **Sony Bravia 55 X90L TV - Black** runs out in **1 day**: 3 left and 108 sold in 30 days.
+- El iPhone 15 128GB también urge en dos colores: alcanza para 4 y 5 días. | - The iPhone 15 128GB is urgent too, in two colors: 4 and 5 days left.
 - La cuenta usa noviembre, que fue un mes alto: podrían durar un poco más. | - The math uses November, a high month, so they could last a bit longer.
 == top-entregados
 Medicamentos más entregados | Most dispensed medicines
-- El **Losartán genérico** va primero con **2,629 piezas** en 12 meses. | - **Generic losartan** leads with **2,629 units** in 12 months.
-- 8 de los 10 son genéricos. | - 8 of the 10 are generics.
-- Casi todos son para enfermedades crónicas, como presión alta, diabetes y colesterol. | - Almost all are for chronic conditions such as high blood pressure, diabetes and cholesterol.
+- **Glucophage** (metformina) va primero con **3,219 piezas** en 12 meses. | - **Glucophage** (metformin) leads with **3,219 units** in 12 months.
+- Tres de la lista son para el estómago: Losec, Protonix y Nexium. | - Three on the list are for the stomach: Losec, Protonix and Nexium.
+- Tempra, el paracetamol, va cuarto con 2,703. | - Tempra, a paracetamol, is fourth with 2,703.
 == antibioticos
 Recetas de antibiótico por mes | Antibiotic prescriptions per month
-- En seis meses se recetaron **1,090 antibióticos**. | - In six months, **1,090 antibiotics** were prescribed.
-- Noviembre fue el mes más alto con 252, casi el doble que julio (129). | - November was the highest month with 252, almost twice July (129).
-- También subió su parte del total: de 3.9 % en julio a 6.4 % en noviembre. | - Their share grew too: from 3.9% in July to 6.4% in November.
+- En seis meses se recetaron **1,987 antibióticos**. | - In six months, **1,987 antibiotics** were prescribed.
+- Octubre fue el mes más alto con 367; agosto, el más bajo con 296. | - October was the highest month with 367; August the lowest with 296.
+- Su parte del total casi no cambia: entre 8.4 % y 9.7 %. | - Their share barely changes: between 8.4% and 9.7%.
 == controlados
 Controlados por especialidad en 2026 | Controlled medicines by specialty in 2026
-- **Medicina general** receta más: **152 controlados**, el 46 % del total. | - **General medicine** prescribes the most: **152 controlled**, 46% of the total.
-- Es por volumen: solo el 0.8 % de sus recetas son de controlados. | - It is volume: only 0.8% of its prescriptions are controlled.
-- **Dermatología** tiene la proporción más alta, 1.2 %, pero son 16 recetas. | - **Dermatology** has the highest share, 1.2%, but that is 16 prescriptions.
+- **Medicina general** receta más: **244 controlados**, el 10 % del total. | - **General medicine** prescribes the most: **244 controlled**, 10% of the total.
+- También tiene la proporción más alta: 6.9 % de sus recetas. | - It also has the highest share: 6.9% of its prescriptions.
+- Las demás no están lejos: van de 5 % a 6.7 %. | - The rest are not far: from 5% to 6.7%.
 == sucursales
 Piezas por metro cuadrado en 2026 | Units per square meter in 2026
-- **Oaxaca Centro** aprovecha mejor su espacio: **10.2 piezas por m²** con solo 113 m². | - **Oaxaca Centro** uses its space best: **10.2 units per m²** with only 113 m².
-- De estas 10, la que más piezas entrega es **Morelia Centro**, con 1,321. | - Of these 10, **Morelia Centro** dispenses the most units: 1,321.
-- 7 de las 10 están en el centro de su ciudad. | - 7 of the 10 are downtown branches.
+- **Ciudad Juárez Oriente** aprovecha mejor su espacio: **15.3 piezas por m²** con solo 49 m². | - **Ciudad Juárez Oriente** uses its space best: **15.3 units per m²** with only 49 m².
+- También es la que más piezas entrega de estas 10: 750. | - It also dispenses the most units of these 10: 750.
+- Todas son chicas: ninguna pasa de 66 m². | - They are all small: none is over 66 m².
 == aseguradoras
 Quién paga las entregas en 2026 | Who pays for deliveries in 2026
-- Las aseguradoras cubren cerca del **62 %** de lo que se cobra a sus pacientes. | - Insurers cover about **62%** of what their patients are charged.
-- El 65 % de las entregas es de pacientes **sin seguro**: 23,859. | - 65% of deliveries go to patients with **no insurance**: 23,859.
-- **Seguros Horizonte** es la que más paga: 750,341 MXN. | - **Seguros Horizonte** pays the most: 750,341 MXN.
+- El 63 % de las entregas es de pacientes **sin seguro**: 23,500. | - 63% of deliveries go to patients with **no insurance**: 23,500.
+- En las demás, la aseguradora cubre entre 20.6 % y 23.7 %: muchos pagan sin usar su seguro. | - In the rest, the insurer covers between 20.6% and 23.7%: many pay without using their insurance.
+- **Allianz** es la que más paga: 179,500 MXN. | - **Allianz** pays the most: 179,500 MXN.
 == margen
 Margen por clase de medicamento | Margin by class of medicine
-- Los **antidiabéticos** dejan **1,413,707 MXN**, el 37 % del margen total. | - **Diabetes medicines** bring **1,413,707 MXN**, 37% of the total margin.
-- El porcentaje casi no cambia entre clases, de 37.5 % a 40 %: la diferencia la hace el volumen y el precio. | - The percentage barely changes between classes, from 37.5% to 40%: volume and price make the difference.
+- Los **antidiabéticos** dejan **1,705,757 MXN**, el 20 % del margen total. | - **Diabetes medicines** bring **1,705,757 MXN**, 20% of the total margin.
+- Los **analgésicos** son los que más se venden, 7,158 piezas, pero dejan solo 240,972 MXN. | - **Painkillers** sell the most, 7,158 units, but bring only 240,972 MXN.
 - El margen usa precio público menos costo. | - Margin is public price minus cost.
 == entregas-mes
 Entregas por mes de 2026 | Monthly deliveries in 2026
-- Noviembre es el mes más alto: **3,850 entregas** y 4,834 piezas. | - November is the highest month: **3,850 deliveries** and 4,834 units.
-- Junio fue el más bajo, con 3,074; desde entonces suben cada mes. | - June was the lowest, with 3,074; they have grown every month since.
-- De junio a noviembre crecieron 25 %. | - From June to November they grew 25%.
+- Noviembre es el mes más alto: **4,335 entregas** y 6,526 piezas. | - November is the highest month: **4,335 deliveries** and 6,526 units.
+- Junio fue el más bajo, con 2,965. | - June was the lowest, with 2,965.
+- De junio a noviembre crecieron 46 %. | - From June to November they grew 46%.
 == sin-surtir
 Recetas sin surtir en 2026 | Prescriptions never filled in 2026
-- De 39,087 recetas, **2,355 no se surtieron**: el 6 %. | - Out of 39,087 prescriptions, **2,355 were never filled**: 6%.
-- Las clases están parejas, de 4.4 % a 6.7 %. | - Classes are close to each other, from 4.4% to 6.7%.
-- En número, los **antihipertensivos** pesan más: 527 recetas. | - By count, **blood pressure medicines** weigh the most: 527 prescriptions.
+- De 39,169 recetas, **15,355 no se surtieron**: el 39 %. | - Out of 39,169 prescriptions, **15,355 were never filled**: 39%.
+- Las clases están parejas, de 36.1 % a 44.7 %. | - Classes are close to each other, from 36.1% to 44.7%.
+- En número, los **analgésicos** pesan más: 1,874 recetas. | - By count, **painkillers** weigh the most: 1,874 prescriptions.
 == horario
 Inasistencias por hora de la cita | No-shows by appointment time
-- A las **17:00** falta el **13.8 %**, el horario más alto. | - At **17:00**, **13.8%** don’t show up, the highest of the day.
-- Desde las 14:00 falta el 12.9 %; antes, el 7.1 %. | - From 14:00 on, 12.9% miss it; before that, 7.1%.
-- El dato dice cuándo faltan, no por qué. Un recordatorio por la tarde sería una buena prueba. | - The data says when, not why. An afternoon reminder would be a good test.
+- A las **11:00** falta el **3.5 %**, el horario más alto, pero por muy poco. | - At **11:00**, **3.5%** don’t show up, the highest of the day, but only just.
+- El más bajo es a las 13:00, con 2.5 %. | - The lowest is 13:00, with 2.5%.
+- Con diferencias así de chicas, la hora no explica las faltas. | - With gaps this small, the hour doesn’t explain the no-shows.
 == estudios
 Estudios más realizados en 2026 | Most performed studies in 2026
-- La **Biometría hemática** va primero con **2,227 estudios**. | - The **Biometría hemática** (blood count) leads with **2,227**.
-- 8 de los 10 son de laboratorio. | - 8 of the 10 are lab tests.
-- Fuera del laboratorio destacan la radiografía de tórax (517) y el ultrasonido abdominal (506). | - Outside the lab, chest X-ray (517) and abdominal ultrasound (506) stand out.
+- El de **tiroides (TSH)** va primero con **760 estudios**. | - The **thyroid test (TSH)** leads with **760**.
+- La lista está muy pareja: el décimo tiene 693. | - The list is very close: the tenth has 693.
+- El check-up completo es el más caro de los 10, 2,850.81 MXN, y aun así se hizo 734 veces. | - The full check-up is the most expensive of the 10, 2,850.81 MXN, and was still done 734 times.
 == cobranza
 Cobranza | Collections
-- Faltan por cobrar **2,091,732 MXN**, el 10 % de lo facturado. | - **2,091,732 MXN** is still to be collected, 10% of what was billed.
-- Más de la mitad ya venció: 1,112,722 MXN en 1,720 facturas. | - More than half is overdue: 1,112,722 MXN in 1,720 invoices.
-- Lo demás, 979,010 MXN, está pendiente pero a tiempo. | - The rest, 979,010 MXN, is pending but on time.
+- Faltan por cobrar **11,624,365 MXN**, el 22.5 % de lo facturado. | - **11,624,365 MXN** is still to be collected, 22.5% of what was billed.
+- De eso, 3,769,361 MXN ya venció, en 2,454 facturas. | - Of that, 3,769,361 MXN is overdue, in 2,454 invoices.
+- Lo demás, 7,855,004 MXN, está pendiente pero a tiempo. | - The rest, 7,855,004 MXN, is pending but on time.
 == margen
 Margen por tipo de estudio en 2026 | Margin by type of study in 2026
-- **Laboratorio** deja **3,835,271 MXN**, el 54 % del margen. | - The **lab** brings **3,835,271 MXN**, 54% of the margin.
-- También tiene el porcentaje más alto: 69.6 %. | - It also has the highest percentage: 69.6%.
-- **Resonancia** tiene el más bajo, 44.4 %, pero con solo 207 estudios deja 498,574 MXN. | - **MRI** has the lowest, 44.4%, yet only 207 studies bring 498,574 MXN.
+- **Imagenología** deja **9,898,020 MXN**, el 52 % del margen. | - **Imaging** brings **9,898,020 MXN**, 52% of the margin.
+- El **laboratorio** tiene el porcentaje más alto, 72 %, con 8,029 estudios. | - The **lab** has the highest percentage, 72%, with 8,029 studies.
+- Los paquetes tienen el más bajo, 66.7 %, y aun así dejan 2,845,354 MXN. | - Packages have the lowest, 66.7%, and still bring 2,845,354 MXN.
 == sucursales
 Inasistencias por sucursal en 2026 | No-shows by branch in 2026
-- La **sucursal 7** tiene la más alta: **12 %**. | - **Branch 7** has the highest: **12%**.
-- Le sigue la 8 con 10.6 %; las demás están entre 7.3 % y 8.4 %. | - Branch 8 follows with 10.6%; the rest sit between 7.3% and 8.4%.
-- En número de personas pesa más la sucursal 1, con 366, porque es la más grande. | - By number of people, branch 1 weighs more, with 366, because it is the largest.
+- La **sucursal 1** tiene la más alta: **3.8 %**, con 95 personas. | - **Branch 1** has the highest: **3.8%**, with 95 people.
+- Le sigue la 4 con 3.4 %; las demás están entre 2.5 % y 3 %. | - Branch 4 follows with 3.4%; the rest sit between 2.5% and 3%.
+- Todas atienden casi las mismas citas, así que se pueden comparar. | - They all handle almost the same number of appointments, so they can be compared.
 == citas-mes
 Citas por mes de 2026 | Monthly appointments in 2026
-- Octubre fue el mes más alto: **2,161 citas**. | - October was the highest month: **2,161 appointments**.
-- Julio fue el más bajo, con 1,672. | - July was the lowest, with 1,672.
-- En octubre se realizó el 79 % de las citas. | - In October, 79% of appointments took place.
+- Octubre fue el mes más alto: **2,278 citas**. | - October was the highest month: **2,278 appointments**.
+- Febrero fue el más bajo, con 1,678. | - February was the lowest, with 1,678.
+- En octubre se realizó el 92 % de las citas. | - In October, 92% of appointments took place.
 == referidos
 Quién refiere más pacientes en 2026 | Top referrals in 2026
-- El **Dr. Fernando Romero Jiménez** manda más: **805 citas** de 763 pacientes. | - **Dr. Fernando Romero Jiménez** sends the most: **805 appointments** from 763 patients.
-- Los tres primeros suman 1,948 citas. | - The top three add up to 1,948 appointments.
+- **Noemí Espinoza** manda más: **781 citas** de 748 pacientes. | - **Noemí Espinoza** sends the most: **781 appointments** from 748 patients.
+- Los tres primeros suman 2,001 citas. | - The top three add up to 2,001 appointments.
 - Solo cuenta las citas que tienen el dato de quién refirió. | - It only counts appointments that record who referred them.
 == equipos
 Estado de los equipos | Machine status
-- Hay **12 equipos en mantenimiento** y 2 dados de baja, de 80. | - **12 machines are in maintenance** and 2 are retired, out of 80.
-- **Laboratorio** es el que más tiene parados: 4 de 19. | - The **lab** has the most down: 4 of 19.
-- De resonancia hay 2 funcionando de 3: cada una que para se nota más. | - Only 2 of 3 MRI machines work, so each one that stops is felt more.
+- Hay **10 equipos en mantenimiento** y 8 dados de baja, de 80. | - **10 machines are in maintenance** and 8 are retired, out of 80.
+- **Hematología** es la que más tiene parados: 4 de 9. | - **Hematology** has the most down: 4 of 9.
+- De resonancia trabajan 6 de 8. | - 6 of 8 MRI machines are working.
