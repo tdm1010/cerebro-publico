@@ -33,7 +33,11 @@ It needs Node 24.
 | `npm run prueba` | Runs the tests |
 | `node herramientas/guarda.js` | Checks the saved questions against the data |
 
-On Vercel, connect the repo and add `ANTHROPIC_API_KEY`. Optional: `MODELO`, `ORIGENES` (which pages may use it), `POR_MINUTO` and `POR_HORA`.
+On Vercel, connect the repo and add `ANTHROPIC_API_KEY`. Optional: `MODELO`, `ORIGENES` (which pages may use it), `POR_MINUTO`, `POR_PERSONA`, `POR_HORA` and `POR_DIA`.
+
+## Abuse limits
+
+It only answers my page, only about these four topics and only short messages. There are limits per person, hour, day and question, a per-address limit in the Vercel firewall and, last, a monthly spend cap on the Anthropic account: when it is reached, the AI rests and the page keeps working with its saved answers.
 
 ## Privacy
 

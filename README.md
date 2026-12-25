@@ -33,7 +33,11 @@ Necesita Node 24.
 | `npm run prueba` | Corre las pruebas |
 | `node herramientas/guarda.js` | Comprueba las preguntas guardadas contra los datos |
 
-En Vercel se conecta el repo y se agrega `ANTHROPIC_API_KEY`. Opcionales: `MODELO`, `ORIGENES` (qué páginas pueden usarla), `POR_MINUTO` y `POR_HORA`.
+En Vercel se conecta el repo y se agrega `ANTHROPIC_API_KEY`. Opcionales: `MODELO`, `ORIGENES` (qué páginas pueden usarla), `POR_MINUTO`, `POR_PERSONA`, `POR_HORA` y `POR_DIA`.
+
+## Candados contra abuso
+
+Solo contesta a mi página, solo sobre estos cuatro temas y con mensajes cortos. Hay topes por persona, por hora, por día y por pregunta, un límite por dirección en el cortafuegos de Vercel y, al final, un tope de gasto mensual en la cuenta de Anthropic: al llegar, la IA descansa y la página sigue con sus respuestas guardadas.
 
 ## Privacidad
 
