@@ -3,6 +3,7 @@ id: yo-product-design
 tipo: sobre-mi
 titulo: Product design
 resumen: Do you design products too?
+claves: design diseno disenas product producto productos ux ui interface interfaz prototype
 origen: pagina
 ---
 

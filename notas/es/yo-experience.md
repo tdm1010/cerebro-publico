@@ -3,6 +3,7 @@ id: yo-experience
 tipo: sobre-mi
 titulo: Experiencia
 resumen: ¿Qué experiencia tienes?
+claves: experience experiencia career carrera laboral history trayectoria jobs empleos trabajos puestos resume cv curriculum companies, donde has trabajado, where have you worked, cuantos anos, how many years
 origen: pagina
 ---
 

@@ -3,6 +3,7 @@ id: yo-who-i-am
 tipo: sobre-mi
 titulo: Who I am
 resumen: Who are you?
+claves: who are you, quien eres, quien es tomas, who is tomas, about you, sobre ti, acerca, introduce yourself, presentate, resumen summary bio perfil profile, a que te dedicas, que haces, what do you do, cuentame de ti, hablame de ti, tell me about yourself
 origen: pagina
 ---
 

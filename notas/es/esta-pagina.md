@@ -3,6 +3,7 @@ id: esta-pagina
 tipo: demo
 titulo: Cómo funciona esta página
 resumen: De dónde salen las respuestas del chat
+claves: esta página, tu página, este sitio, tu sitio, cómo la hiciste, persona real, eres una persona, eres real, eres una ia, eres un bot, eres humano, versión digital, chatbot, con quién hablo
 origen: a mano
 ---
 

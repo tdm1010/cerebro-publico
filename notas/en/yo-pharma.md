@@ -3,6 +3,7 @@ id: yo-pharma
 tipo: sobre-mi
 titulo: Pharma
 resumen: What have you done in pharma?
+claves: pharma farma farmaceutica pharmaceutical clinical clinicos clinico science virus laboratorio lab cdisc usdm biopharma
 origen: pagina
 ---
 

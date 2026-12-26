@@ -3,6 +3,7 @@ id: yo-leading-teams
 tipo: sobre-mi
 titulo: Leading teams
 resumen: Do you lead teams?
+claves: lead leads leader leadership lidera lideras lider liderazgo team teams equipo equipos people personas manage mentor
 origen: pagina
 ---
 

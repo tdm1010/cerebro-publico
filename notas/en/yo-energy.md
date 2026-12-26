@@ -3,6 +3,7 @@ id: yo-energy
 tipo: sobre-mi
 titulo: Energy
 resumen: And in energy?
+claves: energy energia electric electrico electricity electricidad utility medidores meters power bravos
 origen: pagina
 ---
 

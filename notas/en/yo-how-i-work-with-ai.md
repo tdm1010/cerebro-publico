@@ -3,6 +3,7 @@ id: yo-how-i-work-with-ai
 tipo: sobre-mi
 titulo: How I work with AI
 resumen: How do you work with AI?
+claves: framework metodo method workflow claude productivity productividad brain cerebro memoria memory, how do you work, como trabajas, work with ai, trabajas con ia, usas ia
 origen: pagina
 ---
 

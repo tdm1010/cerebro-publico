@@ -3,6 +3,7 @@ id: esta-pagina
 tipo: demo
 titulo: How this page works
 resumen: Where the chat gets its answers
+claves: this page, your page, this website, your website, this site, real person, are you real, are you an ai, are you a bot, are you human, digital version, chatbot, who am i talking to
 origen: a mano
 ---
 

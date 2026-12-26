@@ -3,6 +3,7 @@ id: yo-strengths
 tipo: sobre-mi
 titulo: Strengths
 resumen: What are your strengths?
+claves: strengths qualities quality soft cualidades cualidad virtudes fortalezas caracter personalidad personality distingue different diferente destacas valor aportas, como eres trabajando, what makes you different, que te distingue, why hire you, por que contratarte, como persona
 origen: pagina
 ---
 

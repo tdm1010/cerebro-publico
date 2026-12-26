@@ -3,6 +3,7 @@ id: yo-best-results
 tipo: sobre-mi
 titulo: Mejores resultados
 resumen: ¿Cuáles son tus mejores resultados?
+claves: best mejores results resultados achievements logros proud orgulloso impact impacto numbers numeros cifras success exito
 origen: pagina
 ---
 

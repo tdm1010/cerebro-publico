@@ -3,6 +3,7 @@ id: yo-certifications
 tipo: sobre-mi
 titulo: Certifications
 resumen: Which certifications do you have?
+claves: certification certifications certified certificado certificados certificaciones certificacion credentials credly badge examen
 origen: pagina
 ---
 

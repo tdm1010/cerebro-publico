@@ -3,6 +3,7 @@ id: yo-data-platforms
 tipo: sobre-mi
 titulo: Data platforms
 resumen: What about data platforms?
+claves: data datos lake lakehouse warehouse pipelines etl plataforma plataformas platforms
 origen: pagina
 ---
 

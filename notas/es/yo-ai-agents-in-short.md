@@ -3,6 +3,7 @@ id: yo-ai-agents-in-short
 tipo: sobre-mi
 titulo: Agentes de IA, en corto
 resumen: ¿Qué has hecho con agentes de IA?
+claves: agentic agentes agente agents agent ia ai inteligencia artificial generativa generative, proyectos de ia, ai projects, agentes de ia, ai agents
 origen: pagina
 ---
 
