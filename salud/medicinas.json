@@ -1,0 +1,498 @@
+[
+ {
+  "es": "paracetamol",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0005aafa-08f8-4990-a54d-cc097195708f",
+  "cuidados": [
+   "higado",
+   "anticoagulante"
+  ]
+ },
+ {
+  "es": "ibuprofeno",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00653b7c-7099-487e-9a01-e89781c21323",
+  "cuidados": [
+   "higado",
+   "rinon",
+   "estomago",
+   "presion",
+   "corazon",
+   "anticoagulante",
+   "asma"
+  ]
+ },
+ {
+  "es": "naproxeno",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00bd8490-f280-4336-b13d-0e11c0bf4586",
+  "cuidados": [
+   "higado",
+   "rinon",
+   "estomago",
+   "presion",
+   "corazon",
+   "anticoagulante",
+   "asma"
+  ]
+ },
+ {
+  "es": "ácido acetilsalicílico",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0058175f-3474-40c3-a046-6cfaec86d84b",
+  "cuidados": [
+   "higado",
+   "rinon",
+   "estomago",
+   "presion",
+   "corazon",
+   "anticoagulante",
+   "asma",
+   "diabetes"
+  ]
+ },
+ {
+  "es": "butilhioscina",
+  "org": "AEMPS (España)",
+  "url": "https://cima.aemps.es/cima/dochtml/p/18221/P_18221.html",
+  "cuidados": [
+   "higado",
+   "rinon",
+   "corazon",
+   "asma",
+   "prostata",
+   "glaucoma",
+   "antidepresivo"
+  ]
+ },
+ {
+  "es": "oximetazolina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03332596-2c37-4771-b13b-ab766e616866",
+  "cuidados": [
+   "presion",
+   "corazon",
+   "diabetes",
+   "prostata",
+   "tiroides"
+  ]
+ },
+ {
+  "es": "mentol, alcanfor y eucalipto",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=22916978-303d-e62a-e063-6394a90a2100",
+  "cuidados": [
+   "asma"
+  ]
+ },
+ {
+  "es": "fluticasona",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0370ef12-9199-e2ef-ef85-7d2c7d413bc9",
+  "cuidados": [
+   "asma",
+   "glaucoma"
+  ]
+ },
+ {
+  "es": "mentol",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0028be18-5162-ff51-e063-6294a90ae517",
+  "cuidados": [
+   "asma"
+  ]
+ },
+ {
+  "es": "pectina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23cf2ba5-9d4d-409b-ab0e-a1d702f0bb15",
+  "cuidados": []
+ },
+ {
+  "es": "bencidamina",
+  "org": "AEMPS (España)",
+  "url": "https://cima.aemps.es/cima/dochtml/p/83540/P_83540.html",
+  "cuidados": [
+   "asma"
+  ]
+ },
+ {
+  "es": "benzocaína",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0070858b-e02e-431f-a7c2-313fef01791b",
+  "cuidados": []
+ },
+ {
+  "es": "extracto de hiedra",
+  "org": "AEMPS (España)",
+  "url": "https://cima.aemps.es/cima/dochtml/p/81847/P_81847.html",
+  "cuidados": [
+   "estomago"
+  ]
+ },
+ {
+  "es": "dextrometorfano",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=234e6a2c-a280-4a39-8777-9316e9d681fb",
+  "cuidados": [
+   "asma",
+   "antidepresivo"
+  ]
+ },
+ {
+  "es": "guaifenesina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c40e3b-6962-dfb4-e063-6294a90afec6",
+  "cuidados": [
+   "asma"
+  ]
+ },
+ {
+  "es": "ambroxol",
+  "org": "AEMPS (España)",
+  "url": "https://cima.aemps.es/cima/dochtml/p/63626/P_63626.html",
+  "cuidados": [
+   "higado",
+   "rinon"
+  ]
+ },
+ {
+  "es": "acetilcisteína",
+  "org": "AEMPS (España)",
+  "url": "https://cima.aemps.es/cima/dochtml/p/67988/P_67988.html",
+  "cuidados": [
+   "estomago",
+   "asma"
+  ]
+ },
+ {
+  "es": "loratadina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0038bc38-c205-4d8d-ab78-1abbcd76829e",
+  "cuidados": [
+   "higado",
+   "rinon"
+  ]
+ },
+ {
+  "es": "cetirizina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=013ce40e-37c9-4b84-b530-ed895f60ce0e",
+  "cuidados": [
+   "higado",
+   "rinon",
+   "sueno"
+  ]
+ },
+ {
+  "es": "fexofenadina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=036f8eaa-7eb9-46f4-b42e-3c8c7e49e450",
+  "cuidados": [
+   "rinon"
+  ]
+ },
+ {
+  "es": "clorfenamina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01a1a91e-04ba-4526-8946-10483932b30c",
+  "cuidados": [
+   "prostata",
+   "glaucoma",
+   "sueno"
+  ]
+ },
+ {
+  "es": "difenhidramina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01906eed-78ee-f2a1-e063-6294a90a809b",
+  "cuidados": [
+   "prostata",
+   "glaucoma",
+   "sueno"
+  ]
+ },
+ {
+  "es": "carbonato de calcio",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0108b97f-02e9-4f86-9f33-cde4f919affd",
+  "cuidados": []
+ },
+ {
+  "es": "hidróxido de aluminio y magnesio",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17947ccd-6f11-d4cd-e063-6294a90a108a",
+  "cuidados": [
+   "rinon"
+  ]
+ },
+ {
+  "es": "alginato y bicarbonato de sodio",
+  "org": "AEMPS (España)",
+  "url": "https://cima.aemps.es/cima/dochtml/p/79613/P_79613.html",
+  "cuidados": [
+   "rinon",
+   "corazon",
+   "tiroides"
+  ]
+ },
+ {
+  "es": "famotidina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=018b02e8-1005-4736-a4fc-962881f52adf",
+  "cuidados": [
+   "rinon"
+  ]
+ },
+ {
+  "es": "omeprazol",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0057cb91-fc5e-8e9d-a926-299405c5c3a8",
+  "cuidados": []
+ },
+ {
+  "es": "simeticona",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0050b639-5fb6-4503-ae73-e319cf037027",
+  "cuidados": []
+ },
+ {
+  "es": "subsalicilato de bismuto",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=015ca07a-f6b5-4741-a7b0-821cf6d4e418",
+  "cuidados": [
+   "estomago",
+   "anticoagulante",
+   "diabetes"
+  ]
+ },
+ {
+  "es": "loperamida",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01da76d0-1979-4c45-9d39-c72ae4e4ffe2",
+  "cuidados": [
+   "higado",
+   "corazon",
+   "sueno"
+  ]
+ },
+ {
+  "es": "sales de rehidratación oral",
+  "org": "AEMPS (España)",
+  "url": "https://cima.aemps.es/cima/dochtml/p/55838/P_55838.html",
+  "cuidados": [
+   "higado",
+   "rinon",
+   "diabetes"
+  ]
+ },
+ {
+  "es": "psyllium",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04e2cb67-b092-47ee-9463-cf30ab2fb2a5",
+  "cuidados": []
+ },
+ {
+  "es": "polietilenglicol",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=006a9eca-400f-47f5-bee5-facf7034043e",
+  "cuidados": [
+   "rinon"
+  ]
+ },
+ {
+  "es": "senósidos",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05a54614-a6ad-4861-87b8-9e2ee49bad20",
+  "cuidados": []
+ },
+ {
+  "es": "bisacodilo",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=016a4920-77a7-4ac3-8d9d-fd2f564dfee6",
+  "cuidados": []
+ },
+ {
+  "es": "glicerina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=022dd494-cb3c-4fa7-be99-4c38fabdc612",
+  "cuidados": []
+ },
+ {
+  "es": "hamamelis",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0098c983-c518-4a14-8635-c7bdde7bff4f",
+  "cuidados": []
+ },
+ {
+  "es": "dimenhidrinato",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00a327c6-6b86-4702-8c04-55c405c1404c",
+  "cuidados": [
+   "prostata",
+   "glaucoma",
+   "sueno"
+  ]
+ },
+ {
+  "es": "mentol en gel",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=006e457d-bfcd-791a-e063-6294a90a8d66",
+  "cuidados": []
+ },
+ {
+  "es": "diclofenaco",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005299ac-b6de-511f-e063-6294a90a29e0",
+  "cuidados": [
+   "higado",
+   "rinon",
+   "estomago",
+   "presion",
+   "corazon",
+   "anticoagulante",
+   "asma"
+  ]
+ },
+ {
+  "es": "salicilato de metilo y mentol",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0056b952-9870-485a-9f35-f985472875a9",
+  "cuidados": []
+ },
+ {
+  "es": "lidocaína",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=008abaaa-5e12-4246-a7f5-66f3966acf28",
+  "cuidados": []
+ },
+ {
+  "es": "capsaicina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0090ca38-6433-45c4-9453-edf2788c14c6",
+  "cuidados": []
+ },
+ {
+  "es": "calamina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=90d9d908-57ea-4062-ade0-8a4888939c91",
+  "cuidados": []
+ },
+ {
+  "es": "avena coloidal",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=026bb3a1-3e01-1530-e063-6294a90ab1b1",
+  "cuidados": []
+ },
+ {
+  "es": "hidrocortisona",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00040bfe-001a-484e-bec0-e21e8b27f369",
+  "cuidados": []
+ },
+ {
+  "es": "petrolato",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0397507d-4b6e-c679-e063-6294a90a0b33",
+  "cuidados": []
+ },
+ {
+  "es": "óxido de zinc",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00283894-ddc6-0faa-e063-6394a90ae47c",
+  "cuidados": []
+ },
+ {
+  "es": "peróxido de benzoilo",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00fb1ee5-6076-4980-8507-9e58a96e6a6b",
+  "cuidados": []
+ },
+ {
+  "es": "ácido salicílico",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00025ea5-d15f-49d2-a52a-6c1bd8c6a033",
+  "cuidados": []
+ },
+ {
+  "es": "adapaleno",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0682cb55-6ae3-437f-e063-6294a90ac510",
+  "cuidados": []
+ },
+ {
+  "es": "permetrina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=056fb377-34dd-4d33-83d7-c895b105f574",
+  "cuidados": [
+   "asma"
+  ]
+ },
+ {
+  "es": "clotrimazol",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0052992a-819c-4c55-bd88-201a09a3573a",
+  "cuidados": []
+ },
+ {
+  "es": "terbinafina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a9e890c-1eed-4fde-a484-852a4dd135c2",
+  "cuidados": []
+ },
+ {
+  "es": "miconazol",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=021b4a31-d7f6-4921-b4b1-cbe832eecd93",
+  "cuidados": []
+ },
+ {
+  "es": "óxido de zinc y dióxido de titanio",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003123d2-9675-fdd2-e063-6294a90a0130",
+  "cuidados": []
+ },
+ {
+  "es": "clorhexidina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a32c299-f7ca-d15c-e063-6294a90af2c1",
+  "cuidados": []
+ },
+ {
+  "es": "yodopovidona",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00002127-02bc-4c66-b0c3-ca29d8224afc",
+  "cuidados": []
+ },
+ {
+  "es": "carboximetilcelulosa",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02b70e2d-8159-4637-a282-9eac1468e786",
+  "cuidados": []
+ },
+ {
+  "es": "ketotifeno",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fe119ad-cb44-4e90-a096-0ed0ba63dc31",
+  "cuidados": []
+ },
+ {
+  "es": "alcohol en gel",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=004452a0-7e99-4487-8311-6e428e3c0f26",
+  "cuidados": []
+ },
+ {
+  "es": "nicotina",
+  "org": "FDA (EE. UU.)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13aa171e-7425-47fc-b618-7759840f0618",
+  "cuidados": [
+   "estomago",
+   "presion",
+   "corazon",
+   "asma",
+   "diabetes",
+   "antidepresivo"
+  ]
+ }
+]
