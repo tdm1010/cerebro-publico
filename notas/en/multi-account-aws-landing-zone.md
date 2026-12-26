@@ -44,6 +44,11 @@ Every change is reviewed before it is applied, and in the test accounts it is cl
 ## What I learned
 Protect from deletion what it would hurt to lose.
 
+## In more detail
+- **Why label at birth**: when a resource is created, an event reports it and a small function adds who created it. It takes seconds. The alternative, going through the account every month asking "whose is this?", is too late.
+- **Orphan resources**: the base of the test accounts also looks for those nobody uses anymore and still cost money.
+- **The scare that became a rule**: a change that looked harmless would have replaced a whole account. Since then, whatever would hurt to lose is protected from deletion.
+
 ## Tools
 AWS Organizations · Terraform · Amazon EventBridge · AWS Lambda
 

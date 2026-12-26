@@ -44,6 +44,11 @@ La solución funcionó en un ambiente de prueba. La meta: ver el gasto en menos 
 ## Lo que aprendí
 Hay que ensayar en casa antes de pedirle accesos al cliente.
 
+## Más a fondo
+- **La fuente**: el Cost and Usage Report en su versión 2.0, que trae el gasto recurso por recurso. Glue lo ordena, Athena lo consulta y QuickSight lo muestra.
+- **La decisión difícil**: dónde vive la solución. Si se queda en la cuenta del proveedor que factura, el cliente la pierde al cambiar de proveedor. Por eso va en una cuenta del cliente.
+- **Qué haría distinto**: confirmar desde la primera plática quién es dueño de la facturación, porque de ahí salen los permisos.
+
 ## Herramientas
 FinOps · AWS Glue · Amazon Athena · Amazon QuickSight
 

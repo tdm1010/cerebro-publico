@@ -1,0 +1,2 @@
+- **What USDM is**: the Unified Study Definitions Model, from CDISC. It describes the design of a clinical study (arms, visits, activities, eligibility criteria and objectives) as data and not as a document, so systems can read it on their own. It came out of the Digital Data Flow initiative by CDISC and TransCelerate, and version 4.0 includes the elements of the ICH M11 protocol.
+- **Why it matters**: a study's definition can be shared and reused without retyping it, and two studies can be compared.

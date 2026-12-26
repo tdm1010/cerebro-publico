@@ -48,6 +48,13 @@ El ganador costó 54 % menos y tardó 7.8 segundos en lugar de 13.9. A cambio, d
 ## Lo que aprendí
 Las pruebas chicas esconden diferencias grandes.
 
+## Más a fondo
+- **Por qué dos rondas**: la primera, chica y barata, descarta. La segunda, grande, decide entre los que quedan. Con 40 conversaciones la diferencia de calidad no se veía; con 700, sí.
+- **El cambio que más importó**: quitar el salto automático a otro modelo cuando algo fallaba. Con él, un resultado podía ser de un modelo que no se estaba midiendo.
+- **Qué se comparó**: costo, tiempo de respuesta, si respeta el formato y qué tan bien detecta los errores del asistente.
+- **El límite de la prueba**: las etiquetas de lo correcto las puso otra IA.
+- **Qué haría distinto**: que una persona revise esas etiquetas y tener los accesos y los datos antes de arrancar.
+
 ## Herramientas
 Amazon Bedrock
 

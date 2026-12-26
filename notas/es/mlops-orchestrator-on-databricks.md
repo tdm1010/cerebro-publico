@@ -39,6 +39,10 @@ La app se certifica una vez y se reutiliza, así cada modelo nuevo no empieza de
 ## Resultado
 La meta: un modelo nuevo trabajando en 2 meses, en lugar de 6 a 9.
 
+## Más a fondo
+- **De dónde salía la demora**: no era entrenar el modelo, era construir y certificar una app completa para cada uno. Certificar una sola app y reutilizarla ataca justo eso.
+- **Qué dispara una predicción**: un evento en las capas del lakehouse. Cuando los datos se actualizan, corre sola.
+
 ## Herramientas
 Databricks · MLOps · MLflow · Delta Lake
 

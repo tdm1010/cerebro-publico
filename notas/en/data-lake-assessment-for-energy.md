@@ -50,6 +50,12 @@ In 2 weeks the company had the design, its cost and a 22-week plan to decide wit
 ## What I learned
 When every decision cites its source, the gaps come to light.
 
+## In more detail
+- **The history**: it is kept in the clean layer and not only in the raw one, because auditors need data that is already readable and has all its changes.
+- **One tool instead of three**: each transformation engine needs its own knowledge, tests and way of failing. With dbt, the rules live in one place.
+- **How I worked**: a log where every decision says where it comes from.
+- **What I would do differently**: cross-check all the documents before delivering, and review the team's workload before committing to weeks.
+
 ## Tools
 AWS · Apache Iceberg · dbt · AWS Lake Formation
 

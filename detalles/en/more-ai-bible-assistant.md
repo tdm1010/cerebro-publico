@@ -1,0 +1,7 @@
+- **Two sizes of text**: I search by verse, which is precise, and answer with the whole passage, which gives context. With that change, a verse that wasn't even in the top 50 results became the first.
+- **Two searches at once**: one by meaning, with vectors, and one by exact word. The first finds "do not be afraid" when you ask about anxiety; the second, a proper name.
+- **Quotes are not guessed**: when you ask for an exact verse, it comes from the database with SQL, not by similarity.
+- **Quality before spending**: each book is checked before turning it into vectors, so I don't pay for badly read text. It takes EPUB, MOBI, DOCX, Markdown and scanned PDF, with OCR.
+- **The app**: a single web app, packaged for iPhone and Android with Capacitor, with a Node.js server and sign-in with Amazon Cognito. The database is Turso.
+- **Privacy**: nobody reads another person's questions.
+- **With other tools too**: the library has an MCP server, so an AI assistant can query it.

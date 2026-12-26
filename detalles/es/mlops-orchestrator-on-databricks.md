@@ -1,0 +1,2 @@
+- **De dónde salía la demora**: no era entrenar el modelo, era construir y certificar una app completa para cada uno. Certificar una sola app y reutilizarla ataca justo eso.
+- **Qué dispara una predicción**: un evento en las capas del lakehouse. Cuando los datos se actualizan, corre sola.

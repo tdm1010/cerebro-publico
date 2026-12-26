@@ -1,0 +1,6 @@
+- **Long answers**: the cloud entry point cuts off at 29 seconds and a query can take longer. So the channel says it is working on it, the agent keeps going in the background, and the answer arrives when it is ready.
+- **One agent, many channels**: the agent never knows whether you write from Teams or WhatsApp. WhatsApp came later and nothing changed in the agent.
+- **Damaged credentials**: a credential can be valid and damaged at the same time. The system tells both cases apart and recovers on its own.
+- **How it got better**: with a fixed list of questions. In the first round it got a little over half right; each miss on the list said what to fix.
+- **How the agent is put together**: with Strands Agents, on Bedrock AgentCore, with Claude as the model.
+- **What I would do differently**: record usage and cost from day one.

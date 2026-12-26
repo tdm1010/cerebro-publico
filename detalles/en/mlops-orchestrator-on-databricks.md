@@ -1,0 +1,2 @@
+- **Where the delay came from**: it wasn't training the model, it was building and certifying a whole app for each one. Certifying a single app and reusing it goes straight at that.
+- **What triggers a prediction**: an event in the lakehouse layers. When the data updates, it runs on its own.

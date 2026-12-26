@@ -1,0 +1,4 @@
+- **The history**: it is kept in the clean layer and not only in the raw one, because auditors need data that is already readable and has all its changes.
+- **One tool instead of three**: each transformation engine needs its own knowledge, tests and way of failing. With dbt, the rules live in one place.
+- **How I worked**: a log where every decision says where it comes from.
+- **What I would do differently**: cross-check all the documents before delivering, and review the team's workload before committing to weeks.

@@ -48,6 +48,13 @@ The winner cost 54% less and took 7.8 seconds instead of 13.9. The trade-off: it
 ## What I learned
 Small tests hide big differences.
 
+## In more detail
+- **Why two rounds**: the first, small and cheap, rules out. The second, large, decides between those left. With 40 conversations the difference in quality didn't show; with 700 it did.
+- **The change that mattered most**: removing the automatic jump to another model when something failed. With it, a result could belong to a model that wasn't being measured.
+- **What was compared**: cost, response time, whether it follows the format, and how well it catches the assistant's mistakes.
+- **The limit of the test**: the labels for what is correct came from another AI.
+- **What I would do differently**: have a person review those labels, and have access and data before starting.
+
 ## Tools
 Amazon Bedrock
 

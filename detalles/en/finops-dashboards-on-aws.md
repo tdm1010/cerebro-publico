@@ -1,0 +1,3 @@
+- **The source**: the Cost and Usage Report, version 2.0, which has spending resource by resource. Glue organizes it, Athena queries it and QuickSight shows it.
+- **The hard decision**: where the solution lives. If it stays in the account of the provider that does the billing, the client loses it when they change provider. So it goes in an account of the client's.
+- **What I would do differently**: confirm in the first conversation who owns the billing, because permissions come from there.

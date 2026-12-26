@@ -49,6 +49,13 @@ It was tested in an internal pilot, with no real patients.
 ## What I learned
 Critical rules belong in code. When they were only in the prompt, the model skipped them twice.
 
+## In more detail
+- **Data first, conversation second**: an agent without its catalog makes products up. So the data platform had to be ready before polishing how it talks.
+- **What it doesn't do**: it gives no prices or stock, and it doesn't diagnose. It guides, and sends people to a branch or a doctor.
+- **How it searches**: medical documents are split and stored as vectors in S3 Vectors, and it searches by meaning. Whether it found the right document and whether the answer was safe are measured separately, because they are two different failures.
+- **Who grades the grader**: another AI helps review the answers, and I tested that one too. A grader can approve because it saw nothing, or reject good answers.
+- **Changes**: the infrastructure is in Terraform, and a change doesn't go through if the test cases get worse.
+
 ## Tools
 Amazon Bedrock · WhatsApp
 

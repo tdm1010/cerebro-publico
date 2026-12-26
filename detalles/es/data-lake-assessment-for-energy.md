@@ -1,0 +1,4 @@
+- **El historial**: se guarda en la capa limpia y no solo en la cruda, porque a los auditores les sirve un dato ya entendible y con todos sus cambios.
+- **Una herramienta en vez de tres**: cada motor de transformación pide su propio conocimiento, sus pruebas y su forma de fallar. Con dbt, las reglas viven en un solo lugar.
+- **Cómo trabajé**: una bitácora donde cada decisión cita de dónde sale.
+- **Qué haría distinto**: cruzar todos los documentos entre sí antes de entregar, y revisar la carga del equipo antes de comprometer semanas.

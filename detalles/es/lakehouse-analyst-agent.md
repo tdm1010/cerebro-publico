@@ -1,0 +1,6 @@
+- **Respuestas largas**: la puerta de entrada de la nube corta a los 29 segundos y una consulta puede tardar más. Por eso el canal avisa que ya está trabajando, el agente sigue en segundo plano y la respuesta llega cuando está lista.
+- **Un solo agente, muchos canales**: el agente nunca sabe si le hablan por Teams o por WhatsApp. WhatsApp entró después y al agente no se le cambió nada.
+- **Credenciales dañadas**: una credencial puede estar vigente y dañada a la vez. El sistema distingue los dos casos y se recupera solo.
+- **Cómo mejoró**: con una lista fija de preguntas. En la primera ronda contestó bien poco más de la mitad; cada falla de la lista dijo qué arreglar.
+- **Cómo está armado el agente**: con Strands Agents, sobre Bedrock AgentCore, con Claude como modelo.
+- **Qué haría distinto**: registrar el uso y el costo desde el primer día.

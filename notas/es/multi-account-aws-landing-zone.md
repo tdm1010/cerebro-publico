@@ -44,6 +44,11 @@ Ningún cambio se aplica sin revisión, y en las cuentas de prueba se sabe quié
 ## Lo que aprendí
 Hay que proteger contra el borrado lo que duele perder.
 
+## Más a fondo
+- **Por qué etiquetar al nacer**: cuando se crea un recurso, un evento lo avisa y una función pequeña le pone quién lo creó. Tarda segundos. La alternativa, revisar la cuenta cada mes y preguntar «¿de quién es esto?», llega tarde.
+- **Recursos huérfanos**: la base de las cuentas de prueba también busca los que ya nadie usa y siguen cobrando.
+- **El susto que dejó una regla**: un cambio que parecía inofensivo habría reemplazado una cuenta completa. Desde entonces, lo que duele perder lleva protección contra el borrado.
+
 ## Herramientas
 AWS Organizations · Terraform · Amazon EventBridge · AWS Lambda
 

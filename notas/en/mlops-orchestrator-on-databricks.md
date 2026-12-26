@@ -39,6 +39,10 @@ The app is certified once and reused, so a new model doesn’t start from scratc
 ## Result
 The goal: a new model in production in 2 months instead of 6 to 9.
 
+## In more detail
+- **Where the delay came from**: it wasn't training the model, it was building and certifying a whole app for each one. Certifying a single app and reusing it goes straight at that.
+- **What triggers a prediction**: an event in the lakehouse layers. When the data updates, it runs on its own.
+
 ## Tools
 Databricks · MLOps · MLflow · Delta Lake
 

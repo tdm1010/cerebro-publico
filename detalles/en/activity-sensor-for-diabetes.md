@@ -1,0 +1,4 @@
+- **What it measured**: steps, heart rate, temperature and sleep quality.
+- **The algorithms**: I programmed how to get each measure out of the signal. Steps come from a motion sensor (IMU).
+- **The device**: I designed the circuit and the physical prototype, and programmed the microcontroller that runs it.
+- **Where**: at Universidad Iberoamericana's applied research institute, as an intern, in 2019.

@@ -9,6 +9,7 @@ De aquí contesta mi página personal. Son notas de texto unidas por enlaces, tr
 | Carpeta | Qué es |
 |---|---|
 | `notas/es`, `notas/en` | Mis proyectos, arquitecturas, aprendizajes y aptitudes. Se abren con Obsidian o con cualquier editor. |
+| `detalles/` | Lo técnico de cada proyecto que en la página no cabe. `herramientas/importar.js` lo suma a su nota. |
 | `salud/fuentes.json` | Los textos completos de 222 páginas de salud de MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.) y NIDDK, en español. Son de dominio público; se actualizan con `herramientas/fuentes.js`. |
 | `salud/fichas.txt` | Fichas escritas con mis palabras a partir de fuentes públicas (MedlinePlus, CDC, NIDDK), con su enlace. |
 | `salud/medicinas.json` | De dónde salen los avisos de cada medicina del catálogo: su etiqueta oficial en openFDA (FDA de EE. UU., dominio público) o, si allá no se vende, en CIMA (AEMPS de España). Se actualiza con `herramientas/medicinas.js`, que también avisa si a un producto le falta un cuidado. |

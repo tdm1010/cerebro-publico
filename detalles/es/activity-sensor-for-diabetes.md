@@ -1,0 +1,4 @@
+- **Qué medía**: pasos, ritmo cardiaco, temperatura y calidad del sueño.
+- **Los algoritmos**: programé cómo sacar cada medida de la señal. Los pasos salen de un sensor de movimiento (IMU).
+- **El aparato**: diseñé el circuito y el prototipo físico, y programé el microcontrolador que lo maneja.
+- **Dónde**: en el instituto de investigación aplicada de la Universidad Iberoamericana, como practicante, en 2019.

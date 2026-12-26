@@ -9,6 +9,7 @@ This is where my personal page answers from: plain-text notes joined by links, t
 | Folder | What it is |
 |---|---|
 | `notas/es`, `notas/en` | My projects, architectures, lessons and skills. Open them with Obsidian or any editor. |
+| `detalles/` | The technical side of each project that doesn't fit on the page. `herramientas/importar.js` adds it to its note. |
 | `salud/fuentes.json` | Full text of 222 health pages from MedlinePlus (National Library of Medicine) and NIDDK, in Spanish. Public domain; refreshed with `herramientas/fuentes.js`. |
 | `salud/medicinas.json` | Where each medicine’s warnings come from: its official label in openFDA (US FDA, public domain) or, if not sold there, in CIMA (AEMPS, Spain). Refreshed with `herramientas/medicinas.js`, which also flags a product missing a warning. |
 | `salud/fichas.txt` | Health notes in my own words, from public sources (MedlinePlus, CDC, NIDDK), with links. In Spanish. |

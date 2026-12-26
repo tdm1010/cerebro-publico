@@ -39,6 +39,10 @@ Todos los documentos se llevan al mismo estándar, por eso un estudio nuevo no n
 ## Resultado
 Cada estudio tarda de 3 a 6 minutos y queda listo para compartirse.
 
+## Más a fondo
+- **Qué es USDM**: el Unified Study Definitions Model, de CDISC. Describe el diseño de un estudio clínico (brazos, visitas, actividades, criterios para participar y objetivos) como datos y no como un documento, para que los sistemas lo lean solos. Nació de la iniciativa Digital Data Flow, de CDISC y TransCelerate, y su versión 4.0 incluye los elementos del protocolo de ICH M11.
+- **Por qué importa**: la definición de un estudio se puede compartir y reutilizar sin volver a capturarla, y dos estudios se pueden comparar.
+
 ## Herramientas
 CDISC USDM · Apache Airflow · AWS
 

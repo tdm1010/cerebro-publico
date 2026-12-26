@@ -1,0 +1,7 @@
+- **Dos tamaños de texto**: busco por versículo, que es preciso, y contesto con el pasaje completo, que da contexto. Con ese cambio, un versículo que no salía ni entre los primeros 50 resultados pasó a ser el primero.
+- **Dos búsquedas a la vez**: una por significado, con vectores, y otra por palabra exacta. La primera encuentra «no tengas miedo» cuando preguntas por ansiedad; la segunda, un nombre propio.
+- **Las citas no se adivinan**: cuando pides un versículo exacto, sale de la base de datos con SQL, no por parecido.
+- **Calidad antes de gastar**: cada libro se revisa antes de convertirlo en vectores, para no pagar por texto mal leído. Entran EPUB, MOBI, DOCX, Markdown y PDF escaneado, con OCR.
+- **La app**: una sola app web, empaquetada para iPhone y Android con Capacitor, con servidor en Node.js e inicio de sesión con Amazon Cognito. La base de datos es Turso.
+- **Privacidad**: nadie lee las consultas de otra persona.
+- **También con otras herramientas**: la biblioteca tiene un servidor MCP, así un asistente de IA la puede consultar.

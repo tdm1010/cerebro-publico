@@ -1,0 +1,5 @@
+- **Primero los datos, después la conversación**: un agente sin su catálogo inventa productos. Por eso la plataforma de datos tuvo que estar lista antes de afinar cómo platica.
+- **Qué no hace**: no da precios ni existencias, y no diagnostica. Orienta y manda a la sucursal o al médico.
+- **Cómo busca**: los documentos médicos se parten y se guardan como vectores en S3 Vectors, y busca por significado. Se mide aparte si encontró el documento correcto y si la respuesta fue segura, porque son dos fallas distintas.
+- **Quién califica al calificador**: otra IA ayuda a revisar las respuestas, y a ella también la probé. Un calificador puede aprobar porque no vio nada, o rechazar respuestas buenas.
+- **Cambios**: la infraestructura está en Terraform y un cambio no pasa si los casos de prueba empeoran.
