@@ -18,7 +18,7 @@ This is where my personal page answers from: plain-text notes joined by links, t
 
 ## How it answers
 
-1. **About me.** Code finds the notes closest to the question and Claude answers from them. If the notes don't have it, it says so.
+1. **About me.** Code finds the notes closest to the question and Claude answers from them. A note can have `claves`: other ways to ask the same thing. If you type one in full, that note goes first. Anything the notes don't have is never made up.
 2. **Lakehouse Analyst.** Claude checks the tables and writes the SQL. The database runs it and denies the columns your role can't see. The table comes straight from the query.
 3. **Dr. Alba.** It searches health notes and the full texts of official sources, a catalog of 96 real over-the-counter products under their generic names, and invented branches. The catalog removes what clashes with allergies, age or conditions, and a check in code stops any dose.
 4. **Moré AI.** It writes the explanation and only says which verses to cite. The page adds the text from the Reina-Valera 1909.

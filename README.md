@@ -18,7 +18,7 @@ De aquí contesta mi página personal. Son notas de texto unidas por enlaces, tr
 
 ## Cómo contesta
 
-1. **Sobre mí.** El código busca las notas que más se parecen a la pregunta y Claude contesta con ellas. Si no está en las notas, lo dice.
+1. **Sobre mí.** El código busca las notas que más se parecen a la pregunta y Claude contesta con ellas. Cada nota puede tener `claves`: otras formas de preguntar lo mismo. Si escribes una completa, esa nota va primero. Lo que no está en las notas no se inventa.
 2. **Lakehouse Analyst.** Claude revisa las tablas y escribe el SQL. La base lo corre y niega las columnas que tu puesto no puede ver. La tabla sale directo de la consulta.
 3. **Dra. Alba.** Busca en fichas de salud y en los textos completos de fuentes oficiales, en un catálogo de 96 productos reales de venta libre, con su nombre genérico, y en sucursales inventadas. El catálogo quita lo que choca con las alergias, la edad o las enfermedades, y una revisión en código detiene cualquier dosis.
 4. **Moré AI.** Escribe la explicación y solo dice qué versículos citar. El texto lo pone la página desde la Reina-Valera 1909.
