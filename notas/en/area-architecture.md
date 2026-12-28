@@ -14,3 +14,5 @@ Projects in this area:
 - [[data-architecture-for-biopharma|Data Architecture for Biopharma]]: A team of 6 developers
 - [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]]: Is the design right before investing more?
 - [[ml-platform-for-virus-images|ML Platform for Virus Images]]: A global pharmaceutical company
+- [[point-of-sale-that-works-offline|Point of Sale that Works Offline]]: A design: the sale never waits for the cloud
+- [[orderly-platform-shutdown|Orderly Platform Shutdown]]: Back up, verify, turn off and then delete

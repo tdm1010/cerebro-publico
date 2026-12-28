@@ -20,9 +20,16 @@ A global pharmaceutical company wanted AI to help it identify viruses in lab ima
 - I made each part run on its own, so one can change without stopping the others.
 
 ## Architecture, step by step
-1. Lab images
-2. Three parts, each on its own: Train the AI (Databricks); Analyze the images (AWS); Show the results (AWS)
-3. Help to identify a virus
+1. **Laboratory**
+   - Lab images: They are the raw material: what the AI learns from and what it analyzes. Next: The base that joins it all.
+2. **Storage**
+   - The base that joins it all (AWS): It receives the images and connects the three parts. Next: Train the AI, Analyze images.
+3. **Three separate parts**
+   - Train the AI (Databricks): It learns from images whose answer is already known. Next: Analyze images.
+   - Analyze images (AWS): Each new image goes through the model. Next: Show results.
+   - Show results (AWS): They show what the model found. Next: Helps identify a virus.
+4. **Who uses it**
+   - Helps identify a virus: The model helps. The specialist decides.
 
 ## Why it is built this way
 Each part runs on its own, so one can change without stopping the others.
@@ -42,3 +49,5 @@ AWS · Databricks
 ## See also
 - [[data-architecture-for-biopharma|Data Architecture for Biopharma]]
 - [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]]
+- [[point-of-sale-that-works-offline|Point of Sale that Works Offline]]
+- [[orderly-platform-shutdown|Orderly Platform Shutdown]]

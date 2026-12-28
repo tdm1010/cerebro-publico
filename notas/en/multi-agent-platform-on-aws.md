@@ -21,11 +21,22 @@ A software company wanted AI to help professionals with detailed work on documen
 - I added tests that stop a change if it breaks something that already worked.
 
 ## Architecture, step by step
-1. A person asks for the work
-2. The main agent talks and hands out tasks (Amazon Bedrock)
-3. Queues, so no work is lost
-4. Specialists: AI interprets; Code does the math (Kubernetes)
-5. A person approves
+1. **Who asks**
+   - A person asks for the work: They explain it in their own words, in a conversation. Next: The main agent hands out tasks.
+2. **Coordination**
+   - The main agent hands out tasks (Amazon Bedrock): It understands what is needed, splits it into tasks and gives each one to the right specialist. Next: No work is lost.
+3. **Queues**
+   - No work is lost: Each task waits in a queue until it is finished. If something fails, it stays there and is tried again. Next: AI interprets, Code does the math.
+4. **Specialists**
+   - AI interprets (Amazon Bedrock): It reads, classifies and writes. It never does the math. Next: A person approves, Code does the math.
+   - Code does the math (Python): The same input always gives the same result, and it can be explained. Next: A person approves.
+5. **The decision**
+   - A person approves: Nothing moves forward without someone reviewing it.
+
+## Across the whole system
+- More agents when there is more work (Kubernetes)
+- Tests that stop a change if it breaks something
+- Everything as code (Terraform)
 
 ## Why it is built this way
 AI is good at reading and bad at math. That is why it interprets, code calculates and a person has the last word.
@@ -50,3 +61,7 @@ Amazon Bedrock · Kubernetes
 ## See also
 - [[lakehouse-analyst-agent|Lakehouse Analyst Agent]]
 - [[pipeline-observability-agent|Pipeline Observability Agent]]
+- [[app-testing-agent|App Testing Agent]]
+- [[daily-cloud-cost-agent|Daily Cloud Cost Agent]]
+- [[agent-for-soil-diagnosis|Agent for Soil Diagnosis]]
+- [[lost-order-alerts|Lost Order Alerts]]

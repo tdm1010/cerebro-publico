@@ -13,7 +13,9 @@ I work with: AWS, Microsoft Azure, Azure Data Factory, Google Cloud, Google BigQ
 ## Where I have used them
 - **AWS**: [[lakehouse-analyst-agent|Lakehouse Analyst Agent]], [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]], [[e-commerce-data-lake|E-commerce Data Lake]], [[data-governance-for-a-fintech|Data Governance for a Fintech]], [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]
 - **Azure Data Factory**: [[global-financial-lakehouse|Global Financial Lakehouse]]
-- **Kubernetes**: [[multi-agent-platform-on-aws|Multi-Agent Platform on AWS]]
-- **Terraform**: [[lakehouse-analyst-agent|Lakehouse Analyst Agent]], [[pharmacy-data-platform|Pharmacy Data Platform]], [[multi-account-aws-landing-zone|Multi-Account AWS Landing Zone]]
-- **AWS Lambda**: [[real-time-credit-scoring|Real-Time Credit Scoring]], [[encrypted-credit-scoring-api|Encrypted Credit Scoring API]], [[multi-account-aws-landing-zone|Multi-Account AWS Landing Zone]]
+- **Kubernetes**: [[multi-agent-platform-on-aws|Multi-Agent Platform on AWS]], [[low-cost-cloud-base-for-a-store-site|Low-Cost Cloud Base for a Store Site]]
+- **Terraform**: [[lakehouse-analyst-agent|Lakehouse Analyst Agent]], [[pharmacy-data-platform|Pharmacy Data Platform]], [[multi-account-aws-landing-zone|Multi-Account AWS Landing Zone]], [[lost-order-alerts|Lost Order Alerts]], [[children-s-health-assistant|Children’s Health Assistant]]
+- **AWS Lambda**: [[real-time-credit-scoring|Real-Time Credit Scoring]], [[encrypted-credit-scoring-api|Encrypted Credit Scoring API]], [[multi-account-aws-landing-zone|Multi-Account AWS Landing Zone]], [[lost-order-alerts|Lost Order Alerts]], [[ai-search-review-for-education|AI Search Review for Education]]
 - **CI/CD**: [[ci-cd-for-databricks|CI/CD for Databricks]]
+- **GitHub Actions**: [[low-cost-cloud-base-for-a-store-site|Low-Cost Cloud Base for a Store Site]]
+- **Docker**: [[daily-cloud-cost-agent|Daily Cloud Cost Agent]], [[audio-transcription-on-gpu|Audio Transcription on GPU]]

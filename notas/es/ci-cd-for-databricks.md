@@ -20,14 +20,29 @@ Cuando la infraestructura de una plataforma de datos se instala a mano, un paso 
 - Usamos Jenkins y la línea de comandos de Databricks, así cada cambio se instala solo y con los mismos pasos.
 
 ## Arquitectura, paso a paso
-1. Alguien necesita cambiar la plataforma
-2. El cambio se escribe en código
-3. Corren siempre los mismos pasos (Jenkins)
-4. El cambio se aplica (Databricks CLI)
-5. La plataforma, al día (Databricks)
+1. **Desarrollo**
+   - Se escribe un cambio (Databricks): Cada ambiente vive en su propia cuenta de AWS. Sigue: Se guarda en su rama.
+   - Se guarda en su rama (Bitbucket): Cada rama es un ambiente: el historial dice qué hay en cada lugar. Sigue: Otra persona aprueba.
+2. **Revisión**
+   - Otra persona aprueba (Pull request): Nadie instala nada a mano en pruebas ni en producción. Sigue: Siempre los mismos pasos.
+3. **Instalación**
+   - Siempre los mismos pasos (Jenkins): Era la herramienta oficial y ya auditada. Copia el código. Sigue: Trae el modelo probado, Pruebas.
+   - Trae el modelo probado (MLflow): No se vuelve a entrenar: lo que se probó es lo que se usa. Sigue: Pruebas.
+4. **Ambientes**
+   - Pruebas (UAT): Aquí se compara con un ejemplo guardado. Sigue: Producción.
+   - Producción (PROD): Aquí solo se llega con una segunda aprobación.
 
 ## Por qué está hecha así
-Si nadie instala a mano, a nadie se le olvida un paso.
+Jenkins mueve el código y MLflow mueve el modelo. Con los mismos pasos cada vez, instalar deja de depender de la memoria de alguien.
+
+## Qué se decidió y por qué
+- **Una rama por ambiente**: El historial dice qué hay en cada lugar.
+- **La herramienta que ya estaba aprobada**: Jenkins ya estaba auditado. Una más nueva habría tenido que empezar de cero.
+- **Revisión de otra persona**: Antes de pruebas y antes de producción.
+
+## Qué salió mal y cómo se resolvió
+- **No todo fue automático**: El primer paso, de Databricks al repositorio, se hacía a mano porque no había conexión directa.
+- **No veía los modelos**: Al usuario de despliegue le faltaba permiso de lectura. Ahora se le da al registrar un modelo.
 
 ## Componentes
 - **Configuración en código**: Deja ver qué cambió y quién lo cambió.
@@ -44,3 +59,4 @@ CI/CD · Jenkins · Databricks
 ## Ver también
 - [[analytics-migration-to-databricks|Migración de analítica a Databricks]]
 - [[mlops-orchestrator-on-databricks|Orquestador de MLOps en Databricks]]
+- [[low-cost-cloud-base-for-a-store-site|Base de nube de bajo costo para una tienda]]

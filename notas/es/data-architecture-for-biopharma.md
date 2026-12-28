@@ -21,11 +21,16 @@ Una biofarmacéutica de Estados Unidos necesita una sola arquitectura de datos c
 - Trabajo con colegas en EE. UU. e India.
 
 ## Arquitectura, paso a paso
-1. El negocio explica lo que necesita
-2. Diseño la solución (Arquitectura de datos)
-3. Cada decisión se escribe, con su razón
-4. El equipo construye: 6 desarrolladores; Colegas en EE. UU. e India
-5. Reviso que siga el diseño (AWS)
+1. **La necesidad**
+   - El negocio explica qué necesita: Empiezo por entender qué decisión o proceso depende de esos datos. Sigue: Diseño la solución.
+2. **El diseño**
+   - Diseño la solución (Arquitectura de datos): Qué piezas hay, cómo encajan y dónde vive cada dato. Sigue: Cada decisión, por escrito.
+   - Cada decisión, por escrito (Con su razón): Qué se eligió, qué se descartó y por qué. Así nadie adivina meses después. Sigue: 6 desarrolladores construyen, Colegas en EE. UU. e India.
+3. **El equipo**
+   - 6 desarrolladores construyen: También ayudo a construir, y resuelvo las dudas del equipo. Sigue: Que siga el diseño.
+   - Colegas en EE. UU. e India: Con horarios distintos, lo escrito importa todavía más. Sigue: Que siga el diseño.
+4. **La revisión**
+   - Que siga el diseño (AWS): Reviso lo construido antes de avanzar. Si la realidad cambió, se actualiza la decisión.
 
 ## Por qué está hecha así
 Con las razones por escrito, todos construyen el mismo diseño, aunque estén en distintos países.
@@ -46,3 +51,5 @@ Data Architecture · AWS
 ## Ver también
 - [[data-lake-assessment-for-energy|Assessment de data lake para energía]]
 - [[ml-platform-for-virus-images|Plataforma de ML para imágenes de virus]]
+- [[point-of-sale-that-works-offline|Punto de venta que funciona sin internet]]
+- [[orderly-platform-shutdown|Cierre ordenado de una plataforma]]

@@ -22,11 +22,22 @@ A global consumer goods company was moving the data behind its financial plannin
 - I covered sales, cost of goods sold and operating expenses.
 
 ## Architecture, step by step
-1. Each load starts by itself (Azure Data Factory)
-2. One orchestrator reads each market’s settings (Databricks)
-3. Two layers: Clean data (Silver); Ready for finance (Gold)
-4. Old and new results, compared (A/B validation)
-5. Identical numbers
+1. **Start**
+   - Each load starts by itself (Azure Data Factory): It starts the load and passes its settings along. Next: One process for every market.
+2. **Orchestrator**
+   - One process for every market (Databricks): It reads what to run and in what order. One process does the work of many made to measure. Next: Clean data.
+   - Each market’s settings (Metadata): A new market is a new configuration, not new code. Next: One process for every market.
+3. **Layers**
+   - Clean data (Silver · PySpark): The same names and formats for all markets. Next: Ready for finance.
+   - Ready for finance (Gold · PySpark): Sales, cost of sales and operating expenses. The reconciliation from silver to gold was my part. Next: Before and after, compared.
+4. **Validation**
+   - Before and after, compared (A/B validation): The old process and the new one run with the same data, and every difference is explained. Next: Identical numbers.
+5. **Result**
+   - Identical numbers: Only then is the old one turned off.
+
+## Across the whole system
+- Who can use each table (Unity Catalog)
+- The data lives in Azure (Azure)
 
 ## Why it is built this way
 One set of steps reads the settings of each market, so there is no custom code per market.
@@ -47,3 +58,5 @@ Azure Databricks · PySpark · Unity Catalog · Azure Data Factory
 ## See also
 - [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]
 - [[smart-meter-lakehouse|Smart Meter Lakehouse]]
+- [[contact-center-data-platform|Contact Center Data Platform]]
+- [[electricity-market-data-automation|Electricity Market Data Automation]]

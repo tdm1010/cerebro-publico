@@ -14,3 +14,7 @@ Projects in this area:
 - [[multi-agent-platform-on-aws|Multi-Agent Platform on AWS]]: Specialists working as one team
 - [[lakehouse-analyst-agent|Lakehouse Analyst Agent]]: Ask your company’s data anything
 - [[pipeline-observability-agent|Pipeline Observability Agent]]: From about 2 hours to minutes
+- [[app-testing-agent|App Testing Agent]]: It uses the app like a person would
+- [[daily-cloud-cost-agent|Daily Cloud Cost Agent]]: The spending arrives by email every day
+- [[agent-for-soil-diagnosis|Agent for Soil Diagnosis]]: Technical documents and field data, in one answer
+- [[lost-order-alerts|Lost Order Alerts]]: A design: it warns before the customer calls

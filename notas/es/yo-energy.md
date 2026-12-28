@@ -14,4 +14,5 @@ Ahí empecé, con pronósticos del mercado eléctrico de México. Después traba
 Ver también:
 - [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]]: Una empresa eléctrica de Estados Unidos
 - [[data-lake-assessment-for-energy|Assessment de data lake para energía]]: ¿El diseño es correcto antes de invertir más?
-- [[electricity-market-forecasting|Pronósticos para el mercado eléctrico]]: Modelos para planear con tiempo
+- [[electricity-market-forecasting|Pronósticos para el mercado eléctrico]]: Para ver venir un riesgo financiero
+- [[electricity-market-data-automation|Automatización de datos del mercado eléctrico]]: Datos que se juntan solos

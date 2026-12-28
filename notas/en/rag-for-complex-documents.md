@@ -20,13 +20,21 @@ The documents had images, tables and formats that are hard to turn into vectors.
 - I joined the search with an AI model that writes the answer from what was found.
 
 ## Architecture, step by step
-1. Each format is read its own way: PDF; Slides; Spreadsheets; Web pages
-2. Split and turned into vectors (Databricks)
-3. It finds the right passages (Vector search)
-4. AI writes the answer from them (LangChain)
+1. **The documents**
+   - PDF: Text, images and tables, sometimes on the same page. Next: Each format, its own way.
+   - Slides: A slide isn’t read like running text: position matters too. Next: Each format, its own way.
+   - Spreadsheets: A number only makes sense with its row and its column. Next: Each format, its own way.
+   - Web pages: The content is separated from the menus and the rest. Next: Each format, its own way.
+2. **Preparation**
+   - Each format, its own way (One reader per format): Before splitting anything, each format is read with its own rules. Next: Splits it and makes vectors.
+   - Splits it and makes vectors (Databricks): Each passage becomes a list of numbers that represents its meaning. Next: The right passages.
+3. **Search**
+   - The right passages (Vector search): It finds the ones closest in meaning to the question. Next: Writes with what was found.
+4. **Answer**
+   - Writes with what was found (LangChain): It joins the search with the AI model, which answers with those passages.
 
 ## Why it is built this way
-A traditional RAG treats everything as plain text. Here each format is read its own way first, because images and tables also say something.
+A traditional RAG treats everything as running text. Here each format is read its own way first, because images and tables also say something.
 
 ## Components
 - **A reader for each format**: For PDFs, slides, spreadsheets and web pages.
@@ -44,3 +52,6 @@ RAG · Databricks · LangChain
 ## See also
 - [[more-ai-bible-assistant|Moré AI Bible Assistant]]
 - [[whatsapp-health-agent|WhatsApp Health Agent]]
+- [[children-s-health-assistant|Children’s Health Assistant]]
+- [[ai-search-review-for-education|AI Search Review for Education]]
+- [[air-waybills-to-customs|Air Waybills to Customs]]

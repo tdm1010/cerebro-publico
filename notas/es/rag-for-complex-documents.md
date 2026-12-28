@@ -20,10 +20,18 @@ Los documentos tenían imágenes, tablas y formatos difíciles de convertir en v
 - Uní la búsqueda con un modelo de IA que escribe la respuesta con lo que se encontró.
 
 ## Arquitectura, paso a paso
-1. Cada formato se lee a su manera: PDF; Presentaciones; Hojas de cálculo; Páginas web
-2. Se parte y se convierte en vectores (Databricks)
-3. Encuentra los párrafos correctos (Búsqueda vectorial)
-4. La IA escribe la respuesta con ellos (LangChain)
+1. **Los documentos**
+   - PDF: Texto, imágenes y tablas, a veces en la misma hoja. Sigue: Cada formato, a su manera.
+   - Presentaciones: Una lámina no se lee como texto corrido: también importa dónde está cada cosa. Sigue: Cada formato, a su manera.
+   - Hojas de cálculo: Un número solo se entiende con su renglón y su columna. Sigue: Cada formato, a su manera.
+   - Páginas web: Se separa el contenido de los menús y lo demás. Sigue: Cada formato, a su manera.
+2. **Preparación**
+   - Cada formato, a su manera (Un lector por formato): Antes de partir nada, cada formato se lee con sus propias reglas. Sigue: Parte y convierte en vectores.
+   - Parte y convierte en vectores (Databricks): Cada párrafo se vuelve una lista de números que representa su significado. Sigue: Los párrafos correctos.
+3. **Búsqueda**
+   - Los párrafos correctos (Búsqueda vectorial): Encuentra los más parecidos en significado a la pregunta. Sigue: Escribe con lo que encontró.
+4. **Respuesta**
+   - Escribe con lo que encontró (LangChain): Une la búsqueda con el modelo de IA, que contesta con esos párrafos.
 
 ## Por qué está hecha así
 Un RAG tradicional trata todo como texto corrido. Aquí cada formato se lee primero a su manera, porque las imágenes y las tablas también dicen algo.
@@ -44,3 +52,6 @@ RAG · Databricks · LangChain
 ## Ver también
 - [[more-ai-bible-assistant|Asistente bíblico Moré AI]]
 - [[whatsapp-health-agent|Agente de salud en WhatsApp]]
+- [[children-s-health-assistant|Asistente de salud infantil]]
+- [[ai-search-review-for-education|Revisión de búsqueda con IA para educación]]
+- [[air-waybills-to-customs|De guías aéreas a la aduana]]

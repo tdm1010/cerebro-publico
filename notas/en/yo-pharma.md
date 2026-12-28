@@ -14,4 +14,4 @@ At EY I built the process that turns clinical study documents into standard digi
 See also:
 - [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: 3 to 6 minutes per study
 - [[ml-platform-for-virus-images|ML Platform for Virus Images]]: A global pharmaceutical company
-- [[whatsapp-health-agent|WhatsApp Health Agent]]: From a question to the nearest pharmacy
+- [[sales-data-warehouse|Sales Data Warehouse]]: From Excel by hand to a report that is already done

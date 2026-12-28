@@ -21,15 +21,38 @@ People with no credit history are hard to evaluate for a loan, because there is 
 - We added a queue for the requests and monitoring for the whole flow.
 
 ## Architecture, step by step
-1. Mobile phone data
-2. A way in with encrypted data (API Gateway + KMS)
-3. They arrive in real time (Amazon Kinesis)
-4. They are prepared (Lambda + Glue)
-5. A model scores them (Amazon SageMaker)
-6. A credit score
+1. **The person**
+   - Shares phone data (With permission): The person installs an app and authorizes it. The data leaves the phone already encrypted. Next: Checks who is calling.
+2. **Entry**
+   - Checks who is calling (API manager): Only registered institutions and apps get in. Next: Receives as it arrives.
+   - Receives as it arrives (Amazon Kinesis): It was designed for hundreds of requests per second, because the person is waiting. Next: Turns data into signals.
+3. **Preparation**
+   - Turns data into signals (Lambda + AWS Glue): A list of apps says nothing. The type of apps does. Next: Keeps raw and clean data.
+   - Keeps raw and clean data (Amazon S3): With the raw data you can recalculate if the model changes. Next: The model scores, History to improve.
+4. **Score and improve**
+   - The model scores (Amazon SageMaker): It grows by itself when there are more requests. Next: Billing, separately, The institution consults.
+   - Billing, separately (Amazon SQS): Charging never delays the answer.
+   - History to improve (Databricks): A copy goes to another account to test the model with past data.
+5. **Use**
+   - The institution consults (One or many): One person at a time, or a file with many.
+
+## Across the whole system
+- Encrypted from start to finish (AWS KMS)
+- Two accounts: application and data
+- Each request can be traced (CloudWatch + X-Ray)
 
 ## Why it is built this way
-Everything runs as the data arrives, so the score is ready in real time.
+The person is sitting in front of an advisor: the limit was 10 minutes. That is why everything moves as it arrives and not in batches.
+
+## What was decided and why
+- **Data in motion, not by files**: The person is waiting. The limit was 10 minutes.
+- **Two separate paths**: One for a single person and another for large lists: they have different times.
+- **Charging apart from scoring**: If billing is slow, the answer doesn’t wait.
+- **Also keep the original data**: If the model changes, it can be calculated again.
+
+## What went wrong and how it was solved
+- **Computing power almost instantly**: The hard part was having enough within the limit. It was solved with entry by events and machines that grow on their own.
+- **Very delicate data**: They are encrypted from the phone and stay encrypted.
 
 ## Components
 - **Amazon API Gateway + AWS KMS**: The way in for each request, with the data encrypted.
@@ -49,3 +72,7 @@ Amazon Kinesis · AWS Lambda · Amazon SageMaker · AWS Glue
 ## See also
 - [[llm-evaluation-for-voice-ai|LLM Evaluation for Voice AI]]
 - [[electricity-market-forecasting|Electricity Market Forecasting]]
+- [[credit-risk-models-for-solar-energy|Credit Risk Models for Solar Energy]]
+- [[audio-transcription-on-gpu|Audio Transcription on GPU]]
+- [[collections-score|Collections Score]]
+- [[activity-sensor-for-diabetes|Activity Sensor for Diabetes]]

@@ -21,13 +21,25 @@ The advanced analytics team ran its analysis in Python, on the company’s own W
 - I left the process more reliable and robust than it was on the servers.
 
 ## Architecture, step by step
-1. The analysis ran on Windows servers (Python)
-2. It moved to the cloud (Databricks)
-3. Many machines at the same time: Prepare the data (PySpark); Calculate statistics and correlations; Run the classification models
-4. The analysis, ready (1 day)
+1. **Before**
+   - One task after another (Company’s own servers): Each cycle took about four weeks. If something failed, it had to start over. Next: The files, in the cloud.
+2. **Load**
+   - The files, in the cloud (Amazon S3): First we chose which history was needed, so as not to move everything. Next: Many machines at once.
+3. **In parallel**
+   - Many machines at once (Databricks + PySpark): I rewrote the process so the work is shared among several machines. This is what made it fast. Next: One variable at a time.
+4. **The analysis**
+   - One variable at a time (Bivariate): How much does each piece of data help to predict? It was the longest stage. Next: All against all.
+   - All against all (Multivariate): It removes the ones that repeat information. Next: Useful groups.
+   - Useful groups (Recategorization): It joins values that behave the same. Next: Ready for the models.
+5. **Result**
+   - Ready for the models (Classification): With the chosen variables. The full cycle takes one day.
 
 ## Why it is built this way
-One server does the work in line. Many machines share it and do it at the same time.
+Moving to the cloud doesn’t speed anything up by itself. What did was rewriting the process so it works in parallel.
+
+## What was decided and why
+- **Rewrite and not just move**: The same code in the cloud would still use a single machine.
+- **Migrate in stages**: In the order of the analysis: load, one variable at a time, all together and groups.
 
 ## Components
 - **Databricks**: The cloud platform where the analysis now runs.
@@ -45,3 +57,4 @@ Databricks · PySpark
 ## See also
 - [[mlops-orchestrator-on-databricks|MLOps Orchestrator on Databricks]]
 - [[ci-cd-for-databricks|CI/CD for Databricks]]
+- [[low-cost-cloud-base-for-a-store-site|Low-Cost Cloud Base for a Store Site]]

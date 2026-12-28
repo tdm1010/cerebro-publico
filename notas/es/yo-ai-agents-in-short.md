@@ -17,3 +17,6 @@ Ver también:
 - [[whatsapp-health-agent|Agente de salud en WhatsApp]]: De una duda a la farmacia más cercana
 - [[lakehouse-analyst-agent|Agente Lakehouse Analyst]]: Pregúntale lo que sea a los datos de tu empresa
 - [[pipeline-observability-agent|Agente de observabilidad de pipelines]]: De unas 2 horas a minutos
+- [[app-testing-agent|Agente que prueba una app]]: Usa la app como lo haría una persona
+- [[children-s-health-assistant|Asistente de salud infantil]]: Orienta a los papás, no diagnostica
+- [[daily-cloud-cost-agent|Agente de costos diarios de la nube]]: El gasto llega por correo cada día

@@ -22,14 +22,34 @@ Una empresa de software de logística se enteraba de su gasto en la nube 20 o 30
 - Lo ensayamos primero en un ambiente de prueba, con todo y permisos y costos.
 
 ## Arquitectura, paso a paso
-1. Lo que gasta cada cuenta (Reporte de costos de AWS)
-2. Todo llega a una cuenta del cliente (Amazon S3)
-3. Se ordena en tablas (AWS Glue)
-4. Se puede consultar (Amazon Athena)
-5. Tableros para decidir (Amazon QuickSight)
+1. **Las cuentas**
+   - Varias cuentas de AWS: Cada una gasta por su lado y nadie ve el total hasta fin de mes. Sigue: Cada cargo, cada día.
+2. **El detalle**
+   - Cada cargo, cada día (AWS Data Exports): El detalle oficial de la factura: qué recurso, cuánto y con qué descuento. Sigue: En un solo lugar.
+   - En un solo lugar (Amazon S3): Solo el servicio de exportación y esas cuentas pueden escribir ahí. Sigue: Reconoce las tablas.
+3. **Orden**
+   - Reconoce las tablas (AWS Glue): Una vez al día reconoce lo nuevo. Sigue: Las preguntas, en SQL.
+   - Las preguntas, en SQL (Amazon Athena): Vistas del marco oficial de AWS, en lugar de inventarlas. Sigue: El equipo técnico, La dirección.
+4. **Para decidir**
+   - El equipo técnico (QuickSight): Qué recurso subió y por qué.
+   - La dirección (Cinco preguntas): Gasto del mes, ahorro, antes y después de impuestos, uso real y servicios principales.
+
+## En todo el sistema
+- Un solo acceso, sin llaves guardadas (IAM Identity Center)
+- Desplegar, validar y quitar, con scripts (CloudFormation)
 
 ## Por qué está hecha así
-La meta era ver el gasto en menos de un día, cuando todavía se puede hacer algo.
+Primero ensayamos en una cuenta propia. Ahí salieron los errores de permisos, y no en la del cliente.
+
+## Qué se decidió y por qué
+- **Los tableros oficiales de AWS**: Los mantiene AWS. El esfuerzo se va en entender el gasto, no en dibujar gráficas.
+- **Ensayar en una cuenta propia**: Los errores de permisos salieron en casa y no en la cuenta del cliente.
+- **No prometer tiempo real**: AWS tarda cerca de un día en asentar el gasto. Prometer más habría sido falso.
+
+## Qué salió mal y cómo se resolvió
+- **No había historia**: El detalle empieza el día en que se activa. Para lo anterior hay otra fuente, con menos detalle.
+- **El tablero costaba más que lo que vigilaba**: En la cuenta de pruebas, al acabar el periodo gratis. Se apagó, y de ahí salió el correo diario.
+- **El despliegue se atoraba**: Faltaba un permiso para una ruta. Se agregó, sin dar acceso de administrador.
 
 ## Componentes
 - **AWS Cost and Usage Report**: El detalle de lo que gasta cada servicio, recurso por recurso.
@@ -55,3 +75,4 @@ FinOps · AWS Glue · Amazon Athena · Amazon QuickSight
 ## Ver también
 - [[e-commerce-data-lake|Data lake de e-commerce]]
 - [[pharmacy-data-platform|Plataforma de datos para farmacias]]
+- [[sales-data-warehouse|Data warehouse de ventas]]

@@ -23,16 +23,39 @@ Los equipos de negocio esperan días por un reporte para contestar una sola preg
 - Hice que recuerde la conversación y que trabaje en segundo plano, para que una consulta larga no se corte.
 
 ## Arquitectura, paso a paso
-1. Donde preguntas: Teams (Azure); WhatsApp
-2. Cada canal tiene su traductor (AWS Lambda)
-3. Confirma quién eres (Entra ID + Cognito)
-4. El agente convierte la pregunta en SQL (Bedrock AgentCore)
-5. Lo que tu puesto te deja ver (Lake Formation)
-6. La consulta corre sobre los datos (Athena + Iceberg)
-7. El resultado, con el formato de cada canal
+1. **Canales**
+   - Pregunta en Teams (Azure Bot Service): Cada canal tiene su propio adaptador. Si uno falla, el otro sigue. Sigue: Tu cuenta de la empresa.
+   - O en WhatsApp (SNS + SQS): Solo entran números dados de alta. Si algo falla, el mensaje espera en una fila. Sigue: Tu cuenta de la empresa.
+2. **Quién eres**
+   - Tu cuenta de la empresa (Entra ID + Cognito): Entras una vez con tu cuenta del trabajo. AWS decide tu empresa y tu puesto, no el agente. Sigue: Credenciales que se vencen.
+   - Credenciales que se vencen (AWS STS): El agente no puede leer datos con su propia identidad. Usa la tuya, por un rato. Sigue: Entiende y escribe el SQL.
+3. **Agente**
+   - Entiende y escribe el SQL (Strands + AgentCore): Tiene cuatro herramientas: listar empresas, listar tablas, describir una tabla y consultar. Sabe cómo se unen las tablas. Sigue: Recuerda y pagina, Qué tablas y columnas.
+   - Recuerda y pagina (DynamoDB): Guarda los últimos siete turnos. Ordenar o ver más filas no vuelve a llamar al modelo.
+4. **Permisos**
+   - Qué tablas y columnas (Lake Formation): Los permisos van por etiquetas. Tres reglas hacen el trabajo de más de 18. Sigue: Corre la consulta.
+5. **Datos**
+   - Corre la consulta (Amazon Athena): No hay un servidor que mantener prendido: se paga por consulta. Sigue: Las tablas de la empresa.
+   - Las tablas de la empresa (Iceberg + S3): 18 tablas con datos de ejemplo de tres giros.
+
+## En todo el sistema
+- AWS y Azure como código (Terraform)
+- 30 preguntas comparadas con el SQL correcto
+- Secretos cifrados (SSM)
 
 ## Por qué está hecha así
-El agente no sabe desde qué canal le preguntas, y no puede mostrar lo que tu puesto no permite, porque los permisos viven en los datos.
+Los permisos están en los datos y no en el prompt. Si la IA se equivoca o alguien intenta engañarla, AWS igual dice que no.
+
+## Qué se decidió y por qué
+- **Un adaptador por canal**: El agente nunca sabe si le hablan por Teams o por WhatsApp. Sumar un canal no lo toca.
+- **Permisos por etiquetas**: Tres reglas reemplazan más de 18, y una tabla nueva solo necesita su etiqueta.
+- **Una base por empresa**: Es más fácil de entender y de auditar que una tabla compartida con un filtro.
+- **Botones que no llaman a la IA**: Ordenar o cambiar de página usa lo ya consultado. Cuesta casi nada.
+
+## Qué salió mal y cómo se resolvió
+- **Los permisos no se estaban aplicando**: El servicio trae un permiso heredado que deja pasar a todos. Se quitó de cada base y cada tabla, y después se probó caso por caso.
+- **La IA inventaba llamadas a sus herramientas**: Estaban declaradas de una forma que el framework no reconocía. Se corrigió la declaración.
+- **Consultas lentas**: Se le dieron las formas válidas de unir las tablas, para que no las adivine.
 
 ## Componentes
 - **Adaptadores de canal**: Uno para Teams y otro para WhatsApp. Reciben, traducen y contestan.
@@ -63,4 +86,8 @@ Amazon Bedrock · Bedrock AgentCore · Amazon Athena · Apache Iceberg · AWS La
 ## Ver también
 - [[multi-agent-platform-on-aws|Plataforma multiagente en AWS]]
 - [[pipeline-observability-agent|Agente de observabilidad de pipelines]]
+- [[app-testing-agent|Agente que prueba una app]]
+- [[daily-cloud-cost-agent|Agente de costos diarios de la nube]]
+- [[agent-for-soil-diagnosis|Agente para diagnóstico de suelos]]
+- [[lost-order-alerts|Avisos de pedidos perdidos]]
 - [[demo-lakehouse-analyst|Demo del Lakehouse Analyst]]

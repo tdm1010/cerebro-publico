@@ -15,3 +15,5 @@ Ver también:
 - [[real-time-credit-scoring|Scoring de crédito en tiempo real]]: Para quien no tiene historial
 - [[data-governance-for-a-fintech|Gobierno de datos para una fintech]]: Datos de préstamos que revisan su calidad
 - [[global-financial-lakehouse|Lakehouse financiero global]]: Plataforma nueva, los mismos números
+- [[credit-risk-models-for-solar-energy|Modelos de riesgo de crédito para energía solar]]: Cuatro preguntas, cuatro modelos y una persona que aprueba
+- [[collections-score|Score de cobranza]]: A quién llamar primero

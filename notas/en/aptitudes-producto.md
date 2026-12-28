@@ -12,5 +12,5 @@ I work with: Product Design, User Experience, Design Systems, Prototyping, Pytho
 
 ## Where I have used them
 - **Python**: [[electricity-market-forecasting|Electricity Market Forecasting]], [[electricity-market-data-automation|Electricity Market Data Automation]]
+- **Node.js**: [[daily-cloud-cost-agent|Daily Cloud Cost Agent]]
 - **REST APIs**: [[encrypted-credit-scoring-api|Encrypted Credit Scoring API]]
-- **Web Scraping**: [[document-and-web-scraping-bots|Document and Web Scraping Bots]]

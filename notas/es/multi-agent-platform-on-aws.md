@@ -21,11 +21,22 @@ Una empresa de software quería que la IA ayudara a profesionales con trabajo de
 - Agregué pruebas que frenan un cambio si rompe algo que ya funcionaba.
 
 ## Arquitectura, paso a paso
-1. Una persona pide el trabajo
-2. El agente principal conversa y reparte (Amazon Bedrock)
-3. Filas, para que nada se pierda
-4. Especialistas: La IA interpreta; El código hace las cuentas (Kubernetes)
-5. Una persona aprueba
+1. **Quién pide**
+   - Una persona pide el trabajo: Lo explica con sus palabras, en una conversación. Sigue: El agente principal reparte.
+2. **Coordinación**
+   - El agente principal reparte (Amazon Bedrock): Entiende qué se necesita, lo parte en tareas y le da cada una al especialista correcto. Sigue: Nada se pierde.
+3. **Filas**
+   - Nada se pierde: Cada tarea espera en una fila hasta terminarse. Si algo falla, ahí se queda y se vuelve a intentar. Sigue: La IA interpreta, El código hace las cuentas.
+4. **Especialistas**
+   - La IA interpreta (Amazon Bedrock): Lee, clasifica y redacta. Nunca hace las cuentas. Sigue: Una persona aprueba, El código hace las cuentas.
+   - El código hace las cuentas (Python): La misma entrada siempre da el mismo resultado, y se puede explicar. Sigue: Una persona aprueba.
+5. **La decisión**
+   - Una persona aprueba: Nada avanza sin que alguien lo revise.
+
+## En todo el sistema
+- Más agentes cuando hay más trabajo (Kubernetes)
+- Pruebas que frenan un cambio si rompe algo
+- Todo como código (Terraform)
 
 ## Por qué está hecha así
 La IA es buena para leer y mala para las cuentas. Por eso ella interpreta, el código calcula y una persona tiene la última palabra.
@@ -50,3 +61,7 @@ Amazon Bedrock · Kubernetes
 ## Ver también
 - [[lakehouse-analyst-agent|Agente Lakehouse Analyst]]
 - [[pipeline-observability-agent|Agente de observabilidad de pipelines]]
+- [[app-testing-agent|Agente que prueba una app]]
+- [[daily-cloud-cost-agent|Agente de costos diarios de la nube]]
+- [[agent-for-soil-diagnosis|Agente para diagnóstico de suelos]]
+- [[lost-order-alerts|Avisos de pedidos perdidos]]

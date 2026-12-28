@@ -21,14 +21,27 @@ Quería respuestas de IA en las que pudiera confiar al estudiar la Biblia: prime
 - Reviso la calidad de cada libro antes de sumarlo a la biblioteca.
 
 ## Arquitectura, paso a paso
-1. Tu pregunta
-2. Dos búsquedas por separado: La Biblia, primero; Una biblioteca de cientos de libros
-3. La IA escribe la respuesta (Claude)
-4. Un revisor compara cada cita con el original
-5. La respuesta, con citas reales (Web y celular)
+1. **Donde preguntas**
+   - Tu pregunta (Web, iPhone y Android): Una sola app web, empaquetada para celular con Capacitor. Sigue: Tu propio espacio.
+   - Tu propio espacio (Amazon Cognito): Cada persona entra con su cuenta y nadie lee las consultas de otra. Sigue: La Biblia, primero, Una biblioteca de cientos de libros.
+2. **Dos búsquedas por separado**
+   - La Biblia, primero (Por versículo): Busca versículo por versículo, que es preciso, y contesta con el pasaje completo, que da contexto. Sigue: Por significado, Por palabra exacta.
+   - Una biblioteca de cientos de libros (Por párrafo): Tiene su propia búsqueda, para que la cantidad de libros nunca tape a la Escritura. Sigue: Por significado, Por palabra exacta.
+3. **Cómo busca**
+   - Por significado (Vectores): Encuentra «no tengas miedo» cuando preguntas por ansiedad, aunque las palabras sean otras. Sigue: La IA escribe.
+   - Por palabra exacta (Índice de texto): Encuentra un nombre propio o una frase tal como está escrita. Sigue: Por cita.
+   - Por cita (SQL · Turso): Si pides un versículo exacto, sale de la base de datos y no por parecido. Sigue: La IA escribe.
+4. **La respuesta**
+   - La IA escribe (Claude): Escribe solo con los pasajes que se encontraron. Sigue: Revisa cada cita.
+   - Revisa cada cita (En código): Compara cada cita con el original, palabra por palabra. Si no coincide, no la ves como cita.
+
+## En todo el sistema
+- Cada libro se revisa antes de entrar (EPUB · MOBI · DOCX · OCR)
+- La infraestructura es código (Terraform)
+- Otros asistentes pueden usar la biblioteca (MCP)
 
 ## Por qué está hecha así
-La Biblia y la biblioteca se buscan por separado, para que los libros nunca tapen a la Escritura.
+La Biblia y la biblioteca se buscan por separado, para que los libros nunca tapen a la Escritura. Y las citas las revisa el código, no la IA.
 
 ## Componentes
 - **Claude**: Escribe la respuesta con lo que se encontró.
@@ -58,4 +71,7 @@ El error caro no es el modelo de IA, es partir mal el texto.
 ## Ver también
 - [[whatsapp-health-agent|Agente de salud en WhatsApp]]
 - [[rag-for-complex-documents|RAG para documentos complejos]]
+- [[children-s-health-assistant|Asistente de salud infantil]]
+- [[ai-search-review-for-education|Revisión de búsqueda con IA para educación]]
+- [[air-waybills-to-customs|De guías aéreas a la aduana]]
 - [[demo-more-ai|Demo de Moré AI]]

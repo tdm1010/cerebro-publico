@@ -22,14 +22,32 @@ A voice AI company wanted to spend less on the model that reviews its assistant�
 - We also reported what the winner did worse.
 
 ## Architecture, step by step
-1. Real conversations
-2. A copy of the real engine
-3. Two rounds: Five models, 40 conversations (Amazon Bedrock); Two finalists, 700 conversations
-4. Cost, speed and quality, side by side
-5. A decision with numbers (54% cheaper)
+1. **The sample**
+   - Real conversations (700 at random): Taken at random and always the same ones, so the test can be repeated. Next: A copy of the product.
+2. **The mirror**
+   - A copy of the product (Same code, same prompts): Before comparing models, we checked that the copy scored like the original. Next: The current one, The candidates, The quality ceiling.
+3. **Five models**
+   - The current one (GPT-4o mini): It is the reference: cost, speed and quality are measured against it. Next: Blind reference labels.
+   - The candidates (Nova Micro · Lite · Pro): The three sizes, to know what each extra cent buys. Next: Blind reference labels.
+   - The quality ceiling (Claude Sonnet): To know how much quality you stop buying with a cheaper one. Next: Hits and misses, separately.
+4. **The measurement**
+   - Blind reference labels (Without knowing which model): Another AI labeled the correct answer without knowing who had answered. It is a limit of the test, and we said so. Next: Hits and misses, separately.
+   - Hits and misses, separately (F1 per class): A single average hid that the cheap model caught fewer mistakes. Next: Cost, speed and quality.
+5. **The decision**
+   - Cost, speed and quality (Nova Lite): 54% cheaper at list price and almost twice as fast, but it catches fewer mistakes. We recommended testing it in the shadows before switching.
 
 ## Why it is built this way
-The test runs on a copy of the real engine, so what we measure is what would happen in real life.
+First 40 conversations for all five models and then 700 for the finalists: money is spent only where there is doubt.
+
+## What was decided and why
+- **A copy of the real product**: With its code and its prompts. Testing the model on its own says little about how it will do in the product.
+- **Two rounds**: 40 conversations for all five and 700 for the finalists: you spend only where there is doubt.
+- **Measure hits and misses separately**: A single average hid that the cheaper model detected fewer mistakes.
+
+## What went wrong and how it was solved
+- **The times came out inflated**: The limit on simultaneous requests was applied in the wrong place. It was corrected and measured again.
+- **The product changed models without warning**: After three failures it jumped to another one. In the test it was turned off, and we reported it.
+- **The first savings figure was too optimistic**: It included the usage of another product. We corrected it before delivering.
 
 ## Components
 - **Copy of the engine**: Repeats the real work without touching what is in use.
@@ -61,3 +79,7 @@ Amazon Bedrock
 ## See also
 - [[real-time-credit-scoring|Real-Time Credit Scoring]]
 - [[electricity-market-forecasting|Electricity Market Forecasting]]
+- [[credit-risk-models-for-solar-energy|Credit Risk Models for Solar Energy]]
+- [[audio-transcription-on-gpu|Audio Transcription on GPU]]
+- [[collections-score|Collections Score]]
+- [[activity-sensor-for-diabetes|Activity Sensor for Diabetes]]

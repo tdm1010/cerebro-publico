@@ -21,14 +21,27 @@ I wanted AI answers I could trust when studying the Bible: Scripture first, and 
 - I review the quality of each book before adding it to the library.
 
 ## Architecture, step by step
-1. Your question
-2. Two separate searches: The Bible, first; A library of hundreds of books
-3. AI writes the answer (Claude)
-4. A checker compares every quote with the original
-5. The answer, with real quotes (Web and phones)
+1. **Where you ask**
+   - Your question (Web, iPhone and Android): One single web app, packaged for phones with Capacitor. Next: Your own space.
+   - Your own space (Amazon Cognito): Each person signs in and nobody can read another person’s questions. Next: The Bible, first, A library of hundreds of books.
+2. **Two separate searches**
+   - The Bible, first (By verse): It searches verse by verse, which is precise, and answers with the whole passage, which gives context. Next: By meaning, By exact word.
+   - A library of hundreds of books (By passage): It has its own search, so the number of books never buries Scripture. Next: By meaning, By exact word.
+3. **How it searches**
+   - By meaning (Vectors): It finds “do not be afraid” when you ask about anxiety, even though the words are different. Next: AI writes.
+   - By exact word (Text index): It finds a proper name or a phrase exactly as written. Next: By reference.
+   - By reference (SQL · Turso): If you ask for an exact verse, it comes from the database, not from similarity. Next: AI writes.
+4. **The answer**
+   - AI writes (Claude): It writes only with the passages that were found. Next: Checks each quote.
+   - Checks each quote (In code): It compares every quote with the original, word by word. If it doesn’t match, you don’t see it as a quote.
+
+## Across the whole system
+- Each book is reviewed before it goes in (EPUB · MOBI · DOCX · OCR)
+- The infrastructure is code (Terraform)
+- Other assistants can use the library (MCP)
 
 ## Why it is built this way
-The Bible and the library are searched separately, so the books never bury Scripture.
+The Bible and the library are searched separately, so the books never bury Scripture. And the quotes are checked by code, not by the AI.
 
 ## Components
 - **Claude**: Writes the answer from what was found.
@@ -58,4 +71,7 @@ The expensive mistake isn’t the AI model, it’s splitting the text badly.
 ## See also
 - [[whatsapp-health-agent|WhatsApp Health Agent]]
 - [[rag-for-complex-documents|RAG for Complex Documents]]
+- [[children-s-health-assistant|Children’s Health Assistant]]
+- [[ai-search-review-for-education|AI Search Review for Education]]
+- [[air-waybills-to-customs|Air Waybills to Customs]]
 - [[demo-more-ai|Moré AI demo]]

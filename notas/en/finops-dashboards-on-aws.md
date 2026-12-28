@@ -22,14 +22,34 @@ A logistics software company found out what it spent on the cloud 20 to 30 days 
 - We tried it in our own test environment first, permissions and costs included.
 
 ## Architecture, step by step
-1. What each account spends (AWS cost report)
-2. Everything goes to one account of the client (Amazon S3)
-3. It is ordered into tables (AWS Glue)
-4. It can be searched (Amazon Athena)
-5. Dashboards to decide (Amazon QuickSight)
+1. **The accounts**
+   - Several AWS accounts: Each one spends on its own and nobody sees the total until the end of the month. Next: Each charge, every day.
+2. **The detail**
+   - Each charge, every day (AWS Data Exports): The official billing detail: which resource, how much and with which discount. Next: In one place.
+   - In one place (Amazon S3): Only the export service and those accounts can write there. Next: Recognizes the tables.
+3. **Order**
+   - Recognizes the tables (AWS Glue): Once a day it recognizes what is new. Next: The questions, in SQL.
+   - The questions, in SQL (Amazon Athena): Views from the official AWS framework, instead of inventing them. Next: The technical team, Management.
+4. **To decide**
+   - The technical team (QuickSight): Which resource went up and why.
+   - Management (Five questions): Spending for the month, savings, before and after taxes, real use and main services.
+
+## Across the whole system
+- A single access, with no stored keys (IAM Identity Center)
+- Deploy, validate and remove, with scripts (CloudFormation)
 
 ## Why it is built this way
-The goal was to see the spending in less than a day, while there is still time to do something about it.
+We rehearsed in our own account first. That is where the permission errors showed up, and not in the client’s.
+
+## What was decided and why
+- **The official AWS dashboards**: They are maintained by AWS. The effort goes into understanding the spending, not into drawing charts.
+- **Rehearse in our own account**: The permission errors came up at home and not in the client’s account.
+- **Don’t promise real time**: AWS takes about a day to settle the spending. Promising more would have been false.
+
+## What went wrong and how it was solved
+- **There was no history**: The detail starts on the day it is activated. For the past, there is another source with less detail.
+- **The dashboard cost more than what it watched**: In the test account, when the free period ended. We turned it off, and that is where the daily email came from.
+- **The deployment got stuck**: A permission was missing for one path. It was added, without giving administrator access.
 
 ## Components
 - **AWS Cost and Usage Report**: The detail of what each service spends, resource by resource.
@@ -55,3 +75,4 @@ FinOps · AWS Glue · Amazon Athena · Amazon QuickSight
 ## See also
 - [[e-commerce-data-lake|E-commerce Data Lake]]
 - [[pharmacy-data-platform|Pharmacy Data Platform]]
+- [[sales-data-warehouse|Sales Data Warehouse]]

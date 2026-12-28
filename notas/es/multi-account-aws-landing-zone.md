@@ -22,14 +22,37 @@ Cuando cada cuenta de nube se configura a mano, cada una queda distinta. Y un re
 - Protegí las cuentas contra el borrado, porque un cambio que parecía inofensivo pudo reemplazar una completa.
 
 ## Arquitectura, paso a paso
-1. Cada ajuste, escrito en código (Terraform)
-2. Una organización, cuentas separadas (AWS Organizations)
-3. Cómo nace cada cuenta: Usuario raíz sin credenciales; Accesos que se vencen; Protegida contra el borrado
-4. En las de prueba, cada recurso nuevo recibe su etiqueta (EventBridge + Lambda)
-5. Si algo falla, sale un aviso
+1. **Quién entra**
+   - Personas (Rol por tiempo limitado): Cada persona entra con su nombre. El acceso se vence solo. Sigue: Una cuenta central.
+   - Despliegue automático (GitHub Actions + OIDC): Sin llaves guardadas. Cada rol acepta un solo repositorio y una sola rama. Sigue: Una cuenta central.
+2. **Gestión**
+   - Una cuenta central (AWS Organizations): Abre, agrupa y cierra a las demás, y recibe una sola factura. Sigue: Desarrollo, Producción, Pruebas.
+3. **Cuentas separadas**
+   - Desarrollo: Un error aquí no llega a lo que usa la gente. Sigue: Su propia red.
+   - Producción: Lo que usa la gente. Borrar algo importante pide a una persona. Sigue: Su propia red, Acceso sin puertas abiertas.
+   - Pruebas: Para experimentar, con aviso de costo. Sigue: Etiqueta de quién lo creó.
+4. **Base de cada cuenta**
+   - Su propia red (VPC): Con rangos que no chocan y la base de datos sin entrada desde internet.
+   - Acceso sin puertas abiertas (Session Manager): Para llegar a la base se abre un túnel temporal. No hay puertos ni llaves SSH.
+   - Etiqueta de quién lo creó (EventBridge + Lambda): Cada recurso nuevo queda etiquetado en menos de un minuto. Así ningún gasto se queda sin dueño.
+
+## En todo el sistema
+- Cada cuenta, como código (Terraform)
+- Protección contra el borrado
+- Los repositorios se pasan datos sin pasarse secretos (Parameter Store)
 
 ## Por qué está hecha así
-La etiqueta se pone cuando nace el recurso. Buscar a su dueño meses después es más lento y más caro.
+Con cuentas separadas, un error o un gasto no se contagia. Y como todo es código, abrir y cerrar una se puede repetir: ya hice el ciclo completo.
+
+## Qué se decidió y por qué
+- **Llaves temporales para instalar**: GitHub pide acceso para cada cambio. No hay una llave guardada que se puedan robar.
+- **Un túnel en lugar de una puerta abierta**: Empezamos con una base limitada por dirección y la cambiamos: mismo costo, sin exponerla.
+- **Etiquetar después de crear, no bloquear**: No frena a nadie, y se sabe quién creó cada cosa.
+
+## Qué salió mal y cómo se resolvió
+- **Un cambio que habría reemplazado una cuenta**: Cambiar su correo en el código significaba crearla de nuevo. La protección contra el borrado lo frenó.
+- **Cuentas nuevas con servicios apagados**: Algunos tardan días en activarse. Quedó una guía con qué revisar.
+- **La función de etiquetas se disparaba sola**: Etiquetaba, eso generaba un evento y volvía a empezar. Lo resolvió un filtro por identidad.
 
 ## Componentes
 - **AWS Organizations**: Agrupa las cuentas y las mantiene separadas entre sí.
@@ -55,3 +78,5 @@ AWS Organizations · Terraform · Amazon EventBridge · AWS Lambda
 ## Ver también
 - [[encrypted-credit-scoring-api|API de scoring con datos cifrados]]
 - [[data-governance-for-a-fintech|Gobierno de datos para una fintech]]
+- [[agents-for-a-cybersecurity-company|Agentes para una empresa de ciberseguridad]]
+- [[complaints-agent-for-a-regulated-fintech|Agente de quejas para una fintech regulada]]

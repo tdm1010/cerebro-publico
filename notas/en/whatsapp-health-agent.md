@@ -21,14 +21,43 @@ A pharmacy chain wanted to guide its customers on WhatsApp without the risk of u
 - I prepared 102 test cases that check its answers before every change.
 
 ## Architecture, step by step
-1. A question (WhatsApp)
-2. Safety rules and allergies (Written in code)
-3. The agent looks for the answer (Amazon Bedrock)
-4. What it checks: 1,000+ medical documents; 21,000 products; The nearest branches
-5. Guidance, and a map to get there
+1. **Entry**
+   - The question (WhatsApp): The person writes the way they talk, with typos and all. AWS receives the message with no server of our own. Next: A queue, so nothing is lost.
+2. **Channel**
+   - A queue, so nothing is lost (Amazon SQS): If something fails, the message is retried. After five attempts it goes to a separate queue and an alarm goes off. Next: Translates the channel.
+   - Translates the channel (AWS Lambda): It only knows about WhatsApp: format, duplicates and a daily limit per person. The agent never knows which channel it’s on. Next: Consent first.
+3. **Who it is**
+   - Consent first (DynamoDB): With no acceptance of the privacy notice, the agent isn’t called. The first message waits, encrypted, for up to 30 minutes. Next: Permissions per person.
+   - Permissions per person (Cognito + KMS): Each conversation gets temporary credentials that only open that person’s records. The model can’t mix two people. Next: Emergencies, in code.
+4. **Agent**
+   - Emergencies, in code (Python): If there is a risk to life, a fixed message goes out without going through the model. Next: The agent answers.
+   - The agent answers (Strands + AgentCore): It decides what to look up, remembers the last exchanges for two hours and writes the answer from what it found. Next: Reviews before sending, Medical documents, Product catalog, Nearest branches.
+   - Reviews before sending (Rules in code): It checks doses, allergies, pregnancy and brands. If something has no support, it tries again or sends a safe message.
+5. **What it consults**
+   - Medical documents (S3 Vectors): More than 1,000 documents from public health sources, searched by meaning. A second search looks only at our own notes.
+   - Product catalog (Amazon S3): The data platform publishes it. The code blocks any brand that isn’t in it.
+   - Nearest branches (Amazon S3): It uses the location the person shares to find the nearest ones. The coordinates aren’t saved.
+
+## Across the whole system
+- Everything as code (Terraform)
+- 102 conversations before each change (GitHub Actions)
+- Alarms for errors, delays and cost (CloudWatch)
+- A record of every turn (S3 + Athena)
 
 ## Why it is built this way
-The safety rules are in code because the model skipped them twice when they were only in the prompt. 102 test cases check its answers before every change.
+The safety rules are in code because the model skipped them twice when they were only in the prompt. What can’t fail isn’t left to the AI.
+
+## What was decided and why
+- **One small model, chosen by testing**: We compared several in our own test. The open model that won got 91% of the points at a fraction of a cent per answer. The others cost 4 to 19 times more and scored lower.
+- **Guide first, sell later**: The delicate part was tested first. Selling and paying stayed as a design.
+- **Permissions per person, in AWS**: The model can’t mix two people because it can’t read what AWS doesn’t give it.
+- **The catalog as a file and not as a database**: People write with typos, and you have to search for what is similar, not what is identical.
+
+## What went wrong and how it was solved
+- **It made up brands**: It had no catalog. We connected it, and now the code blocks any brand that isn’t in it.
+- **The right document didn’t show up**: A general summary covered it. It came up in 23% of the test questions. With a second search, only on our own notes, it rose to about 80%.
+- **It got alarmed too much**: Some doubts set off an emergency that wasn’t one. We graded the alarms, and the emergency message is now set by the code.
+- **A retry lost messages**: They were marked as seen at the start. Now there are two steps: in progress and done.
 
 ## Components
 - **WhatsApp**: Where the customer asks.
@@ -62,4 +91,7 @@ Amazon Bedrock · WhatsApp
 ## See also
 - [[more-ai-bible-assistant|Moré AI Bible Assistant]]
 - [[rag-for-complex-documents|RAG for Complex Documents]]
+- [[children-s-health-assistant|Children’s Health Assistant]]
+- [[ai-search-review-for-education|AI Search Review for Education]]
+- [[air-waybills-to-customs|Air Waybills to Customs]]
 - [[demo-dra-alba|Dr. Alba demo]]

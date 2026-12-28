@@ -20,9 +20,16 @@ Una farmacéutica global quería que la IA le ayudara a identificar virus en im�
 - Hice que cada parte corra por su cuenta, así una puede cambiar sin detener a las otras.
 
 ## Arquitectura, paso a paso
-1. Imágenes de laboratorio
-2. Tres partes, cada una por su cuenta: Entrenar la IA (Databricks); Analizar las imágenes (AWS); Mostrar los resultados (AWS)
-3. Ayuda para identificar un virus
+1. **Laboratorio**
+   - Imágenes de laboratorio: Son la materia prima: con ellas aprende la IA y ellas son lo que analiza. Sigue: La base que une todo.
+2. **Almacén**
+   - La base que une todo (AWS): Recibe las imágenes y conecta las tres partes. Sigue: Entrenar la IA, Analizar imágenes.
+3. **Tres partes separadas**
+   - Entrenar la IA (Databricks): Aprende con imágenes de las que ya se sabe la respuesta. Sigue: Analizar imágenes.
+   - Analizar imágenes (AWS): Cada imagen nueva pasa por el modelo. Sigue: Mostrar resultados.
+   - Mostrar resultados (AWS): Muestran lo que encontró el modelo. Sigue: Ayuda a identificar un virus.
+4. **Quién lo usa**
+   - Ayuda a identificar un virus: El modelo ayuda. El especialista decide.
 
 ## Por qué está hecha así
 Cada parte corre por su cuenta, así una puede cambiar sin detener a las otras.
@@ -42,3 +49,5 @@ AWS · Databricks
 ## Ver también
 - [[data-architecture-for-biopharma|Arquitectura de datos para biofarma]]
 - [[data-lake-assessment-for-energy|Assessment de data lake para energía]]
+- [[point-of-sale-that-works-offline|Punto de venta que funciona sin internet]]
+- [[orderly-platform-shutdown|Cierre ordenado de una plataforma]]

@@ -22,14 +22,37 @@ When each cloud account is set up by hand, each one ends up different. And a res
 - I protected the accounts from deletion, because a change that looked harmless could have replaced a whole one.
 
 ## Architecture, step by step
-1. Every setting, written in code (Terraform)
-2. One organization, separate accounts (AWS Organizations)
-3. How each account is born: Root user with no credentials; Access that expires; Protected from deletion
-4. In test accounts, each new resource gets its label (EventBridge + Lambda)
-5. If something fails, an alert goes out
+1. **Who gets in**
+   - People (Role for a limited time): Each person has their name on it. The access expires on its own. Next: A central account.
+   - Automatic deployment (GitHub Actions + OIDC): With no stored keys. Each role accepts only one repository and one branch. Next: A central account.
+2. **Management**
+   - A central account (AWS Organizations): It opens, groups and closes the others, and receives a single bill. Next: Development, Production, Testing.
+3. **Separate accounts**
+   - Development: Mistakes here don’t reach what people use. Next: Its own network.
+   - Production: What people use. Deleting something important requires a person. Next: Its own network, Access with no open doors.
+   - Testing: To try things out, with a cost alert. Next: A label with who created it.
+4. **Base of each account**
+   - Its own network (VPC): With ranges that don’t clash and the database with no way in from the internet.
+   - Access with no open doors (Session Manager): To reach the database you open a temporary tunnel. There are no ports or SSH keys.
+   - A label with who created it (EventBridge + Lambda): Each new resource is labeled in less than a minute. That way no cost is left without an owner.
+
+## Across the whole system
+- Each account, as code (Terraform)
+- Protection against deletion
+- Repositories share data without sharing secrets (Parameter Store)
 
 ## Why it is built this way
-The label is added when the resource is created. Looking for its owner months later is slower and more expensive.
+Separate accounts keep a mistake or a cost from spreading. And because everything is code, opening and closing one is repeatable: I already did the full cycle.
+
+## What was decided and why
+- **Temporary keys for deploying**: GitHub asks for access for each change. There is no stored key that can be stolen.
+- **A tunnel instead of an open door**: We started with a database limited by address and changed it: same cost, with no exposure.
+- **Label after creating, not block**: It doesn’t slow anyone down, and you know who created each thing.
+
+## What went wrong and how it was solved
+- **A change that would have replaced an account**: Changing its email in the code meant creating it again. The protection against deletion stopped it.
+- **New accounts with services turned off**: Some take days to activate. We left a guide with what to check.
+- **The labeling function triggered itself**: It labeled, that generated an event, and it started again. A filter by identity solved it.
 
 ## Components
 - **AWS Organizations**: Groups the accounts and keeps them separate from each other.
@@ -55,3 +78,5 @@ AWS Organizations · Terraform · Amazon EventBridge · AWS Lambda
 ## See also
 - [[encrypted-credit-scoring-api|Encrypted Credit Scoring API]]
 - [[data-governance-for-a-fintech|Data Governance for a Fintech]]
+- [[agents-for-a-cybersecurity-company|Agents for a Cybersecurity Company]]
+- [[complaints-agent-for-a-regulated-fintech|Complaints Agent for a Regulated Fintech]]

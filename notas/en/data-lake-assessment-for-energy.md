@@ -22,14 +22,39 @@ An energy company wanted to know if the design of its data lake was right before
 - I turned the recommendations into a 22-week plan, in the order that makes sense.
 
 ## Architecture, step by step
-1. The changes in the source databases (AWS DMS)
-2. The data lake, in layers: Raw (Amazon S3); Clean, with its full history (Apache Iceberg)
-3. One tool to transform it, instead of three (dbt)
-4. Who can see each table (Lake Formation)
-5. Who uses it: Audits; Analysis
+1. **Sources**
+   - Systems with an API (EventBridge + Lambda): A schedule wakes up a small function that asks for the new data. Next: As it arrived.
+   - Operational database (AWS DMS): It reads the change log, not the tables, so it doesn’t slow down the operation. Next: As it arrived.
+   - Apps with a connector (Amazon AppFlow): For CRM and documents: less code to maintain. Next: As it arrived.
+2. **Landing and bronze**
+   - As it arrived (Amazon S3): The original is never touched. After 30 days it goes to cheaper storage. Next: With structure.
+   - With structure (Apache Iceberg): It allows simultaneous writes and seeing how the data was on any date. Next: Clean and with history.
+3. **Silver**
+   - Clean and with history (dbt + Fargate): One model per domain, with quality tests and history ready for an audit. Next: Ready for each project.
+4. **Gold**
+   - Ready for each project (Star schema): Tables designed for the questions of each area. Next: Queries.
+5. **Use**
+   - Queries (Amazon Athena): With few users, paying per query costs less than a warehouse that is always on. Next: Dashboards.
+   - Dashboards (Power BI): They connect to the same tables everyone uses.
+
+## Across the whole system
+- Order and retries (Step Functions)
+- Permissions by sensitivity (Lake Formation)
+- An alert if data is late (DynamoDB + SNS)
+- One key per layer (AWS KMS)
 
 ## Why it is built this way
-Audits look at the past, so the full history stays in the clean data. And one tool is easier to maintain than three.
+The cheapest option doesn’t always win: the cost of maintaining it counts too. Each decision was written down with what was ruled out and why.
+
+## What was decided and why
+- **History in the clean layer**: An auditor needs understandable data with all its changes, not the raw file.
+- **Pay per query instead of a warehouse**: There were few users. The other option stayed open for when they grow.
+- **The one that costs less to maintain**: For documents I first recommended the cheapest option. We ended up with the connector, because it needs less looking after.
+
+## What went wrong and how it was solved
+- **There were no volumes**: Instead of making them up, I left three scenarios that can be edited.
+- **The plan didn’t fit**: In 20 weeks the team was over 100% of its capacity. By crossing the plan with the document, it went to 22.
+- **Two documents contradicted each other**: I delivered an appendix with each difference and the change it needed.
 
 ## Components
 - **AWS DMS**: Copies the changes from the source databases.
@@ -62,3 +87,5 @@ AWS · Apache Iceberg · dbt · AWS Lake Formation
 ## See also
 - [[data-architecture-for-biopharma|Data Architecture for Biopharma]]
 - [[ml-platform-for-virus-images|ML Platform for Virus Images]]
+- [[point-of-sale-that-works-offline|Point of Sale that Works Offline]]
+- [[orderly-platform-shutdown|Orderly Platform Shutdown]]

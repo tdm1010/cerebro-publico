@@ -23,14 +23,25 @@ Smart meters in homes send readings all day. When the files reached the cloud, s
 - I modeled the fact and dimension tables, and reviewed the data in each layer.
 
 ## Architecture, step by step
-1. The flat files land (Amazon S3)
-2. Each new file comes in (Auto Loader)
-3. Layer by layer, in Databricks: Update and add, no duplicates (Merge / upsert); Business rules and aggregations (Window functions)
-4. Fact and dimension tables (SQL)
-5. Reviewed data, ready for the business
+1. **Source**
+   - Meter readings (Flat files): They arrive as files, over and over, all day long. Next: The files as they came.
+2. **Landing**
+   - The files as they came (Amazon S3): The original is kept, so everything can be processed again. Next: Picks up each new file.
+   - Picks up each new file (Auto Loader): It knows which files it has already read and only takes the new ones. Next: Updates without duplicates.
+3. **Layer by layer**
+   - Updates without duplicates (Merge · Delta Lake): What already exists is updated and what is new is added. Next: One single way to add up.
+   - One single way to add up (Window functions): Every layer groups the readings with the same functions, so the numbers match. Next: Facts and dimensions.
+4. **Model**
+   - Facts and dimensions (SQL): Tables designed for the questions the business asks. Next: Reviewed data for the business.
+5. **Use**
+   - Reviewed data for the business: The data is checked in each layer before it gets here.
+
+## Across the whole system
+- Jobs and clusters sized for each load (Databricks)
+- Data checks in every layer
 
 ## Why it is built this way
-Every layer aggregates with the same functions, so a number means the same thing from the first layer to the last.
+Every layer adds up with the same functions, so a number means the same from the first layer to the last.
 
 ## Components
 - **Amazon S3**: The landing layer, where the flat files arrive.
@@ -50,3 +61,5 @@ Databricks · SQL · Delta Lake · AWS
 ## See also
 - [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]
 - [[global-financial-lakehouse|Global Financial Lakehouse]]
+- [[contact-center-data-platform|Contact Center Data Platform]]
+- [[electricity-market-data-automation|Electricity Market Data Automation]]

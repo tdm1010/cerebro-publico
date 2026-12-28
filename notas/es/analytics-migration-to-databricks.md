@@ -21,13 +21,25 @@ El equipo de analítica avanzada corría su análisis en Python, en servidores W
 - Dejé el proceso más confiable y robusto que en los servidores.
 
 ## Arquitectura, paso a paso
-1. El análisis corría en servidores Windows (Python)
-2. Se pasó a la nube (Databricks)
-3. Muchas máquinas a la vez: Preparan los datos (PySpark); Calculan estadística y correlaciones; Corren los modelos de clasificación
-4. El análisis, listo (1 día)
+1. **Antes**
+   - Una tarea tras otra (Servidores propios): Cada ciclo tardaba unas cuatro semanas. Si algo fallaba, había que volver a empezar. Sigue: Los archivos, en la nube.
+2. **Carga**
+   - Los archivos, en la nube (Amazon S3): Primero se eligió qué historia hacía falta, para no mover todo. Sigue: Muchas máquinas a la vez.
+3. **En paralelo**
+   - Muchas máquinas a la vez (Databricks + PySpark): Reescribí el proceso para que el trabajo se reparta entre varias máquinas. Esto fue lo que lo hizo rápido. Sigue: Una variable a la vez.
+4. **El análisis**
+   - Una variable a la vez (Bivariado): ¿Cuánto ayuda cada dato a predecir? Fue la etapa más larga. Sigue: Todas contra todas.
+   - Todas contra todas (Multivariado): Quita las que repiten información. Sigue: Grupos útiles.
+   - Grupos útiles (Recategorización): Junta los valores que se comportan igual. Sigue: Listas para los modelos.
+5. **Resultado**
+   - Listas para los modelos (Clasificación): Con las variables elegidas. El ciclo completo tarda un día.
 
 ## Por qué está hecha así
-Un servidor hace el trabajo en fila. Muchas máquinas se lo reparten y lo hacen a la vez.
+Subir a la nube no acelera nada por sí solo. Lo que aceleró fue reescribir el proceso para que trabaje en paralelo.
+
+## Qué se decidió y por qué
+- **Reescribir y no solo mover**: El mismo código en la nube seguiría usando una sola máquina.
+- **Migrar por etapas**: En el orden del análisis: carga, una variable a la vez, todas juntas y grupos.
 
 ## Componentes
 - **Databricks**: La plataforma en la nube donde ahora corre el análisis.
@@ -45,3 +57,4 @@ Databricks · PySpark
 ## Ver también
 - [[mlops-orchestrator-on-databricks|Orquestador de MLOps en Databricks]]
 - [[ci-cd-for-databricks|CI/CD para Databricks]]
+- [[low-cost-cloud-base-for-a-store-site|Base de nube de bajo costo para una tienda]]

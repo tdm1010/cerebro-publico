@@ -23,11 +23,22 @@ Los medidores inteligentes de los hogares mandan lecturas todo el día. Cuando l
 - Modelé las tablas de hechos y dimensiones, y revisé los datos en cada capa.
 
 ## Arquitectura, paso a paso
-1. Llegan los archivos planos (Amazon S3)
-2. Entra cada archivo nuevo (Auto Loader)
-3. Capa por capa, en Databricks: Actualizar y agregar, sin duplicar (Merge / upsert); Reglas de negocio y agregaciones (Window functions)
-4. Tablas de hechos y dimensiones (SQL)
-5. Datos revisados, listos para el negocio
+1. **Origen**
+   - Lecturas de medidores (Archivos planos): Llegan como archivos, una y otra vez, todo el día. Sigue: Los archivos como llegaron.
+2. **Llegada**
+   - Los archivos como llegaron (Amazon S3): Se guarda el original, para poder volver a procesar todo. Sigue: Toma cada archivo nuevo.
+   - Toma cada archivo nuevo (Auto Loader): Sabe cuáles ya leyó y solo toma los nuevos. Sigue: Actualiza sin duplicar.
+3. **Capa por capa**
+   - Actualiza sin duplicar (Merge · Delta Lake): Lo que ya existe se actualiza y lo nuevo se agrega. Sigue: Una sola forma de sumar.
+   - Una sola forma de sumar (Window functions): Todas las capas agrupan las lecturas con las mismas funciones, así los números cuadran. Sigue: Hechos y dimensiones.
+4. **Modelo**
+   - Hechos y dimensiones (SQL): Tablas pensadas para las preguntas que hace el negocio. Sigue: Datos revisados para el negocio.
+5. **Uso**
+   - Datos revisados para el negocio: Los datos se revisan en cada capa antes de llegar aquí.
+
+## En todo el sistema
+- Jobs y clusters a la medida de cada carga (Databricks)
+- Revisión de datos en cada capa
 
 ## Por qué está hecha así
 Todas las capas agregan con las mismas funciones, así un número significa lo mismo de la primera capa a la última.
@@ -50,3 +61,5 @@ Databricks · SQL · Delta Lake · AWS
 ## Ver también
 - [[usdm-clinical-study-pipeline|Pipeline de estudios clínicos USDM]]
 - [[global-financial-lakehouse|Lakehouse financiero global]]
+- [[contact-center-data-platform|Plataforma de datos para contact center]]
+- [[electricity-market-data-automation|Automatización de datos del mercado eléctrico]]

@@ -22,11 +22,22 @@ Una empresa global de consumo pasaba a una plataforma nueva los datos de su plan
 - Cubrí ventas, costo de ventas y gastos operativos.
 
 ## Arquitectura, paso a paso
-1. Cada carga arranca sola (Azure Data Factory)
-2. Un orquestador lee los ajustes de cada mercado (Databricks)
-3. Dos capas: Datos limpios (Silver); Listos para finanzas (Gold)
-4. Resultados de antes y de ahora, comparados (Validación A/B)
-5. Números idénticos
+1. **Arranque**
+   - Cada carga arranca sola (Azure Data Factory): Arranca la carga y le pasa sus ajustes. Sigue: Un proceso para todos los mercados.
+2. **Orquestador**
+   - Un proceso para todos los mercados (Databricks): Lee qué correr y en qué orden. Un proceso hace el trabajo de muchos a la medida. Sigue: Datos limpios.
+   - Los ajustes de cada mercado (Metadatos): Un mercado nuevo es una configuración nueva, no código nuevo. Sigue: Un proceso para todos los mercados.
+3. **Capas**
+   - Datos limpios (Silver · PySpark): Los mismos nombres y formatos para todos los mercados. Sigue: Listos para finanzas.
+   - Listos para finanzas (Gold · PySpark): Ventas, costo de ventas y gastos operativos. La conciliación de silver a gold fue mi parte. Sigue: Antes y después, comparados.
+4. **Validación**
+   - Antes y después, comparados (Validación A/B): El proceso de antes y el nuevo corren con los mismos datos, y cada diferencia se explica. Sigue: Números idénticos.
+5. **Resultado**
+   - Números idénticos: Solo entonces se apaga el de antes.
+
+## En todo el sistema
+- Quién puede usar cada tabla (Unity Catalog)
+- Los datos viven en Azure (Azure)
 
 ## Por qué está hecha así
 Un solo juego de pasos lee los ajustes de cada mercado, así no hay código a la medida para cada uno.
@@ -47,3 +58,5 @@ Azure Databricks · PySpark · Unity Catalog · Azure Data Factory
 ## Ver también
 - [[usdm-clinical-study-pipeline|Pipeline de estudios clínicos USDM]]
 - [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]]
+- [[contact-center-data-platform|Plataforma de datos para contact center]]
+- [[electricity-market-data-automation|Automatización de datos del mercado eléctrico]]

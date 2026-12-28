@@ -23,16 +23,39 @@ Business teams wait days for a report just to answer one question. And when a ch
 - I made it remember the conversation, and work in the background so a long query doesn’t get cut off.
 
 ## Architecture, step by step
-1. Where you ask: Teams (Azure); WhatsApp
-2. Each channel has its own translator (AWS Lambda)
-3. It confirms who you are (Entra ID + Cognito)
-4. The agent turns the question into SQL (Bedrock AgentCore)
-5. What your role lets you see (Lake Formation)
-6. The query runs on the data (Athena + Iceberg)
-7. The result, in the format of each channel
+1. **Channels**
+   - Question in Teams (Azure Bot Service): Each channel has its own adapter. If one fails, the other keeps working. Next: Company sign-in.
+   - Or in WhatsApp (SNS + SQS): Only registered numbers get in. If something fails, the message waits in a queue. Next: Company sign-in.
+2. **Who you are**
+   - Company sign-in (Entra ID + Cognito): You sign in once with your work account. AWS, not the agent, decides your company and your role. Next: Credentials that expire.
+   - Credentials that expire (AWS STS): The agent has no access to the data with its own identity. It uses yours, for a while. Next: Understands and writes SQL.
+3. **Agent**
+   - Understands and writes SQL (Strands + AgentCore): It has four tools: list companies, list tables, describe a table and query. It knows how the tables join. Next: Remembers and pages, Which tables and columns.
+   - Remembers and pages (DynamoDB): It keeps the last seven turns. Sorting or seeing more rows doesn’t call the model again.
+4. **Permissions**
+   - Which tables and columns (Lake Formation): Permissions go by labels. Three rules do the work of more than 18. Next: Runs the query.
+5. **Data**
+   - Runs the query (Amazon Athena): There is no server to keep on: you pay per query. Next: The company’s tables.
+   - The company’s tables (Iceberg + S3): 18 tables with sample data from three industries.
+
+## Across the whole system
+- AWS and Azure as code (Terraform)
+- 30 questions compared with the correct SQL
+- Secrets kept encrypted (SSM)
 
 ## Why it is built this way
-The agent doesn’t know which channel you ask from, and it can’t show what your role doesn’t allow, because permissions live in the data.
+The permissions are in the data and not in the prompt. If the AI makes a mistake or someone tries to trick it, AWS still says no.
+
+## What was decided and why
+- **One adapter per channel**: The agent never knows whether it is being spoken to from Teams or WhatsApp. Adding a channel doesn’t touch it.
+- **Permissions by labels**: Three rules replace more than 18, and a new table only needs its label.
+- **One database per company**: It is easier to understand and audit than a shared table with a filter.
+- **Buttons that don’t call the AI**: Sorting or changing page uses what was already queried. It costs almost nothing.
+
+## What went wrong and how it was solved
+- **The permissions weren’t being applied**: The service comes with an inherited permission that lets everyone through. It was removed from every database and table, and then tested case by case.
+- **The AI made up calls to its tools**: They were declared in a way the framework didn’t recognize. The declaration was corrected.
+- **Slow queries**: We gave it the valid ways of joining the tables, so it doesn’t have to guess them.
 
 ## Components
 - **Channel adapters**: One for Teams and one for WhatsApp. They receive, translate and answer.
@@ -63,4 +86,8 @@ Amazon Bedrock · Bedrock AgentCore · Amazon Athena · Apache Iceberg · AWS La
 ## See also
 - [[multi-agent-platform-on-aws|Multi-Agent Platform on AWS]]
 - [[pipeline-observability-agent|Pipeline Observability Agent]]
+- [[app-testing-agent|App Testing Agent]]
+- [[daily-cloud-cost-agent|Daily Cloud Cost Agent]]
+- [[agent-for-soil-diagnosis|Agent for Soil Diagnosis]]
+- [[lost-order-alerts|Lost Order Alerts]]
 - [[demo-lakehouse-analyst|Lakehouse Analyst demo]]

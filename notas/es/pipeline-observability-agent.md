@@ -20,9 +20,17 @@ Cuando un proceso de datos fallaba, alguien tenía que revisar sus registros par
 - Le pedimos dos cosas: la causa, explicada, y el arreglo recomendado.
 
 ## Arquitectura, paso a paso
-1. Un proceso de datos falla
-2. El agente busca la causa (Amazon Bedrock)
-3. Lo que entrega: La causa, explicada; El arreglo recomendado
+1. **Lo que pasa**
+   - Un proceso de datos falla: Antes, una persona leía los registros para saber por qué. Tomaba unas 2 horas. Sigue: Lo que dejó cada corrida.
+2. **Las pistas**
+   - Lo que dejó cada corrida (Registros): Qué hizo y dónde se detuvo. Sigue: Busca la causa.
+3. **El agente**
+   - Busca la causa (Amazon Bedrock): Lee las pistas y razona qué causó la falla. Sigue: La causa, explicada, El arreglo recomendado.
+4. **Lo que entrega**
+   - La causa, explicada: En palabras sencillas, sin tener que ser experto en ese proceso. Sigue: Una persona decide.
+   - El arreglo recomendado: Qué cambiaría para que vuelva a correr. Sigue: Una persona decide.
+5. **La decisión**
+   - Una persona decide: El agente no toca nada por su cuenta.
 
 ## Por qué está hecha así
 El agente explica y recomienda, pero una persona decide.
@@ -42,3 +50,7 @@ Amazon Bedrock
 ## Ver también
 - [[multi-agent-platform-on-aws|Plataforma multiagente en AWS]]
 - [[lakehouse-analyst-agent|Agente Lakehouse Analyst]]
+- [[app-testing-agent|Agente que prueba una app]]
+- [[daily-cloud-cost-agent|Agente de costos diarios de la nube]]
+- [[agent-for-soil-diagnosis|Agente para diagnóstico de suelos]]
+- [[lost-order-alerts|Avisos de pedidos perdidos]]

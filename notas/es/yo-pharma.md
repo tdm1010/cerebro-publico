@@ -14,4 +14,4 @@ En EY construí el proceso que convierte documentos de estudios clínicos en dat
 Ver también:
 - [[usdm-clinical-study-pipeline|Pipeline de estudios clínicos USDM]]: De 3 a 6 minutos por estudio
 - [[ml-platform-for-virus-images|Plataforma de ML para imágenes de virus]]: Una farmacéutica global
-- [[whatsapp-health-agent|Agente de salud en WhatsApp]]: De una duda a la farmacia más cercana
+- [[sales-data-warehouse|Data warehouse de ventas]]: De Excel a mano a un reporte ya hecho

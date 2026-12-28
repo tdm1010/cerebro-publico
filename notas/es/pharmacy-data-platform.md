@@ -23,14 +23,39 @@ Los productos eran etiquetas cortas, como las de un ticket. No decían claro la 
 - Sumé el directorio de sucursales, con la ubicación de cada una en el mapa.
 
 ## Arquitectura, paso a paso
-1. Dos fuentes: Los productos de la farmacia; El registro sanitario oficial
-2. El original, sin tocar (Amazon S3)
-3. Tres capas: Crudo; Limpio y cruzado; Listo
-4. Pruebas antes de publicar (dbt · Athena)
-5. El catálogo que consulta el agente (WhatsApp)
+1. **Fuentes**
+   - Copia del sistema de operación (RDS Snapshot Export): Se exporta desde un respaldo: sin tocar la base viva y sin usar su contraseña. Sigue: Cada lote, sin tocar.
+   - Registro sanitario oficial (Archivo público): Dice qué contiene cada medicina y si pide receta. Sigue: Cada lote, sin tocar.
+   - Sucursales (Amazon Location): Cada dirección se vuelve coordenadas para encontrar la más cercana. Sigue: Cada lote, sin tocar.
+2. **Tal como llegó**
+   - Cada lote, sin tocar (Amazon S3): Con su origen, fecha y huella. Todo se puede volver a procesar. Sigue: Bronze: con su historia.
+3. **Limpieza**
+   - Bronze: con su historia (Iceberg + Athena): Todos los lotes, y de dónde salió cada fila. Sigue: Silver: producto limpio.
+   - Silver: producto limpio (dbt): Sustancia, marca y receta. Cuando dos fuentes no coinciden, gana la opción más segura. Sigue: Gold: solo lo que se sirve.
+4. **Entrega**
+   - Gold: solo lo que se sirve (Iceberg): Productos activos, sin precios ni existencias: lo que no hace falta no viaja. Sigue: Publica sin sustos, Los analistas.
+   - Publica sin sustos (Python): Sube el lote nuevo y solo al final cambia el puntero. Si algo falla, se queda el anterior. Sigue: El agente de IA.
+5. **Uso**
+   - El agente de IA (WhatsApp): Comprueba la huella y se actualiza solo en menos de una hora.
+   - Los analistas (Amazon Athena): Con un tope de cuánto puede leer cada consulta.
+
+## En todo el sistema
+- Todo como código (Terraform)
+- Cifrado con llave propia (AWS KMS)
+- Registro de quién leyó qué (CloudTrail)
 
 ## Por qué está hecha así
-El agente lee una copia ya revisada de los productos, y solo cuando está completa. El sistema de la farmacia no se toca.
+Empezamos por el dato que alguien necesitaba ya. El catálogo sirvió desde el primer día, y las respuestas sin respaldo del agente bajaron de cerca de 20 % a 11 %.
+
+## Qué se decidió y por qué
+- **Exportar un respaldo en lugar de conectarse**: No se abrió red ni se usó contraseña. Y deja una copia.
+- **Pagar por consulta, no por un clúster**: Estimamos los datos de los próximos años y eran medianos: no justificaban algo siempre prendido.
+- **Solo el catálogo al inicio**: Ventas, clientes y recetas traen obligaciones legales. Lo que nadie necesita todavía no se copia.
+
+## Qué salió mal y cómo se resolvió
+- **La exportación fallaba y todo parecía bien**: Se agregó una comprobación: si no termina completa, el despliegue falla.
+- **El registro se contradecía**: Una misma sustancia salía con receta y sin receta. Gana la mayoría y, si hay empate, se pide receta.
+- **La misma marca, escrita de varias formas**: Se usa la forma más registrada.
 
 ## Componentes
 - **Amazon S3**: Guarda los archivos originales y todas las capas.
@@ -54,3 +79,4 @@ Amazon S3 · AWS Glue · Amazon Athena · dbt · Apache Iceberg · Terraform
 ## Ver también
 - [[finops-dashboards-on-aws|Tableros de FinOps en AWS]]
 - [[e-commerce-data-lake|Data lake de e-commerce]]
+- [[sales-data-warehouse|Data warehouse de ventas]]

@@ -21,14 +21,24 @@ The documents of a clinical study had to be typed again before they could be sha
 - If a piece of data is missing, the process says so instead of making it up.
 
 ## Architecture, step by step
-1. Clinical study documents
-2. A process runs by itself, step by step (Apache Airflow)
-3. If something is missing, it says so
-4. They become a standard (CDISC USDM)
-5. Data ready to share (3 to 6 minutes)
+1. **Source**
+   - The study document (Clinical protocol): It describes the study for people: arms, visits, activities and who can take part. Next: Runs step by step.
+2. **The process**
+   - Runs step by step (Apache Airflow): It runs each step in order, on its own. Next: Takes each part to its place.
+   - Takes each part to its place (Python): Conversion rules move each part of the document to its place in the standard. They are the same for every study. Next: If something is missing, it says so.
+3. **Review**
+   - If something is missing, it says so: An empty value stays empty and is reported. It is never made up. Next: The study, as data.
+4. **Standard**
+   - The study, as data (CDISC USDM): The industry standard that describes a clinical study so systems can read it on their own. Next: Ready to share.
+5. **Ready**
+   - Ready to share (3 to 6 minutes): Nobody has to type it again, and two studies can be compared.
+
+## Across the whole system
+- It runs in the cloud (AWS)
+- A new study needs no new code
 
 ## Why it is built this way
-Every document is taken to the same standard, so a new study needs no new code.
+Every document is taken to the same standard. That is why a new study needs no new code.
 
 ## Components
 - **Apache Airflow**: Runs each step in order, on its own.
@@ -49,3 +59,5 @@ CDISC USDM · Apache Airflow · AWS
 ## See also
 - [[smart-meter-lakehouse|Smart Meter Lakehouse]]
 - [[global-financial-lakehouse|Global Financial Lakehouse]]
+- [[contact-center-data-platform|Contact Center Data Platform]]
+- [[electricity-market-data-automation|Electricity Market Data Automation]]

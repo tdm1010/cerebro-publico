@@ -14,3 +14,4 @@ Projects in this area:
 - [[finops-dashboards-on-aws|FinOps Dashboards on AWS]]: Goal: see the spending in less than a day
 - [[e-commerce-data-lake|E-commerce Data Lake]]: From handmade reports to one source of truth
 - [[pharmacy-data-platform|Pharmacy Data Platform]]: The catalog an AI agent consults
+- [[sales-data-warehouse|Sales Data Warehouse]]: From Excel by hand to a report that is already done

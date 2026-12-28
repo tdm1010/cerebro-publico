@@ -21,13 +21,34 @@ Poner a trabajar un modelo de crédito nuevo tomaba de 6 a 9 meses, porque cada 
 - La idea: certificar la app una vez y reutilizarla con cada modelo nuevo.
 
 ## Arquitectura, paso a paso
-1. Se actualizan las capas del lakehouse (Delta Lake)
-2. Un orquestador se encarga (Databricks)
-3. Lo que hace: Exporta los modelos entre ambientes (MLflow); Corre las predicciones
-4. Un modelo nuevo trabajando antes
+1. **Algo cambia**
+   - Llegan datos nuevos (S3 + Lambda): La llegada del archivo arranca todo. Sigue: Una app para todos los modelos.
+2. **Orquestador**
+   - Una app para todos los modelos (Databricks): Se certifica una sola vez. Un modelo nuevo es una configuración nueva. Sigue: Variables listas para usar.
+   - Los ajustes de cada modelo (Configuración): Qué tablas, qué llaves, qué variables y qué correr. Sigue: Una app para todos los modelos.
+3. **Solo lo que cambió**
+   - Variables listas para usar (Feature Store): Compara y actualiza solo a las personas cuyos datos cambiaron. Sigue: Califica.
+   - Califica (MLflow + PySpark): El modelo viaja con su receta: para calificar basta la lista de personas. Sigue: La última calificación.
+4. **Entrega**
+   - La última calificación (Delta Lake): Una tabla con la última de cada persona. Sigue: En línea o en archivo.
+   - En línea o en archivo (API Gateway + DynamoDB): El mismo resultado alimenta las dos.
+
+## En todo el sistema
+- El mismo modelo pasa de un ambiente a otro (MLflow Registry)
+- Desarrollo, pruebas y producción, separados
+- Cada cambio pasa por revisión (Jenkins)
 
 ## Por qué está hecha así
-La app se certifica una vez y se reutiliza, así cada modelo nuevo no empieza de cero.
+Lo que tardaba meses no era el modelo sino certificar cada aplicación. Con una sola app, se certifica una vez.
+
+## Qué se decidió y por qué
+- **Mover el modelo, no volver a entrenarlo**: Lo que se probó es lo que se usa.
+- **Ajustes en lugar de código**: Agregar un modelo es declarar sus tablas y sus variables.
+- **Procesar solo lo que cambió**: Son decenas de millones de personas: no tiene sentido recalcular a todas cada vez.
+
+## Qué salió mal y cómo se resolvió
+- **Los valores vacíos escondían cambios**: La comparación no trataba dos vacíos como iguales. Se cambió la forma de comparar.
+- **Librerías que no coincidían**: Entre el entrenamiento y el uso. El registro de modelos lo avisó.
 
 ## Componentes
 - **Orquestador**: Decide qué corre y en qué orden.
@@ -49,3 +70,4 @@ Databricks · MLOps · MLflow · Delta Lake
 ## Ver también
 - [[analytics-migration-to-databricks|Migración de analítica a Databricks]]
 - [[ci-cd-for-databricks|CI/CD para Databricks]]
+- [[low-cost-cloud-base-for-a-store-site|Base de nube de bajo costo para una tienda]]

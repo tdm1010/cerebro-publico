@@ -8,7 +8,7 @@ origen: pagina
 
 # Industries
 
-Pharma, energy, credit and finance, consumer goods, e-commerce, pharmacies, software and logistics. Three examples:
+Pharma, health, energy, credit and finance, consumer goods, e-commerce, pharmacies, education, agricultural technology, cybersecurity, contact centers, software and logistics. Three examples:
 
 See also:
 - [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: 3 to 6 minutes per study

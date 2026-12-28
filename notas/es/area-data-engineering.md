@@ -14,3 +14,5 @@ Proyectos en esta área:
 - [[usdm-clinical-study-pipeline|Pipeline de estudios clínicos USDM]]: De 3 a 6 minutos por estudio
 - [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]]: Una empresa eléctrica de Estados Unidos
 - [[global-financial-lakehouse|Lakehouse financiero global]]: Plataforma nueva, los mismos números
+- [[contact-center-data-platform|Plataforma de datos para contact center]]: Todas las campañas, con los mismos números
+- [[electricity-market-data-automation|Automatización de datos del mercado eléctrico]]: Datos que se juntan solos

@@ -13,5 +13,7 @@ De los datos vengo. He construido data lakes en AWS y lakehouses en Databricks, 
 
 Ver también:
 - [[e-commerce-data-lake|Data lake de e-commerce]]: De reportes a mano a una sola verdad
+- [[contact-center-data-platform|Plataforma de datos para contact center]]: Todas las campañas, con los mismos números
 - [[data-governance-for-a-fintech|Gobierno de datos para una fintech]]: Datos de préstamos que revisan su calidad
 - [[global-financial-lakehouse|Lakehouse financiero global]]: Plataforma nueva, los mismos números
+- [[sales-data-warehouse|Data warehouse de ventas]]: De Excel a mano a un reporte ya hecho

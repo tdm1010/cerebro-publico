@@ -2,17 +2,17 @@
 id: electricity-market-forecasting
 tipo: proyecto
 titulo: Electricity Market Forecasting
-resumen: Models to plan ahead
+resumen: To see a financial risk coming
 origen: pagina
 ---
 
 # Electricity Market Forecasting
 
 ## What it is
-Companies in Mexico’s electricity market need to plan ahead. I built the time series forecasts and the econometric models they used, and looked after the databases that feed them. I did it at Bravos Energía.
+Companies in Mexico’s electricity market must keep a financial safety indicator within its limit. I built the forecasts and econometric models that warned early if it was going to be exceeded. I did it at Bravos Energía.
 
 ## The challenge
-Companies in Mexico’s electricity market need to plan ahead, and for that they need to estimate what comes next.
+In Mexico’s electricity market, each company must keep a financial safety indicator within its limit. If it goes over, it has to act fast.
 
 ## What I did
 - I built time series forecasts with regressors, which also use outside data that helps explain the result.
@@ -21,13 +21,23 @@ Companies in Mexico’s electricity market need to plan ahead, and for that they
 - I looked after the SQL databases that feed the models.
 
 ## Architecture, step by step
-1. The electricity market’s data
-2. Databases keep it in order (SQL)
-3. Two kinds of model: Forecasts with outside data (Time series); What moves the market (Econometrics)
-4. Companies plan ahead
+1. **What is already known**
+   - The market (Prices and assignments): Published every day by the market’s information system. Next: Everything in one place.
+   - Each company (Contracts and statements): What is already owed isn’t predicted: it is known. Next: Everything in one place.
+2. **Database**
+   - Everything in one place (SQL Server): With its history, which is what a forecast learns from. Next: The past and its causes.
+3. **Models**
+   - The past and its causes (Python + R): Time series that also look at prices and contracts, not only at their own history. Next: Several futures.
+   - Several futures (Scenarios): What matters isn’t one exact number but the risk of going over the limit. Next: A warning with time to act.
+4. **Alert**
+   - A warning with time to act: The company finds out before getting close to its limit of financial obligations.
 
 ## Why it is built this way
-One model estimates what comes next, and the other explains why. To plan, you need both.
+It ends in an alert and not in a chart, because the goal was for someone to act in time.
+
+## What was decided and why
+- **Not only the past**: Prices and contracts explain a good part of the movement, so the models look at them too.
+- **Several futures instead of one number**: What matters is the risk of going over the limit.
 
 ## Components
 - **Time series with regressors**: Look for patterns in the past, with help from outside data.
@@ -36,7 +46,7 @@ One model estimates what comes next, and the other explains why. To plan, you ne
 - **SQL databases**: Keep the market’s data in order and ready to use.
 
 ## Result
-Companies in the market used the forecasts to plan.
+The forecasts gave early warning of the financial risk.
 
 ## Tools
 Python · SQL · Time Series Forecasting · Econometrics
@@ -44,3 +54,7 @@ Python · SQL · Time Series Forecasting · Econometrics
 ## See also
 - [[real-time-credit-scoring|Real-Time Credit Scoring]]
 - [[llm-evaluation-for-voice-ai|LLM Evaluation for Voice AI]]
+- [[credit-risk-models-for-solar-energy|Credit Risk Models for Solar Energy]]
+- [[audio-transcription-on-gpu|Audio Transcription on GPU]]
+- [[collections-score|Collections Score]]
+- [[activity-sensor-for-diabetes|Activity Sensor for Diabetes]]

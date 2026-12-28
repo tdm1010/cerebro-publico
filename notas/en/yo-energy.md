@@ -14,4 +14,5 @@ I started there, with forecasts for Mexico’s electricity market. Later I worke
 See also:
 - [[smart-meter-lakehouse|Smart Meter Lakehouse]]: A US power company
 - [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]]: Is the design right before investing more?
-- [[electricity-market-forecasting|Electricity Market Forecasting]]: Models to plan ahead
+- [[electricity-market-forecasting|Electricity Market Forecasting]]: To see a financial risk coming
+- [[electricity-market-data-automation|Electricity Market Data Automation]]: Data that collects itself

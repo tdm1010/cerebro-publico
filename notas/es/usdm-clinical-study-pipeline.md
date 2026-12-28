@@ -21,11 +21,21 @@ Los documentos de un estudio clínico se tenían que volver a capturar para pode
 - Si falta un dato, el proceso lo dice en lugar de inventarlo.
 
 ## Arquitectura, paso a paso
-1. Documentos del estudio clínico
-2. Un proceso corre solo, paso por paso (Apache Airflow)
-3. Si falta algo, lo dice
-4. Se convierten a un estándar (CDISC USDM)
-5. Datos listos para compartir (3 a 6 minutos)
+1. **Origen**
+   - El documento del estudio (Protocolo clínico): Describe el estudio para personas: brazos, visitas, actividades y quién puede participar. Sigue: Corre paso por paso.
+2. **El proceso**
+   - Corre paso por paso (Apache Airflow): Corre cada paso en orden, por su cuenta. Sigue: Lleva cada parte a su lugar.
+   - Lleva cada parte a su lugar (Python): Las reglas de conversión llevan cada parte del documento a su lugar en el estándar. Son las mismas para todos los estudios. Sigue: Si falta algo, lo dice.
+3. **Revisión**
+   - Si falta algo, lo dice: Un dato vacío se queda vacío y se reporta. Nunca se inventa. Sigue: El estudio, como datos.
+4. **Estándar**
+   - El estudio, como datos (CDISC USDM): El estándar de la industria que describe un estudio clínico para que los sistemas lo lean solos. Sigue: Listo para compartir.
+5. **Listo**
+   - Listo para compartir (3 a 6 minutos): Nadie lo vuelve a capturar, y dos estudios se pueden comparar.
+
+## En todo el sistema
+- Corre en la nube (AWS)
+- Un estudio nuevo no pide código nuevo
 
 ## Por qué está hecha así
 Todos los documentos se llevan al mismo estándar, por eso un estudio nuevo no necesita código nuevo.
@@ -49,3 +59,5 @@ CDISC USDM · Apache Airflow · AWS
 ## Ver también
 - [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]]
 - [[global-financial-lakehouse|Lakehouse financiero global]]
+- [[contact-center-data-platform|Plataforma de datos para contact center]]
+- [[electricity-market-data-automation|Automatización de datos del mercado eléctrico]]

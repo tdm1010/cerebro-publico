@@ -21,13 +21,34 @@ Putting a new credit model into production took 6 to 9 months, because each one 
 - The idea: certify the app once and reuse it for each new model.
 
 ## Architecture, step by step
-1. The layers of the lakehouse are updated (Delta Lake)
-2. An orchestrator takes over (Databricks)
-3. What it does: Exports models between environments (MLflow); Runs the predictions
-4. A new model in production sooner
+1. **Something changes**
+   - New data arrives (S3 + Lambda): The arrival of the file starts everything. Next: One app for all the models.
+2. **Orchestrator**
+   - One app for all the models (Databricks): It is certified only once. A new model is a new configuration. Next: Variables ready to use.
+   - Each model’s settings (Configuration): Which tables, which keys, which variables and what to run. Next: One app for all the models.
+3. **Only what changed**
+   - Variables ready to use (Feature Store): It compares and updates only the people whose data changed. Next: Scores.
+   - Scores (MLflow + PySpark): The model travels with its recipe: to score, the list of people is enough. Next: The latest score.
+4. **Delivery**
+   - The latest score (Delta Lake): One table with the latest one for each person. Next: Online or in a file.
+   - Online or in a file (API Gateway + DynamoDB): The same result feeds both.
+
+## Across the whole system
+- The same model moves from one environment to another (MLflow Registry)
+- Development, testing and production, separate
+- Each change goes through review (Jenkins)
 
 ## Why it is built this way
-The app is certified once and reused, so a new model doesn’t start from scratch.
+What took months wasn’t the model but certifying each application. With a single app, it is certified once.
+
+## What was decided and why
+- **Move the model, not train it again**: What was tested is what gets used.
+- **Settings instead of code**: Adding a model means declaring its tables and variables.
+- **Process only what changed**: There are tens of millions of people: recalculating everyone every time doesn’t make sense.
+
+## What went wrong and how it was solved
+- **Empty values hid changes**: The comparison didn’t treat two empty values as equal. Another way of comparing was used.
+- **Libraries that didn’t match**: Between training and use. The model registry warned about it.
 
 ## Components
 - **Orchestrator**: Decides what runs, and in what order.
@@ -49,3 +70,4 @@ Databricks · MLOps · MLflow · Delta Lake
 ## See also
 - [[analytics-migration-to-databricks|Analytics Migration to Databricks]]
 - [[ci-cd-for-databricks|CI/CD for Databricks]]
+- [[low-cost-cloud-base-for-a-store-site|Low-Cost Cloud Base for a Store Site]]
