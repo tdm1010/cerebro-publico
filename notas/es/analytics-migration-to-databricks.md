@@ -34,7 +34,7 @@ El equipo de analítica avanzada corría su análisis en Python, en servidores W
 2. **Carga**
    - Los archivos, en la nube (Amazon S3): Primero se eligió qué historia hacía falta, para no mover todo. Sigue: Muchas máquinas a la vez.
 3. **En paralelo**
-   - Muchas máquinas a la vez (Databricks + PySpark): Reescribí el proceso para que el trabajo se reparta entre varias máquinas. Esto fue lo que lo hizo rápido. Sigue: Una variable a la vez.
+   - Muchas máquinas a la vez (Databricks + PySpark): Tomás reescribió el proceso para que el trabajo se reparta entre varias máquinas. Esto fue lo que lo hizo rápido. Sigue: Una variable a la vez.
 4. **El análisis**
    - Una variable a la vez (Bivariado): ¿Cuánto ayuda cada dato a predecir? Fue la etapa más larga. Sigue: Todas contra todas.
    - Todas contra todas (Multivariado): Quita las que repiten información. Sigue: Grupos útiles.

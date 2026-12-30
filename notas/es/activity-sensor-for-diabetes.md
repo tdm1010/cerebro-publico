@@ -34,7 +34,7 @@ Para estudiar a personas con diabetes, los investigadores necesitaban medir su a
    - Latido (Frecuencia cardiaca): Latidos por minuto. Sigue: Lee las tres señales.
    - Temperatura: De la piel, a lo largo del día. Sigue: Lee las tres señales.
 2. **El circuito**
-   - Lee las tres señales (Microcontrolador): Decide cuándo leer cada sensor. Diseñé el circuito y su forma física. Sigue: Cuenta pasos, Calidad del sueño.
+   - Lee las tres señales (Microcontrolador): Decide cuándo leer cada sensor. Tomás diseñó el circuito y su forma física. Sigue: Cuenta pasos, Calidad del sueño.
 3. **Los algoritmos**
    - Cuenta pasos: Busca el patrón de un paso dentro del movimiento. Sigue: Un estudio sobre diabetes.
    - Calidad del sueño: Junta quietud, latido y temperatura. Sigue: Un estudio sobre diabetes.

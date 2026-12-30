@@ -1,9 +1,11 @@
-// La entrada de los cuatro agentes. Revisa de dónde viene la pregunta y si cabe en el tope, y contesta en pedacitos. No guarda lo que se escribe.
+// La entrada de los cuatro agentes. Revisa de dónde viene la pregunta y si cabe en el tope, y contesta en pedacitos.
+// Al final anota la pregunta en el registro privado (lib/registro.js), sin nombre ni dirección.
 import Anthropic from '@anthropic-ai/sdk';
 import { arma } from '../lib/modos.js';
 import { armaAgente } from '../lib/agente.js';
 import { conversa, platica } from '../lib/motor.js';
 import { ajustes, contador } from '../lib/control.js';
+import { anota, ficha } from '../lib/registro.js';
 
 const ORIGENES = (process.env.ORIGENES || 'https://tdm1010.github.io').split(','), cuenta = contador();
 const cabeceras = o => ({'access-control-allow-origin':o, 'access-control-expose-headers':'retry-after', vary:'origin', 'cache-control':'no-store', 'x-content-type-options':'nosniff'});
@@ -41,7 +43,7 @@ export async function POST(r) {
     async start(c) {
       let abierto = true; const envia = x => { if (abierto) try { c.enqueue(e.encode(`data: ${JSON.stringify(x)}\n\n`)); } catch { abierto = false; } };
       const manda = b.modo === 'about' && b.forma !== 2 ? sinPrimerRenglon(envia) : envia, late = setInterval(() => manda({late:1}), 5000);
-      const t0 = Date.now(), uso = {}; p.uso = uso;
+      const t0 = Date.now(), uso = {}, registra = x => b.prueba ? null : anota(ficha(b, x.piezas, x, Math.round((Date.now() - t0) / 1000))); p.uso = uso; // las pruebas propias no se anotan
       if (p.ids?.length) manda({paso:{k:p.respuesta ? 'lee' : 'notas', ids:p.ids}});
       try {
         let x; if (p.respuesta) x = await platica(p, manda, corta.signal, globalThis.CONVERSA);
@@ -50,11 +52,11 @@ export async function POST(r) {
           x = await (globalThis.CONVERSA || conversa)(p, manda, corta.signal);
           if (x.alarma) { manda({t:p.textoAlarma}); manda({alarma:'alarma'}); } else { if (!p.vivo || x.rechazo) manda({t:p.limpia ? p.limpia(x.texto) : x.texto}); const f = p.alFin?.(x.texto); if (f) manda(f); }
         }
-        const quedan = cuenta.gasta(ip, b.modo, x.uso || {}); manda({fin:1, quedan, seg:+((Date.now() - t0) / 1000).toFixed(1)});
+        const quedan = cuenta.gasta(ip, b.modo, x.uso || {}); manda({fin:1, quedan, seg:+((Date.now() - t0) / 1000).toFixed(1)}); await registra(x);
         console.log(JSON.stringify({modo:p.modo, seg:Math.round((Date.now() - t0) / 1000), ...x.uso, ...(x.quitado?.length ? {quitado:x.quitado.map(y => y[1])} : {}), ...(x.revisado ? {revisado:x.revisado} : {})}));
       } catch (x) {
         const s = x instanceof Anthropic.APIError ? x.status : 0; cuenta.gasta(ip, b.modo, uso);
-        console.error('falla', p.modo, s || x.name, String(x.message).slice(0, 160)); manda({error:s === 429 || s === 529 ? 'espera' : 'ia'});
+        console.error('falla', p.modo, s || x.name, String(x.message).slice(0, 160)); manda({error:s === 429 || s === 529 ? 'espera' : 'ia'}); if (!corta.signal.aborted) await registra({falla:String(s || x.name)});
       } finally { clearInterval(late); abierto = false; try { c.close(); } catch {} }
     },
     cancel() { corta.abort(); }

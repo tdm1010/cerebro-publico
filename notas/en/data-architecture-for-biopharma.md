@@ -30,15 +30,15 @@ A US biopharma company needs one data architecture that a whole team can build o
 
 ## Architecture, step by step
 1. **The need**
-   - The business explains what it needs: I start by understanding what decision or process depends on that data. Next: I design the solution.
+   - The business explains what it needs: He starts by understanding what decision or process depends on that data. Next: He designs the solution.
 2. **The design**
-   - I design the solution (Data architecture): What pieces there are, how they fit and where each piece of data lives. Next: Each decision, in writing.
+   - He designs the solution (Data architecture): What pieces there are, how they fit and where each piece of data lives. Next: Each decision, in writing.
    - Each decision, in writing (With its reason): What was chosen, what was ruled out and why. That way nobody has to guess months later. Next: 6 developers build it, Colleagues in the US and India.
 3. **The team**
-   - 6 developers build it: I also help build it, and solve the doubts of the team. Next: It follows the design.
+   - 6 developers build it: He also helps build it, and solves the doubts of the team. Next: It follows the design.
    - Colleagues in the US and India: With different time zones, what is written down matters even more. Next: It follows the design.
 4. **The review**
-   - It follows the design (AWS): I review what was built before it moves forward. If reality changed, the decision is updated.
+   - It follows the design (AWS): He reviews what was built before it moves forward. If reality changed, the decision is updated.
 
 ## Why it is built this way
 With the reasons in writing, everyone builds the same design, even from different countries.

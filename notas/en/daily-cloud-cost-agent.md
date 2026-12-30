@@ -43,7 +43,7 @@ A network charge kept appearing every day and nobody knew who had created it. I 
 
 ## Across the whole system
 - It can read, never change (IAM)
-- It lets me know if it fails
+- It sends a notice if it fails
 
 ## Why it is built this way
 A daily email costs less than a dashboard. In the test lab, the dashboard came to cost more than the account it was watching.

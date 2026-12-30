@@ -2,7 +2,7 @@
 id: yo-location-and-languages
 tipo: sobre-mi
 titulo: Dónde vivo e idiomas
-resumen: ¿Dónde vives?
+resumen: ¿Dónde vive?
 claves: where donde live located location based vives city ciudad mexico remote remoto languages language idioma idiomas english ingles spanish espanol
 origen: pagina
 ---

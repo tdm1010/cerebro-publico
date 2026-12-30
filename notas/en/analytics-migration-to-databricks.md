@@ -34,7 +34,7 @@ The advanced analytics team ran its analysis in Python, on the company’s own W
 2. **Load**
    - The files, in the cloud (Amazon S3): First we chose which history was needed, so as not to move everything. Next: Many machines at once.
 3. **In parallel**
-   - Many machines at once (Databricks + PySpark): I rewrote the process so the work is shared among several machines. This is what made it fast. Next: One variable at a time.
+   - Many machines at once (Databricks + PySpark): Tomás rewrote the process so the work is shared among several machines. This is what made it fast. Next: One variable at a time.
 4. **The analysis**
    - One variable at a time (Bivariate): How much does each piece of data help to predict? It was the longest stage. Next: All against all.
    - All against all (Multivariate): It removes the ones that repeat information. Next: Useful groups.

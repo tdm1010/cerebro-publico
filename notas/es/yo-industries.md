@@ -2,7 +2,7 @@
 id: yo-industries
 tipo: sobre-mi
 titulo: Sectores
-resumen: ¿En qué sectores has trabajado?
+resumen: ¿En qué sectores ha trabajado?
 origen: pagina
 ---
 

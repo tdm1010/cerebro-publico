@@ -2,7 +2,7 @@
 id: yo-faith
 tipo: sobre-mi
 titulo: Faith
-resumen: What does faith mean to you?
+resumen: What does faith mean to him?
 claves: faith fe god dios church iglesia religion christian cristiano jesus
 origen: pagina
 ---

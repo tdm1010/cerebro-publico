@@ -30,15 +30,15 @@ Una biofarmacéutica de Estados Unidos necesita una sola arquitectura de datos c
 
 ## Arquitectura, paso a paso
 1. **La necesidad**
-   - El negocio explica qué necesita: Empiezo por entender qué decisión o proceso depende de esos datos. Sigue: Diseño la solución.
+   - El negocio explica qué necesita: Empieza por entender qué decisión o proceso depende de esos datos. Sigue: Diseña la solución.
 2. **El diseño**
-   - Diseño la solución (Arquitectura de datos): Qué piezas hay, cómo encajan y dónde vive cada dato. Sigue: Cada decisión, por escrito.
+   - Diseña la solución (Arquitectura de datos): Qué piezas hay, cómo encajan y dónde vive cada dato. Sigue: Cada decisión, por escrito.
    - Cada decisión, por escrito (Con su razón): Qué se eligió, qué se descartó y por qué. Así nadie adivina meses después. Sigue: 6 desarrolladores construyen, Colegas en EE. UU. e India.
 3. **El equipo**
-   - 6 desarrolladores construyen: También ayudo a construir, y resuelvo las dudas del equipo. Sigue: Que siga el diseño.
+   - 6 desarrolladores construyen: También ayuda a construir, y resuelve las dudas del equipo. Sigue: Que siga el diseño.
    - Colegas en EE. UU. e India: Con horarios distintos, lo escrito importa todavía más. Sigue: Que siga el diseño.
 4. **La revisión**
-   - Que siga el diseño (AWS): Reviso lo construido antes de avanzar. Si la realidad cambió, se actualiza la decisión.
+   - Que siga el diseño (AWS): Revisa lo construido antes de avanzar. Si la realidad cambió, se actualiza la decisión.
 
 ## Por qué está hecha así
 Con las razones por escrito, todos construyen el mismo diseño, aunque estén en distintos países.

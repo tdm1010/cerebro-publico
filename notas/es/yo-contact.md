@@ -2,7 +2,7 @@
 id: yo-contact
 tipo: sobre-mi
 titulo: Contacto
-resumen: ¿Cómo te contacto?
+resumen: ¿Cómo contacto a Tomás?
 claves: contact contacto contactar contactarte reach hablar talk write escribir escribirte message mensaje linkedin connect hire contratar available disponible interview entrevista meeting reunion
 origen: pagina
 ---

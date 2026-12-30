@@ -34,7 +34,7 @@ To study people with diabetes, the researchers needed to measure their activity 
    - Heartbeat (Heart rate): Beats per minute. Next: Reads the three signals.
    - Temperature: Of the skin, throughout the day. Next: Reads the three signals.
 2. **The circuit**
-   - Reads the three signals (Microcontroller): It decides when to read each sensor. I designed the circuit and its physical shape. Next: Counts steps, Quality of sleep.
+   - Reads the three signals (Microcontroller): It decides when to read each sensor. Tomás designed the circuit and its physical shape. Next: Counts steps, Quality of sleep.
 3. **The algorithms**
    - Counts steps: It looks for the pattern of a step within the movement. Next: A study on diabetes.
    - Quality of sleep: It joins stillness, heartbeat and temperature. Next: A study on diabetes.

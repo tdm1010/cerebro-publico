@@ -2,7 +2,7 @@
 id: yo-outside-of-work
 tipo: sobre-mi
 titulo: Outside of work
-resumen: What are you like outside work?
+resumen: What is he like outside work?
 claves: hobbies hobby pasatiempos trumpet trompeta music musica musician musico instrument instrumento orchestra orquesta cello violonchelo paragliding parapente atv cuatrimoto fun diversion divertirte personal family familia married casado wife esposa life vida valores values interests intereses gusta, outside work, fuera del trabajo, tiempo libre, free time
 origen: pagina
 ---

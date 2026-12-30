@@ -2,7 +2,7 @@
 id: yo-how-i-test-an-ai-agent
 tipo: sobre-mi
 titulo: Cómo pruebo un agente de IA
-resumen: ¿Cómo pruebas un agente de IA?
+resumen: ¿Cómo prueba un agente de IA?
 claves: evaluate evaluation evaluar evaluacion test testing tests pruebas pruebas quality calidad accuracy hallucination hallucinations alucinaciones inventa trust confiar
 origen: pagina
 ---

@@ -2,7 +2,7 @@
 id: yo-my-work-at-ey
 tipo: sobre-mi
 titulo: Mi trabajo en EY
-resumen: ¿Qué haces en EY?
+resumen: ¿Qué hace en EY?
 claves: ey ernst young current actual consultant consultor senior, trabajo actual, current job, en ey, at ey, where do you work, donde trabajas
 origen: pagina
 ---

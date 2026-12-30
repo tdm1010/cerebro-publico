@@ -50,7 +50,7 @@ Cuando cada cuenta de nube se configura a mano, cada una queda distinta. Y un re
 - Los repositorios se pasan datos sin pasarse secretos (Parameter Store)
 
 ## Por qué está hecha así
-Con cuentas separadas, un error o un gasto no se contagia. Y como todo es código, abrir y cerrar una se puede repetir: ya hice el ciclo completo.
+Con cuentas separadas, un error o un gasto no se contagia. Y como todo es código, abrir y cerrar una se puede repetir: Tomás ya hizo el ciclo completo.
 
 ## Qué se decidió y por qué
 - **Llaves temporales para instalar**: GitHub pide acceso para cada cambio. No hay una llave guardada que se puedan robar.

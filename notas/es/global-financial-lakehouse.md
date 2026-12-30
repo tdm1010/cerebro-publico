@@ -37,7 +37,7 @@ Una empresa global de consumo pasaba a una plataforma nueva los datos de su plan
    - Los ajustes de cada mercado (Metadatos): Un mercado nuevo es una configuración nueva, no código nuevo. Sigue: Un proceso para todos los mercados.
 3. **Capas**
    - Datos limpios (Silver · PySpark): Los mismos nombres y formatos para todos los mercados. Sigue: Listos para finanzas.
-   - Listos para finanzas (Gold · PySpark): Ventas, costo de ventas y gastos operativos. La conciliación de silver a gold fue mi parte. Sigue: Antes y después, comparados.
+   - Listos para finanzas (Gold · PySpark): Ventas, costo de ventas y gastos operativos. La conciliación de silver a gold fue la parte de Tomás. Sigue: Antes y después, comparados.
 4. **Validación**
    - Antes y después, comparados (Validación A/B): El proceso de antes y el nuevo corren con los mismos datos, y cada diferencia se explica. Sigue: Números idénticos.
 5. **Resultado**

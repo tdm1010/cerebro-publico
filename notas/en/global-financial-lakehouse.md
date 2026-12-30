@@ -37,7 +37,7 @@ A global consumer goods company was moving the data behind its financial plannin
    - Each market’s settings (Metadata): A new market is a new configuration, not new code. Next: One process for every market.
 3. **Layers**
    - Clean data (Silver · PySpark): The same names and formats for all markets. Next: Ready for finance.
-   - Ready for finance (Gold · PySpark): Sales, cost of sales and operating expenses. The reconciliation from silver to gold was my part. Next: Before and after, compared.
+   - Ready for finance (Gold · PySpark): Sales, cost of sales and operating expenses. The reconciliation from silver to gold was Tomás’s part. Next: Before and after, compared.
 4. **Validation**
    - Before and after, compared (A/B validation): The old process and the new one run with the same data, and every difference is explained. Next: Identical numbers.
 5. **Result**

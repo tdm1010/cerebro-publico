@@ -11,6 +11,9 @@
     "api/estado.js": {
       "maxDuration": 15,
       "includeFiles": "{lib,datos}/**"
+    },
+    "api/limpia.js": {
+      "maxDuration": 30
     }
   },
   "headers": [
@@ -22,6 +25,12 @@
           "value": "noindex"
         }
       ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/limpia",
+      "schedule": "20 9 * * *"
     }
   ]
 }

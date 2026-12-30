@@ -50,7 +50,7 @@ When each cloud account is set up by hand, each one ends up different. And a res
 - Repositories share data without sharing secrets (Parameter Store)
 
 ## Why it is built this way
-Separate accounts keep a mistake or a cost from spreading. And because everything is code, opening and closing one is repeatable: I already did the full cycle.
+Separate accounts keep a mistake or a cost from spreading. And because everything is code, opening and closing one is repeatable: Tomás already did the full cycle.
 
 ## What was decided and why
 - **Temporary keys for deploying**: GitHub asks for access for each change. There is no stored key that can be stolen.
