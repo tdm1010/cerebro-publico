@@ -1,10 +1,10 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { arma } from '../lib/modos.js';
 import { armaAgente, huella } from '../lib/agente.js'; import { platica } from '../lib/motor.js'; import { firma } from '../lib/pase.js'; import { frases } from '../lib/verifica.js';
 const pide = (pregunta, mas) => armaAgente({modo:'agente', idioma:1, pregunta, ...mas});
 const corre = (texto, a = pide('hola'), trozo = 9) => { const P = [], r = a.respuesta(x => { if (x.p) P.push(x.p); if (x.borra) P.length = 0; }); for (let i = 0; i < texto.length; i += trozo) r.recibe(texto.slice(i, i + trozo)); r.termina(); return {P, r, de:k => P.find(p => p.k === k)}; };
 
 test('las respuestas modelo pasan completas por el revisor, en los dos idiomas', () => {
-  for (const [idioma, l] of [[0, 'en'], [1, 'es']]) for (const [, x] of readFileSync(new URL(`../agente/5-ejemplos.${l}.md`, import.meta.url), 'utf8').matchAll(/<ejemplo[^>]*>\n([\s\S]*?)<\/ejemplo>/g)) {
+  for (const [idioma, l] of [[0, 'en'], [1, 'es']]) for (const [, x] of readFileSync(new URL(`../agentes/portafolio/5-ejemplos.${l}.md`, import.meta.url), 'utf8').matchAll(/<ejemplo[^>]*>\n([\s\S]*?)<\/ejemplo>/g)) {
     const {P, r} = corre(x, pide('hola', {idioma})); assert.deepEqual(r.quitado, [], l); assert.equal(P.length, x.match(/^@/gm).length, x.slice(0, 80)); }
 });
 test('una cifra que no está en la nota se quita con su frase, y la de otro proyecto también', () => {
@@ -39,3 +39,10 @@ test('la pregunta no puede cerrar su etiqueta ni abrir partes', () => { const m 
 test('las herramientas solo leen notas', () => { const p = pide('hola'); assert.deepEqual(p.tools.map(t => t.name), ['leer_notas', 'buscar']); assert.match(p.corre('leer_notas', {ids:['lost-order-alerts']}).r, /<nota id="lost-order-alerts"/); assert.ok(p.corre('leer_notas', {ids:['../../.env']}).mal); assert.match(p.corre('buscar', {palabras:'Kinesis'}).r, /Kinesis|No sale/); });
 test('lo fijo no cambia entre preguntas y cabe en el precio bajo', () => { assert.equal(pide('a').system, pide('b').system); assert.ok(Math.max(...huella()) < 160000); });
 test('las frases no se parten en EE. UU.', () => assert.equal(frases('Trabajo con EE. UU. e India. Son 6.').length, 2));
+test('analista: cada cifra sale de las filas o se calcula con ellas', async () => {
+  const {cifrasMal} = await import('../lib/analista.js'), C = [{cols:['Categoría', 'Piezas', 'Ventas (USD)'], filas:[['Electrónica', 79810, 70579957], ['Moda', 54699, 6327744], ['Línea blanca', 10691, 11779637]], sql:''}];
+  assert.deepEqual(cifrasMal('Electrónica vendió 79,810 piezas y 70.6 millones USD, 79.6% del total. Son 25,111 piezas más que Moda. 3 categorías en 2026.', C), []);
+  assert.deepEqual(cifrasMal('Vendió 81,000 piezas y creció 43.7%.', C), ['81,000', '43.7%']); assert.deepEqual(cifrasMal('Menos de 500 pedidos', C, 'HAVING COUNT(*) < 500'), []);
+});
+test('analista: lo que quedó mal se quita y lo demás se conserva', () => { const p = arma({modo:'analyst', idioma:1, empresa:'retail', puesto:'analista', historia:[{de:'yo', t:'hola'}]}), t = '@ Va bien\n- Creció 43.7%. Todo en orden.\n@@ ¿Y por mes? | ¿Y por país?'; assert.ok(p.revisa(t)); assert.equal(p.limpia(p.rescata(t)), '@ Va bien\nTodo en orden.'); assert.deepEqual(p.alFin(t).sigue, ['¿Y por mes?', '¿Y por país?']); });
+test('Dra. Alba: una dosis nunca sale, ni al rehacer', () => { const p = arma({modo:'health', idioma:1, estado:{}, historia:[{de:'yo', t:'me duele la cabeza'}]}), t = 'Descansa en un lugar oscuro y toma agua.\nToma 2 tabletas cada 8 horas.\n@@ ¿Qué puedo comprar? | Sucursal cercana'; assert.match(p.revisa(t), /amount/); assert.equal(p.limpia(p.rescata(t)), 'Descansa en un lugar oscuro y toma agua.'); assert.equal(p.alFin(t).sigue.length, 2); });

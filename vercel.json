@@ -6,7 +6,7 @@
   "functions": {
     "api/chat.js": {
       "maxDuration": 60,
-      "includeFiles": "{lib,datos,indice,salud,agente}/**"
+      "includeFiles": "{lib,datos,indice,salud,agentes}/**"
     },
     "api/estado.js": {
       "maxDuration": 15,
