@@ -19,6 +19,11 @@ test('un proyecto o un visual inventado no sale', () => {
   const {P} = corre('@de banco-secreto\nAlgo.\n@visual whatsapp-health-agent | video\n@proyectos\n- banco-secreto | Un banco.\n- lost-order-alerts | Avisa a tiempo.\n');
   assert.equal(P[0].id, null); assert.ok(!P.some(p => p.k === 'visual')); assert.deepEqual(P.find(p => p.k === 'proyectos').p.map(x => x[0]), ['lost-order-alerts']);
 });
+test('si preguntan cómo funciona un proyecto, sale su arquitectura aunque la IA no la ponga', () => {
+  const T = '@de whatsapp-health-agent\nRecibe la duda por WhatsApp.\n', v = (q, t = T) => corre(t, pide(q)).P.filter(p => p.k === 'visual').map(p => p.v);
+  assert.deepEqual(v('¿cómo funciona el agente de salud?'), ['arquitectura']); assert.deepEqual(v('how does the health agent work?'), ['arquitectura']);
+  assert.deepEqual(v('¿para quién fue el agente de salud?'), []); assert.deepEqual(v('¿cómo funciona?', T + '@visual whatsapp-health-agent | decisiones\n'), ['decisiones']); assert.deepEqual(v('¿cómo trabajas?', '@de nada\nPrimero mido.\n'), []);
+});
 test('«en producción» solo se dice de lo que sí llegó', () => {
   assert.equal(corre('@de pipeline-observability-agent\nHoy está en producción. Una persona decide.\n').de('parte').t[0], 'Una persona decide.');
   assert.match(corre('@de multi-agent-platform-on-aws\nEstá en producción.\n').de('parte').t[0], /producción/);
