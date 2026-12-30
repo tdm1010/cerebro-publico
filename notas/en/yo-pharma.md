@@ -9,7 +9,8 @@ origen: pagina
 
 # Pharma
 
-At EY I built the process that turns clinical study documents into standard digital data in 3 to 6 minutes, and the AWS foundation of a platform that helps identify viruses in lab images.
+At EY I built the process that turns clinical study documents into standard digital data in 3 to 6 minutes.
+I also built the AWS foundation of a platform that helps identify viruses in lab images.
 
 See also:
 - [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: 3 to 6 minutes per study

@@ -9,7 +9,8 @@ origen: pagina
 
 # Farma
 
-En EY construí el proceso que convierte documentos de estudios clínicos en datos digitales estándar en 3 a 6 minutos, y la base en AWS de una plataforma que ayuda a identificar virus en imágenes de laboratorio.
+En EY construí el proceso que convierte documentos de estudios clínicos en datos digitales estándar en 3 a 6 minutos.
+También construí la base en AWS de una plataforma que ayuda a identificar virus en imágenes de laboratorio.
 
 Ver también:
 - [[usdm-clinical-study-pipeline|Pipeline de estudios clínicos USDM]]: De 3 a 6 minutos por estudio

@@ -9,8 +9,8 @@ origen: pagina
 
 # Agentes de IA, en corto
 
-Diseñé una plataforma de agentes que está en producción, un agente de salud para WhatsApp, un agente que contesta preguntas sobre los datos de una empresa y uno que explica por qué falló un proceso de datos.
-Las reglas críticas van en código, no en el prompt.
+Diseño agentes que terminan la tarea completa, y las reglas que no pueden fallar las escribo en código, no en el prompt.
+Me lo enseñó el agente de salud: cuando esas reglas estaban solo en el prompt, el modelo se las saltó dos veces. La plataforma multiagente sigue la misma idea: la IA interpreta, el código hace las cuentas y una persona aprueba.
 
 Ver también:
 - [[multi-agent-platform-on-aws|Plataforma multiagente en AWS]]: Especialistas que trabajan en equipo

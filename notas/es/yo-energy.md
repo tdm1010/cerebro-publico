@@ -9,7 +9,8 @@ origen: pagina
 
 # Energía
 
-Ahí empecé, con pronósticos del mercado eléctrico de México. Después trabajé con los datos de los medidores inteligentes de una empresa eléctrica de EE. UU.: corregí cómo se agregaban y bajé los tiempos de procesamiento. También revisé el data lake de una empresa de energía.
+Empecé en energía, con pronósticos del mercado eléctrico de México.
+Después trabajé con los datos de los medidores inteligentes de una empresa eléctrica de EE. UU.: corregí cómo se agregaban y bajé los tiempos de procesamiento. También revisé el data lake de una empresa de energía.
 
 Ver también:
 - [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]]: Una empresa eléctrica de Estados Unidos

@@ -9,7 +9,8 @@ origen: pagina
 
 # Energy
 
-I started there, with forecasts for Mexico’s electricity market. Later I worked on the smart meter data of a US utility: I corrected how it was aggregated and brought processing times down. I also assessed an energy company’s data lake.
+I started in energy, with forecasts for Mexico’s electricity market.
+Later I worked on the smart meter data of a US utility: I corrected how it was aggregated and brought processing times down. I also assessed an energy company’s data lake.
 
 See also:
 - [[smart-meter-lakehouse|Smart Meter Lakehouse]]: A US power company

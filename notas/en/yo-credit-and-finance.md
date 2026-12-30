@@ -9,7 +9,8 @@ origen: pagina
 
 # Credit and finance
 
-I helped build a credit score for people with no credit history, calculated in real time from mobile phone data. I also led data governance for a lending fintech, and handled the reconciliation when a global consumer goods company moved its financial data to a new platform.
+I helped build a credit score for people with no credit history, calculated in real time from mobile phone data.
+I also led data governance for a lending fintech, and handled the reconciliation when a global consumer goods company moved its financial data to a new platform.
 
 See also:
 - [[real-time-credit-scoring|Real-Time Credit Scoring]]: For people with no credit history

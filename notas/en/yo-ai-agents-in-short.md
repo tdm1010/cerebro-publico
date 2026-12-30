@@ -9,8 +9,8 @@ origen: pagina
 
 # AI agents, in short
 
-I designed a multi-agent platform that runs in production, a health agent for WhatsApp, an agent that answers questions about a company’s data, and one that explains why a data process failed.
-Critical rules go in code, not in the prompt.
+I design agents that finish the whole task, and I write the rules that can’t fail in code, not in the prompt.
+The health agent taught me that: when those rules were only in the prompt, the model skipped them twice. The multi-agent platform follows the same idea: AI interprets, code does the math and a person approves.
 
 See also:
 - [[multi-agent-platform-on-aws|Multi-Agent Platform on AWS]]: Specialists working as one team
