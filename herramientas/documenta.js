@@ -21,7 +21,7 @@ export const sinParte = () => ARCHIVOS.filter(f => !Object.values(PARTES).flat()
 const clave = f => f.replace(/\W/g, '_'), corto = f => f.split('/')[1];
 const usa = f => [...new Set([...lee(f).matchAll(/['"]\.\.?\/(?:lib\/)?([a-z]+\.js)['"]/g)].map(m => `lib/${m[1]}`))].filter(x => ARCHIVOS.includes(x));
 const mapa = () => ['```mermaid', 'flowchart LR', '  accTitle: Mapa del código', '  accDescr: Los archivos del servidor en cuatro grupos. Cada flecha va de un archivo al que usa.',
-  ...Object.entries(PARTES).flatMap(([n, F], i) => [`  subgraph g${i}["${n}"]`, ...F.filter(f => ARCHIVOS.includes(f)).map(f => `    ${clave(f)}["${corto(f)}"]`), '  end']),
+  ...Object.entries(PARTES).flatMap(([n, F], i) => [`  subgraph g${i}["${n}"]`, ...F.filter(f => ARCHIVOS.includes(f)).map(f => `    ${clave(f)}["${corto(f)}"]`), '  end', `  style g${i} fill:transparent,stroke:#888`]),
   ...ARCHIVOS.flatMap(f => usa(f).map(x => `  ${clave(f)} --> ${clave(x)}`)), '```'].join('\n');
 const primera = f => { const r = lee(f).split('\n')[0].replace(/^\/\/ /, '').replace(/\|/g, '/').trim(); return /[.:]$/.test(r) ? r.replace(/:$/, '.') : r.slice(0, r.lastIndexOf('. ') + 1) || r; }; // la primera línea de cada archivo dice qué hace
 const archivos = () => ['| Archivo | Qué hace |', '| --- | --- |', ...Object.values(PARTES).flat().filter(f => ARCHIVOS.includes(f)).map(f => `| [\`${f}\`](../${f}) | ${primera(f)} |`)].join('\n');

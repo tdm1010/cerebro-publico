@@ -23,14 +23,14 @@ This is where my personal page answers from: plain-text notes joined by links, t
 
 <!-- diagrama: api/chat.js, lib/modos.js, vercel.json | 740c548538 -->
 ```mermaid
-flowchart LR
+flowchart TB
   accTitle: My public brain
   accDescr: The page sends the question to a function on Vercel. The function searches the notes and data, talks to Claude, checks the answer and returns it in parts.
   p["My page"] -->|"question"| f["AI function"]
   f -->|"answer in parts"| p
-  f -->|"searches and queries"| d[("Notes, sample databases<br/>and health sources")]
+  f -->|"searches and queries"| d[("Notes, sample databases and health sources")]
   f <-->|"talks"| c["Claude"]
-  f --> r["Checker in code:<br/>figures, permissions, doses"]
+  f --> r["Checker in code: figures, permissions, doses"]
   r --> f
 ```
 

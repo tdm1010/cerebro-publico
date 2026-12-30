@@ -31,10 +31,11 @@ flowchart TB
     funcion["Función de IA<br/>api/chat.js"]
     notas[("Notas de mis proyectos")]
     bases[("Tres empresas inventadas<br/>SQLite")]
-    salud[("Fichas de salud<br/>y catálogo")]
+    salud[("Fichas de salud y catálogo")]
   end
   claude["Claude Haiku<br/>API de Anthropic"]
   consultas[("Consultas sin nombre<br/>Vercel Blob, 90 días")]
+  style servidor fill:transparent,stroke:#888
   persona -->|"escribe"| pagina
   pagina -->|"pregunta"| funcion
   funcion -->|"respuesta por partes"| pagina
@@ -106,18 +107,18 @@ flowchart TB
   accTitle: Cómo encuentra la información
   accDescr: La pregunta se busca de tres formas. Con eso se arma el mensaje para el modelo, que además siempre ve el resumen de todos los proyectos y puede pedir más.
   q["Pregunta"]
-  q --> tema{"¿Pide una lista<br/>de un tema?"}
+  q --> tema{"¿Pide una lista de un tema?"}
   tema -->|"sí"| lista["Lista completa del tema<br/>temas.json y herramientas de cada nota"]
-  tema -->|"no"| parecidos["Hasta 20 proyectos<br/>que se parecen"]
+  tema -->|"no"| parecidos["Hasta 20 proyectos que se parecen"]
   q --> palabras["Búsqueda por palabras<br/>BM25 y frases clave"]
   hilo["De qué venían hablando"] --> abiertas
   palabras --> abiertas["Hasta 5 notas completas"]
-  siempre["Siempre a la vista:<br/>reglas, ejemplos, quién soy<br/>y resumen de todos los proyectos"] --> modelo
+  siempre["Siempre a la vista:<br/>reglas, ejemplos, quién soy y resumen de todos los proyectos"] --> modelo
   lista --> modelo["Claude"]
   parecidos --> modelo
   abiertas --> modelo
   modelo -->|"si le falta: leer_notas"| mas["Abre otras notas"]
-  modelo -->|"si le falta: buscar"| renglones["Renglones donde sale<br/>una palabra"]
+  modelo -->|"si le falta: buscar"| renglones["Renglones donde sale una palabra"]
   mas --> modelo
   renglones --> modelo
   modelo --> r["Respuesta"]
@@ -139,15 +140,15 @@ El revisor es código, no otra IA. No cuesta y no se le puede convencer.
 flowchart TB
   accTitle: Qué se revisa antes de que salga
   accDescr: Cada parte pasa por cinco preguntas. Lo que no cumple se quita, y lo demás se manda a la página.
-  parte["Una parte de la respuesta"] --> existe{"¿El proyecto y<br/>el dibujo existen?"}
+  parte["Una parte de la respuesta"] --> existe{"¿El proyecto y el dibujo existen?"}
   existe -->|"no"| fuera["Se quita"]
-  existe -->|"sí"| cifra{"¿Cada cifra está<br/>en las notas?"}
-  cifra -->|"no"| frase["Se quita esa frase<br/>o ese renglón"]
-  cifra -->|"sí"| prod{"¿Dice «en producción»?<br/>¿Su nota lo dice?"}
+  existe -->|"sí"| cifra{"¿Cada cifra está en las notas?"}
+  cifra -->|"no"| frase["Se quita esa frase o ese renglón"]
+  cifra -->|"sí"| prod{"¿Dice «en producción»? ¿Su nota lo dice?"}
   prod -->|"no lo dice"| frase
-  prod -->|"va bien"| privado{"¿Trae correos,<br/>teléfonos o enlaces?"}
+  prod -->|"va bien"| privado{"¿Trae correos, teléfonos o enlaces?"}
   privado -->|"sí"| frase
-  privado -->|"no"| forma["Se ajusta la forma:<br/>largo, guiones, emojis"]
+  privado -->|"no"| forma["Se ajusta la forma: largo, guiones, emojis"]
   frase --> forma
   forma --> sale["Sale a la página"]
 ```
@@ -188,19 +189,19 @@ Contesta preguntas de negocio sobre una base de datos, solo con lo que el puesto
 
 <!-- diagrama: lib/analista.js, lib/datos.js, lib/lector.js, lib/esquema.js, lib/etiquetas.js | 7d5df4a020 -->
 ```mermaid
-flowchart LR
+flowchart TB
   accTitle: Lakehouse Analyst
   accDescr: El modelo mira las tablas y escribe SQL. El código rechaza lo que no sea lectura, un proceso aparte lo corre y la base niega las columnas sin permiso. Las cifras se comparan con las filas antes de contestar.
-  q["Pregunta<br/>y puesto"] --> ia["Claude"]
-  ia -->|"ver_tabla"| cols["Columnas y cuáles<br/>son confidenciales"]
+  q["Pregunta y puesto"] --> ia["Claude"]
+  ia -->|"ver_tabla"| cols["Columnas y cuáles son confidenciales"]
   cols --> ia
-  ia -->|"consultar"| sql{"¿Es una sola lectura<br/>y suma bien?"}
+  ia -->|"consultar"| sql{"¿Es una sola lectura y suma bien?"}
   sql -->|"no"| ia
-  sql -->|"sí"| base[("Base, en un<br/>proceso aparte")]
+  sql -->|"sí"| base[("Base, en un proceso aparte")]
   base -->|"filas, o columna negada"| ia
-  ia --> rev{"¿Cada cifra sale<br/>de las filas?"}
+  ia --> rev{"¿Cada cifra sale de las filas?"}
   rev -->|"no: una vez más"| ia
-  rev -->|"sí"| res["Respuesta, tabla,<br/>gráfica y SQL"]
+  rev -->|"sí"| res["Respuesta, tabla, gráfica y SQL"]
 ```
 
 - **`ver_tabla`** dice qué columnas hay. **`consultar`** corre un `SELECT` y trae hasta 200 filas.
@@ -217,15 +218,15 @@ flowchart TB
   accTitle: Dra. Alba
   accDescr: Una urgencia se reconoce en código y se contesta sin IA. Si no lo es, el modelo busca en fichas, catálogo y sucursales, y un revisor quita dosis, diagnósticos y productos que chocan con la persona.
   m["Mensaje"] --> urg{"¿Es una urgencia?<br/>Lo decide el código"}
-  urg -->|"sí"| ayuda["Texto ya aprobado<br/>y llamar al 911"]
+  urg -->|"sí"| ayuda["Texto ya aprobado y llamar al 911"]
   urg -->|"no"| ia["Claude"]
   ia <-->|"buscar_conocimiento"| fichas[("MedlinePlus y NIDDK")]
-  ia <-->|"buscar_en_catalogo"| cat[("Catálogo, ya sin lo que<br/>choca con la persona")]
+  ia <-->|"buscar_en_catalogo"| cat[("Catálogo, ya sin lo que choca con la persona")]
   ia <-->|"buscar_sucursales"| suc[("Sucursales")]
-  ia -->|"anotar_datos"| datos["Edad, alergias,<br/>embarazo"]
+  ia -->|"anotar_datos"| datos["Edad, alergias, embarazo"]
   datos --> cat
   ia -->|"emergencia"| ayuda
-  ia --> rev{"¿Trae dosis, diagnóstico<br/>o un producto que choca?"}
+  ia --> rev{"¿Trae dosis, diagnóstico o un producto que choca?"}
   rev -->|"sí: se rehace o se quita"| ia
   rev -->|"no"| res["Respuesta"]
 ```
@@ -239,13 +240,13 @@ Es la demo de mi app de estudio bíblico.
 
 <!-- diagrama: lib/modos.js, lib/urgencias.js, lib/more.txt | e3d44e081c -->
 ```mermaid
-flowchart LR
+flowchart TB
   accTitle: Moré AI
   accDescr: Una crisis recibe siempre la misma ayuda, sin IA. En lo demás, el modelo escribe la explicación y solo dice qué versículos citar. El texto bíblico lo pone la página.
-  q["Pregunta"] --> crisis{"¿Habla de<br/>hacerse daño?"}
-  crisis -->|"sí"| linea["Texto aprobado con<br/>la Línea de la Vida"]
-  crisis -->|"no"| ia["Claude explica y dice<br/>qué versículos citar"]
-  ia --> pag["La página pone el texto<br/>de la Reina-Valera 1909"]
+  q["Pregunta"] --> crisis{"¿Habla de hacerse daño?"}
+  crisis -->|"sí"| linea["Texto aprobado con la Línea de la Vida"]
+  crisis -->|"no"| ia["Claude explica y dice qué versículos citar"]
+  ia --> pag["La página pone el texto de la Reina-Valera 1909"]
 ```
 
 El modelo no escribe versículos de memoria, así que no puede inventar uno.
@@ -256,19 +257,19 @@ Reviso qué se pregunta para corregir respuestas y saber qué interesa. La pági
 
 <!-- diagrama: lib/registro.js, api/limpia.js, vercel.json, herramientas/consultas.js | 4cd87e4bd2 -->
 ```mermaid
-flowchart LR
+flowchart TB
   accTitle: Qué se guarda y por cuánto tiempo
   accDescr: A la pregunta se le quitan correos, teléfonos y nombres. Del portafolio se guarda pregunta y resumen, del analista la pregunta, y de las otras dos demos solo que hubo una consulta. Todo se borra a los 90 días.
   fin["Terminó la respuesta"] --> cual{"¿De qué agente?"}
-  cual -->|"Portafolio"| a["Pregunta y resumen<br/>de la respuesta"]
+  cual -->|"Portafolio"| a["Pregunta y resumen de la respuesta"]
   cual -->|"Analista"| b["Solo la pregunta"]
   cual -->|"Dra. Alba y Moré AI"| c["Solo que hubo una.<br/>Nunca el texto"]
-  a --> limpia["A la pregunta se le quitan<br/>correos, teléfonos y nombres"]
+  a --> limpia["A la pregunta se le quitan correos, teléfonos y nombres"]
   b --> limpia
   limpia --> blob[("Almacén privado")]
   c --> blob
   blob -->|"las leo con consultas.js"| yo(["Yo"])
-  blob -->|"cada día, limpia.js"| borra["Se borra lo de<br/>más de 90 días"]
+  blob -->|"cada día, limpia.js"| borra["Se borra lo de más de 90 días"]
 ```
 
 No se guarda la dirección de quien pregunta ni nada que una dos preguntas de la misma persona. Si el almacén falla, la respuesta llega igual.
@@ -279,11 +280,11 @@ Hay varios frenos, del más rápido al que nunca se salta.
 
 <!-- diagrama: lib/control.js, lib/motor.js, api/chat.js | 0cf317cc6b -->
 ```mermaid
-flowchart LR
+flowchart TB
   accTitle: Cómo se cuida el gasto
   accDescr: Una pregunta pasa por el cortafuegos, el origen, los topes por persona y de todos, el límite por respuesta y al final el tope de dinero del mes.
-  q["Pregunta"] --> w["Cortafuegos<br/>por conexión"] --> o["Solo desde<br/>mi página"] --> t["Topes por persona<br/>y de todos juntos"] --> r["Límite de tokens<br/>por respuesta"] --> d["Tope de dinero<br/>del mes"]
-  d -->|"si se acaba"| g["La página sigue con<br/>respuestas ya escritas"]
+  q["Pregunta"] --> w["Cortafuegos por conexión"] --> o["Solo desde mi página"] --> t["Topes por persona y de todos juntos"] --> r["Límite de tokens por respuesta"] --> d["Tope de dinero del mes"]
+  d -->|"si se acaba"| g["La página sigue con respuestas ya escritas"]
 ```
 
 Estos son los números de hoy, tomados de [`agentes/control.json`](../agentes/control.json):
@@ -305,12 +306,12 @@ Todos los visitantes juntos: 160 preguntas por hora y 600 por día.
 
 <!-- diagrama: herramientas/subir.sh, herramientas/indice.js, package.json | 132bad975a -->
 ```mermaid
-flowchart LR
+flowchart TB
   accTitle: Cómo se publica un cambio
   accDescr: Al subir un cambio corren las pruebas, que incluyen la revisión de estos diagramas. Si algo falla no se publica. Si pasa, se guarda en GitHub y se despliega en Vercel.
-  c["Cambio en notas,<br/>instrucciones o código"] --> s["subir.sh"] --> p{"¿Pasan las pruebas<br/>y los diagramas?"}
+  c["Cambio en notas, instrucciones o código"] --> s["subir.sh"] --> p{"¿Pasan las pruebas y los diagramas?"}
   p -->|"no"| alto["No se publica"]
-  p -->|"sí"| g["GitHub"] --> v["Vercel arma el índice<br/>y publica"] --> e["Preguntas reales con<br/>evaluacion/corre.js"]
+  p -->|"sí"| g["GitHub"] --> v["Vercel arma el índice y publica"] --> e["Preguntas reales con evaluacion/corre.js"]
 ```
 
 Las pruebas no gastan. La evaluación hace preguntas de verdad, cuesta centavos y sus consultas no se guardan.
@@ -330,12 +331,14 @@ flowchart LR
     api_estado_js["estado.js"]
     api_limpia_js["limpia.js"]
   end
+  style g0 fill:transparent,stroke:#888
   subgraph g1["Los agentes"]
     lib_agente_js["agente.js"]
     lib_modos_js["modos.js"]
     lib_analista_js["analista.js"]
     lib_alba_js["alba.js"]
   end
+  style g1 fill:transparent,stroke:#888
   subgraph g2["Lo que comparten"]
     lib_motor_js["motor.js"]
     lib_control_js["control.js"]
@@ -344,6 +347,7 @@ flowchart LR
     lib_contrato_js["contrato.js"]
     lib_verifica_js["verifica.js"]
   end
+  style g2 fill:transparent,stroke:#888
   subgraph g3["Dónde buscan"]
     lib_buscar_js["buscar.js"]
     lib_datos_js["datos.js"]
@@ -353,6 +357,7 @@ flowchart LR
     lib_salud_js["salud.js"]
     lib_urgencias_js["urgencias.js"]
   end
+  style g3 fill:transparent,stroke:#888
   api_chat_js --> lib_modos_js
   api_chat_js --> lib_agente_js
   api_chat_js --> lib_motor_js

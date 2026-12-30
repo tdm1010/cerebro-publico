@@ -23,14 +23,14 @@ De aquí contesta mi página personal. Son notas de texto unidas por enlaces, tr
 
 <!-- diagrama: api/chat.js, lib/modos.js, vercel.json | 740c548538 -->
 ```mermaid
-flowchart LR
+flowchart TB
   accTitle: Mi cerebro público
   accDescr: La página manda la pregunta a la función en Vercel. La función busca en las notas y los datos, conversa con Claude, revisa la respuesta y la regresa por partes.
   p["Mi página"] -->|"pregunta"| f["Función de IA"]
   f -->|"respuesta por partes"| p
-  f -->|"busca y consulta"| d[("Notas, bases de muestra<br/>y fuentes de salud")]
+  f -->|"busca y consulta"| d[("Notas, bases de muestra y fuentes de salud")]
   f <-->|"conversa"| c["Claude"]
-  f --> r["Revisor en código:<br/>cifras, permisos y dosis"]
+  f --> r["Revisor en código: cifras, permisos y dosis"]
   r --> f
 ```
 
