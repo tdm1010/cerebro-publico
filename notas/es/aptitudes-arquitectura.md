@@ -12,4 +12,5 @@ Trabajo con: Solution Architecture, Data Architecture, Cloud Architecture, Softw
 
 ## Dónde las he usado
 - **Data Architecture**: [[data-architecture-for-biopharma|Arquitectura de datos para biofarma]]
+- **Serverless**: [[pipeline-observability-agent|Agente de observabilidad de pipelines]]
 - **FinOps**: [[finops-dashboards-on-aws|Tableros de FinOps en AWS]]

@@ -15,7 +15,7 @@ I work with: Data Engineering, Data Modeling, Data Pipelines, ETL, Databricks, U
 - **Unity Catalog**: [[global-financial-lakehouse|Global Financial Lakehouse]]
 - **Delta Lake**: [[smart-meter-lakehouse|Smart Meter Lakehouse]], [[mlops-orchestrator-on-databricks|MLOps Orchestrator on Databricks]], [[collections-score|Collections Score]]
 - **PySpark**: [[global-financial-lakehouse|Global Financial Lakehouse]], [[analytics-migration-to-databricks|Analytics Migration to Databricks]], [[contact-center-data-platform|Contact Center Data Platform]]
-- **Apache Airflow**: [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]
+- **Apache Airflow**: [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]], [[pipeline-observability-agent|Pipeline Observability Agent]]
 - **Amazon Redshift**: [[sales-data-warehouse|Sales Data Warehouse]]
 - **dbt**: [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]], [[pharmacy-data-platform|Pharmacy Data Platform]], [[point-of-sale-that-works-offline|Point of Sale that Works Offline]]
 - **Apache Iceberg**: [[lakehouse-analyst-agent|Lakehouse Analyst Agent]], [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]], [[pharmacy-data-platform|Pharmacy Data Platform]], [[lost-order-alerts|Lost Order Alerts]], [[point-of-sale-that-works-offline|Point of Sale that Works Offline]]

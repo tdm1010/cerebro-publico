@@ -15,7 +15,7 @@ Trabajo con: Data Engineering, Data Modeling, Data Pipelines, ETL, Databricks, U
 - **Unity Catalog**: [[global-financial-lakehouse|Lakehouse financiero global]]
 - **Delta Lake**: [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]], [[mlops-orchestrator-on-databricks|Orquestador de MLOps en Databricks]], [[collections-score|Score de cobranza]]
 - **PySpark**: [[global-financial-lakehouse|Lakehouse financiero global]], [[analytics-migration-to-databricks|Migración de analítica a Databricks]], [[contact-center-data-platform|Plataforma de datos para contact center]]
-- **Apache Airflow**: [[usdm-clinical-study-pipeline|Pipeline de estudios clínicos USDM]]
+- **Apache Airflow**: [[usdm-clinical-study-pipeline|Pipeline de estudios clínicos USDM]], [[pipeline-observability-agent|Agente de observabilidad de pipelines]]
 - **Amazon Redshift**: [[sales-data-warehouse|Data warehouse de ventas]]
 - **dbt**: [[data-lake-assessment-for-energy|Assessment de data lake para energía]], [[pharmacy-data-platform|Plataforma de datos para farmacias]], [[point-of-sale-that-works-offline|Punto de venta que funciona sin internet]]
 - **Apache Iceberg**: [[lakehouse-analyst-agent|Agente Lakehouse Analyst]], [[data-lake-assessment-for-energy|Assessment de data lake para energía]], [[pharmacy-data-platform|Plataforma de datos para farmacias]], [[lost-order-alerts|Avisos de pedidos perdidos]], [[point-of-sale-that-works-offline|Punto de venta que funciona sin internet]]

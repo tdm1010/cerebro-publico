@@ -9,43 +9,80 @@ origen: pagina
 # Pipeline Observability Agent
 
 ## What it is
-When a data process failed, finding out why took about 2 hours. I led a proof of concept of an AI agent that explains the cause and recommends the fix in minutes. I did it at EY.
+Some failures stop a data process, and others leave everything green with wrong data. I designed and led the proof of concept of an AI agent that finds both, explains the cause and recommends the fix in minutes. I did it at EY.
 
 ## The challenge
-When a data process failed, someone had to read through its logs to find out why. It took about 2 hours.
+A data process can fail in two ways. Sometimes it stops and an alert goes off. Other times everything shows green, but the data is wrong: days or weeks can go by before someone notices. After that, an expert spent about 2 hours going through logs to find the cause.
 
 ## What I did
-- I led the proof of concept.
-- We gave the agent the logs each process leaves when it runs.
-- We asked it for two things: the cause, explained, and the recommended fix.
+- I was the technical lead and the architect: I designed the solution and led the work, in three short stages.
+- I designed two ways in: a round every hour, which finds silent failures, and an immediate one for when something stops.
+- I gave the agent only the tools it needs: four to read clues and one to send the card.
+- I defined what it delivers: one card with what failed, how serious it is, the cause and the fix.
+- I chose services that are paid only when they run.
 
 ## Architecture, step by step
-1. **What happens**
-   - A data process fails: Before, a person had to read the logs to find out why. It took about 2 hours. Next: What each run left behind.
-2. **The clues**
-   - What each run left behind (Logs): What it did and where it stopped. Next: Looks for the cause.
+1. **The data process**
+   - Runs each step in order (Apache Airflow): It decides what runs first and what comes next. It runs in containers, so it isn’t on when nobody uses it. Next: Transforms the data.
+   - Transforms the data (Spark + EMR Serverless): It cleans the files that arrive and prepares them in stages. It switches off when it finishes. Next: The final tables, Logs and code of each job, The files that arrived.
+   - The final tables (Redshift Serverless): What people end up using. If something arrives wrong here, someone decides with bad data. Next: Records of the warehouse.
+2. **The clues it leaves**
+   - Logs and code of each job (Amazon S3): What each step did, how many rows it moved, its messages, and the code that ran. Next: Reasons about the cause.
+   - The files that arrived (Amazon S3): The list of files at each stage. It shows what is missing or what came in different. Next: Reasons about the cause.
+   - Records of the warehouse (Redshift): What was loaded into the tables, and which loads were rejected. Next: Reasons about the cause.
 3. **The agent**
-   - Looks for the cause (Amazon Bedrock): It reads the clues and reasons what caused the failure. Next: The cause, explained, The recommended fix.
+   - A round every hour (EventBridge + Lambda): It looks for problems even when everything shows green. This is how silent failures get found. Next: Reasons about the cause.
+   - Reasons about the cause (Strands + AgentCore): It chooses which clue to read, compares what happened with what was expected, and explains the cause. It can only read and send the card. Next: An incident card.
+   - The moment something stops (AWS Lambda): When a step fails, the agent starts right away. It doesn’t wait for the next round. Next: Reasons about the cause.
 4. **What it delivers**
-   - The cause, explained: In plain words, so you don’t have to be an expert in that process. Next: A person decides.
-   - The recommended fix: What it would change to get it running again. Next: A person decides.
-5. **The decision**
-   - A person decides: The agent doesn’t touch anything on its own.
+   - An incident card (Amazon SNS): What failed, how serious it is, why it happened and how to fix it. It arrives by email. Next: A person decides.
+   - A person decides: The agent doesn’t fix anything on its own. Whoever knows the process reads the card and decides.
+
+## Across the whole system
+- It reads and notifies, it doesn’t touch (Few permissions)
+- You pay only when it runs (Serverless)
+- Tested with simulated data (Proof of concept)
 
 ## Why it is built this way
-The agent explains and recommends, but a person decides.
+A rule only catches what someone already foresaw. The agent joins several clues, explains the cause and leaves the decision to a person.
+
+## What was decided and why
+- **An agent, and not only rules**: A rule fires when something someone already foresaw happens, and then a person investigates. The agent joins clues from several places and explains why it failed.
+- **Two ways in**: If it only started with an error, it would never see a silent failure. That’s why it also does a round every hour.
+- **Few tools, and none to fix things**: It can read logs, code, files and warehouse records, and send a card. A person decides on the fix.
+- **Pay only when it runs**: We chose the versions that switch off on their own, for Spark and for the warehouse. Airflow ran in containers, because the managed version charges even when idle.
+
+## What went wrong and how it was solved
+- **There was no data source we could use**: We built a simulated one, with good runs and with failures caused on purpose. That way we could test without touching real data.
 
 ## Components
-- **Process logs**: What each run did, and where it stopped.
-- **Amazon Bedrock**: The AI model that reads the logs and reasons about the cause.
-- **Diagnosis**: The cause and the recommended fix, in plain words.
-- **A person**: Reads the recommendation and decides.
+- **Strands Agents + Amazon Bedrock AgentCore**: The agent and the place where it runs. It decides which clue to read and reasons about the cause.
+- **EventBridge + AWS Lambda**: Wake the agent up every hour, or the moment something fails.
+- **Amazon S3**: Keeps the logs, the code of each job and the files at each stage.
+- **EMR Serverless + Spark**: Transforms the data and switches off when it finishes.
+- **Redshift Serverless**: Keeps the final tables and a record of each load.
+- **Apache Airflow**: Runs each step in its order.
+- **Amazon SNS**: Sends the incident card by email.
 
 ## Result
-In the proof of concept, a diagnosis went from about 2 hours to minutes.
+In the proof of concept, a diagnosis went from about 2 hours to minutes. It worked end to end with simulated data, and it was shown catching a change in the files in both ways: the silent one and the one that stops the process.
+
+## In more detail
+- **My role**: technical lead and architect. I designed the solution and led the team that built it, in three short stages.
+- **Why the silent failure matters**: when a step stops, the alert goes off by itself. The expensive case is when everything ends in green and the data is wrong. It costs twice: first nobody notices, sometimes for days or weeks, and then an expert spends hours looking for where it began.
+- **Inside the agent**: it runs on Bedrock AgentCore, built with Strands Agents, with an open model. It knows beforehand which columns each table should have and which files should be at each stage. That is how it can notice a difference even when there is no error.
+- **Its tools, one by one**: read the Spark logs, read the code of the job that ran, query what the data warehouse records, see the list of files, and send the incident card. Four read and one notifies. None of them changes data or runs a process again.
+- **The hourly round**: EventBridge calls a Lambda function, and the function calls the agent to check the logs of the last hour. If it finds nothing odd, it sends nothing.
+- **The incident card**: it says which job failed, how serious it is, a description of what happened and how to solve it. It goes out through SNS and arrives as an email to whoever is subscribed. If there are several problems, they come in the same card.
+- **An invented example**: the orders file brings the column “delivery_day” instead of “delivery_date”. The process doesn’t stop and leaves the date empty. In its round, the agent compares the columns, sees the change of name, and suggests accepting both names and loading that file again.
+- **How it was tested**: with three runs on simulated data. A healthy one, one with a silent change in the columns, and one with a change that stopped the process. It was not measured against every kind of failure.
+- **How far it got**: it was a proof of concept that worked end to end. I don’t present it as a system in production.
+- **What it would need to reach production (proposed, not done)**: confirm it gets the cause right on a list of known failures; check that it uses its tools well and recovers when one fails; grade whether its reasoning is faithful to the logs; inject malformed data and outages; add permissions, a record of what it does and limits; measure how much time it saves; and finally a pilot with one team.
+- **How it would grow (proposed, not done)**: a common base with the trigger, the agent and the basic tools. Each team adapts it to its own process and usual failures, because nobody knows a process better than whoever looks after it. One agent can look after several small processes, and one with a lot of volume gets its own.
+- **If the agent is wrong**: it doesn’t break anything, because it only reads and notifies. The card brings the cause and the explanation so a person can review it before acting.
 
 ## Tools
-Amazon Bedrock
+Amazon Bedrock AgentCore · Strands Agents · AWS Lambda · EventBridge · SNS · S3 · EMR Serverless · Redshift Serverless · Apache Airflow
 
 ## See also
 - [[multi-agent-platform-on-aws|Multi-Agent Platform on AWS]]

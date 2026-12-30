@@ -12,4 +12,5 @@ I work with: Solution Architecture, Data Architecture, Cloud Architecture, Softw
 
 ## Where I have used them
 - **Data Architecture**: [[data-architecture-for-biopharma|Data Architecture for Biopharma]]
+- **Serverless**: [[pipeline-observability-agent|Pipeline Observability Agent]]
 - **FinOps**: [[finops-dashboards-on-aws|FinOps Dashboards on AWS]]

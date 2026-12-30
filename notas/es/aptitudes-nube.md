@@ -15,7 +15,7 @@ Trabajo con: AWS, Microsoft Azure, Azure Data Factory, Google Cloud, Google BigQ
 - **Azure Data Factory**: [[global-financial-lakehouse|Lakehouse financiero global]]
 - **Kubernetes**: [[multi-agent-platform-on-aws|Plataforma multiagente en AWS]], [[low-cost-cloud-base-for-a-store-site|Base de nube de bajo costo para una tienda]]
 - **Terraform**: [[lakehouse-analyst-agent|Agente Lakehouse Analyst]], [[pharmacy-data-platform|Plataforma de datos para farmacias]], [[multi-account-aws-landing-zone|Landing zone multicuenta en AWS]], [[lost-order-alerts|Avisos de pedidos perdidos]], [[children-s-health-assistant|Asistente de salud infantil]]
-- **AWS Lambda**: [[real-time-credit-scoring|Scoring de crédito en tiempo real]], [[encrypted-credit-scoring-api|API de scoring con datos cifrados]], [[multi-account-aws-landing-zone|Landing zone multicuenta en AWS]], [[lost-order-alerts|Avisos de pedidos perdidos]], [[ai-search-review-for-education|Revisión de búsqueda con IA para educación]]
+- **AWS Lambda**: [[pipeline-observability-agent|Agente de observabilidad de pipelines]], [[real-time-credit-scoring|Scoring de crédito en tiempo real]], [[encrypted-credit-scoring-api|API de scoring con datos cifrados]], [[multi-account-aws-landing-zone|Landing zone multicuenta en AWS]], [[lost-order-alerts|Avisos de pedidos perdidos]]
 - **CI/CD**: [[ci-cd-for-databricks|CI/CD para Databricks]]
 - **GitHub Actions**: [[low-cost-cloud-base-for-a-store-site|Base de nube de bajo costo para una tienda]]
 - **Docker**: [[daily-cloud-cost-agent|Agente de costos diarios de la nube]], [[audio-transcription-on-gpu|Transcripción de audio en GPU]]
