@@ -67,7 +67,7 @@ We started with the data someone needed right away. The catalog was useful from 
 - **Terraform**: The infrastructure, written as code.
 
 ## Result
-More than 21,000 products were ready to search, and the WhatsApp agent used them in its internal pilot.
+Thousands of products were ready to search, and the WhatsApp agent used them in its internal pilot.
 
 ## Numbers
 - **~15,000** official drug registrations matched
