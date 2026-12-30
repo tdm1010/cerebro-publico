@@ -64,7 +64,7 @@ El cerebro tiene hoy esto:
 
 El modelo piensa, pide lo que le falta y contesta. Cada parte de la respuesta sale en cuanto pasa la revisión, por eso el primer párrafo aparece antes de que termine el resto.
 
-<!-- diagrama: api/chat.js, lib/agente.js, lib/motor.js, lib/contrato.js, lib/control.js | 973753d48f -->
+<!-- diagrama: api/chat.js, lib/agente.js, lib/motor.js, lib/contrato.js, lib/control.js | 7bc517b21c -->
 ```mermaid
 sequenceDiagram
   accTitle: Una pregunta al agente del portafolio
@@ -101,13 +101,13 @@ Si no quedó nada que mandar, se le pide una sola vez que la rehaga. El modelo n
 
 Esto es un RAG (primero busca en mis notas y luego escribe con lo que encontró), pero sin base vectorial. Con este número de notas cabe algo mejor: el modelo siempre tiene a la vista un resumen de **todos** los proyectos, y aparte se le dan completas las notas que más vienen al caso.
 
-<!-- diagrama: lib/agente.js, lib/buscar.js, agentes/portafolio/temas.json | 5e9143f5fc -->
+<!-- diagrama: lib/agente.js, lib/buscar.js, agentes/portafolio/temas.json | 2912c33f22 -->
 ```mermaid
 flowchart TB
   accTitle: Cómo encuentra la información
   accDescr: La pregunta se busca de tres formas. Con eso se arma el mensaje para el modelo, que además siempre ve el resumen de todos los proyectos y puede pedir más.
   q["Pregunta"]
-  q --> tema{"¿Pide una lista de un tema?"}
+  q --> tema{"¿Pide una lista o comparar varios?"}
   tema -->|"sí"| lista["Lista completa del tema<br/>temas.json y herramientas de cada nota"]
   tema -->|"no"| parecidos["Hasta 20 proyectos que se parecen"]
   q --> palabras["Búsqueda por palabras<br/>BM25 y frases clave"]
@@ -135,7 +135,7 @@ Las instrucciones del agente están en [`agentes/portafolio`](../agentes/portafo
 
 El revisor es código, no otra IA. No cuesta y no se le puede convencer.
 
-<!-- diagrama: lib/verifica.js, lib/contrato.js | a9b84efc39 -->
+<!-- diagrama: lib/verifica.js, lib/contrato.js | ae98dae121 -->
 ```mermaid
 flowchart TB
   accTitle: Qué se revisa antes de que salga
@@ -144,7 +144,7 @@ flowchart TB
   existe -->|"no"| fuera["Se quita"]
   existe -->|"sí"| cifra{"¿Cada cifra está en las notas?"}
   cifra -->|"no"| frase["Se quita esa frase o ese renglón"]
-  cifra -->|"sí"| prod{"¿Dice «en producción»? ¿Su nota lo dice?"}
+  cifra -->|"sí"| prod{"¿Dice qué está en producción? ¿Su nota lo dice?"}
   prod -->|"no lo dice"| frase
   prod -->|"va bien"| privado{"¿Trae correos, teléfonos o enlaces?"}
   privado -->|"sí"| frase
@@ -152,6 +152,8 @@ flowchart TB
   frase --> forma
   forma --> sale["Sale a la página"]
 ```
+
+Tampoco pasa una cuenta de cuántos proyectos están en uso, porque ninguna nota la trae.
 
 En una lista, las cifras de cada renglón se comparan con la nota de **su** proyecto. Así no se le pega a uno el resultado de otro.
 

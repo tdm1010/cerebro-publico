@@ -26,6 +26,8 @@ test('si preguntan cómo funciona un proyecto, sale su arquitectura aunque la IA
 });
 test('«en producción» solo se dice de lo que sí llegó', () => {
   assert.equal(corre('@de pipeline-observability-agent\nHoy está en producción. Una persona decide.\n').de('parte').t[0], 'Una persona decide.');
+  for (const f of ['Solo uno está en producción; los demás van de piloto a prueba.', 'Solo uno está en producción.', 'Only one is in production.', 'La mayoría está en uso.']) assert.equal(corre(`@de nada\nEstos se comparan bien. ${f}\n`).de('parte').t[0], 'Estos se comparan bien.', f);
+  assert.match(corre('@de nada\nLa plataforma multiagente está en producción.\n').de('parte').t[0], /producción/);
   assert.match(corre('@de multi-agent-platform-on-aws\nEstá en producción.\n').de('parte').t[0], /producción/);
 });
 test('no salen contactos, enlaces, código ni frases sobre sus notas', () => {
@@ -83,5 +85,6 @@ test('cada tema trae proyectos que existen, y las listas salen completas en los 
   const V = JSON.parse(readFileSync(new URL('../indice/visuales.json', import.meta.url), 'utf8')); for (const t of JSON.parse(readFileSync(new URL('../agentes/portafolio/temas.json', import.meta.url), 'utf8'))) for (const id of t.proyectos) assert.ok(V[id], id);
   assert.equal(tema('¿qué tipos de agentes ha hecho tomas?', 1).proyectos.length, 15); assert.equal(tema('what kinds of AI agents has he built?', 0).proyectos.length, 15); assert.equal(tema('hablame de assessments, que ha hecho tomas?', 1).proyectos.length, 3);
   assert.deepEqual(tema('¿qué agentes ha hecho en salud?', 1).proyectos.sort(), ['children-s-health-assistant', 'pipeline-observability-agent', 'whatsapp-health-agent']); const D = tema('¿qué ha hecho con databricks?', 1).proyectos; assert.ok(D.length > 6 && !D.includes('low-cost-cloud-base-for-a-store-site'), D.join());
-  for (const q of ['¿cómo funciona el agente de salud?', 'hola', '¿dónde vive?', 'háblame del agente de WhatsApp', '¿qué hace el agente de salud si hay una urgencia?']) assert.equal(tema(q, 1), null, q);
+  for (const [q, i] of [['Compárame tus agentes de IA en una tabla', 1], ['Compara los agentes', 1], ['Compare his AI agents', 0]]) assert.equal(tema(q, i)?.proyectos.length, 15, q);
+  for (const q of ['compara el agente de salud con el de datos', '¿cómo funciona el agente de salud?', 'hola', '¿dónde vive?', 'háblame del agente de WhatsApp', '¿qué hace el agente de salud si hay una urgencia?']) assert.equal(tema(q, 1), null, q);
 });
