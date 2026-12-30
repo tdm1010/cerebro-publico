@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 From the files that land in S3 to the tables the business uses, all in Databricks. I corrected rules that aggregated wrong between layers and brought processing times down. I did it at EY.
 
+## Project facts
+- **Market**: Energy
+- **Company**: An electric utility, at EY
+- **Stage**: Built
+- **My role**: From the files to the business tables
+- **Size**: Readings that arrive all day
+- **Who it helps**: Businesses with sensors, meters or machines
+
 ## The challenge
 Smart meters in homes send readings all day. When the files reached the cloud, some business rules didn’t aggregate the data correctly from one layer to the next, and processing took too long.
 
@@ -54,6 +62,20 @@ Every layer adds up with the same functions, so a number means the same from the
 
 ## Result
 Processing times went down, the numbers match from one layer to the next, and the processes hold up better against failures and interruptions.
+
+## What was wrong and what I did
+| Problem | What I did |
+|---|---|
+| Numbers didn’t match between layers | The same functions in all of them |
+| A reading could be added twice | Update what exists, add what’s new |
+| Processing took too long | Jobs and clusters sized for each load |
+
+## What a reading goes through
+| Layer | What it keeps | What it is for |
+|---|---|---|
+| Arrival | The original file | Process everything again if needed |
+| Clean | Readings with no duplicates | Trust the detail |
+| Business | Facts and dimensions | Answer questions fast |
 
 ## Tools
 Databricks · SQL · Delta Lake · AWS

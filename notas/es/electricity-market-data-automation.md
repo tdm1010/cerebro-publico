@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 El mercado eléctrico mayorista de México tiene su propio sistema de información. Construí los bots que juntan sus datos y cuidé las bases. De ahí salían los reportes, los documentos y la facturación. Lo hice en Bravos Energía.
 
+## Ficha
+- **Mercado**: Energía, mercado mayorista
+- **Empresa**: Bravos Energía, para empresas del mercado eléctrico
+- **Hasta dónde llegó**: De uso diario en ese tiempo
+- **Mi papel**: Construí los bots y cuidé la base
+- **Tamaño**: Reportes diarios, semanales y mensuales
+- **A quién le sirve**: Equipos que bajan lo mismo cada mañana
+
 ## El reto
 El mercado publica cada día ofertas, precios y estados de cuenta. Bajarlos a mano quita tiempo y se presta a errores.
 
@@ -41,6 +49,24 @@ Con historia propia, el mismo dato sirve para reportes, facturación y pronósti
 
 ## Resultado
 Los reportes diarios, semanales y mensuales salían del mismo lugar, y esa historia alimentó a los pronósticos.
+
+## Un dato, cuatro usos
+| Qué salía | Cómo era |
+|---|---|
+| Reportes | Diarios, semanales y mensuales |
+| Documentos | Ya llenos |
+| Facturación | Sin volver a capturar nada |
+| Historia | Alimentó a los pronósticos |
+
+## A mano y con bots
+|   | A mano | Con bots |
+|---|---|---|
+| Cuándo | Cuando alguien se acuerda | A su hora |
+| Dónde queda | En archivos sueltos | En una base |
+| El dato de ayer | Hay que buscarlo | Está ahí, con todos los demás |
+
+## Más a fondo
+- **Donde empezó mi trabajo en energía**: Fue mi primer trabajo con datos de un mercado. Ahí aprendí que un buen reporte empieza mucho antes del reporte: cuando el dato llega solo, a tiempo y a un solo lugar.
 
 ## Herramientas
 Python · SQL

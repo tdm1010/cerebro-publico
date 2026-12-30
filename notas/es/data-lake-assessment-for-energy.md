@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Una empresa de energía quería saber si el diseño de su data lake era correcto antes de invertir más. Entregué el diseño recomendado, una calculadora de costos y un plan de 22 semanas. Fechas: 2026.
 
+## Ficha
+- **Mercado**: Energía
+- **Empresa**: Una empresa de energía con un data lake en construcción
+- **Hasta dónde llegó**: Evaluación entregada; construirlo no era parte del trabajo
+- **Mi papel**: Fui el arquitecto líder de la evaluación
+- **Tamaño**: Unas 17 fuentes de datos, 11 áreas de negocio y 14 temas técnicos en 2 semanas
+- **A quién le sirve**: Cualquier empresa que está por invertir en una plataforma de datos
+
 ## El reto
 Una empresa de energía quería saber si el diseño de su data lake era correcto antes de invertir más.
 
@@ -71,15 +79,42 @@ En 2 semanas la empresa tuvo el diseño, su costo y un plan de 22 semanas para d
 - **14** áreas revisadas
 - **2** semanas
 - **3** escenarios de costo
+- **~17** fuentes de datos, en 5 grupos
+- **11** áreas de negocio con datos propios
+- **68** tareas en el plan
+- **7** diagramas entregados
 
 ## Lo que aprendí
 Cuando cada decisión cita su fuente, los huecos salen a la luz.
+
+## 22 semanas en cuatro partes
+| Parte | Semanas | Termina cuando |
+|---|---|---|
+| Arreglar lo indispensable | 1 a 4 | Hay reglas al día y un dueño por área |
+| Las primeras 4 fuentes | 3 a 13 | Recorren todo el camino, con pruebas |
+| Las otras 12 fuentes | 10 a 22 | Las 11 áreas tienen sus tablas |
+| Mejoras en paralelo | 10 a 22 | Quedan ajustados almacén, permisos y vigilancia |
+
+## No todos deben ver todo
+| Nivel | Ejemplos | Quién debería verlo |
+|---|---|---|
+| Restringido | Sueldos, direcciones y teléfonos | Solo el área dueña |
+| Alto | Rentabilidad y costos detallados | El área dueña y a quien autorice |
+| Medio | Totales de ventas | Áreas que los necesitan para analizar |
+| Bajo | Datos públicos del sector | Cualquiera con acceso al lago |
 
 ## Más a fondo
 - **El historial**: se guarda en la capa limpia y no solo en la cruda, porque a los auditores les sirve un dato ya entendible y con todos sus cambios.
 - **Una herramienta en vez de tres**: cada motor de transformación pide su propio conocimiento, sus pruebas y su forma de fallar. Con dbt, las reglas viven en un solo lugar.
 - **Cómo trabajé**: una bitácora donde cada decisión cita de dónde sale.
 - **Qué haría distinto**: cruzar todos los documentos entre sí antes de entregar, y revisar la carga del equipo antes de comprometer semanas.
+- **Cómo se cerraron 14 temas en 3 sesiones**: Cada sesión llevaba sus preguntas escritas y terminaba con una lista: cerrado, parcial o pendiente. Después de la tercera había 10 temas cerrados y 4 parciales. Los parciales no se escondieron: entraron al documento como recomendación, diciendo qué dato faltaba para decidir.
+- **Las fuentes, por su forma de entregar**: Diseñar unas 17 conexiones por separado no tenía fin. Las agrupamos por cómo entregan los datos: conector listo, API, servidor de archivos, base de datos y páginas públicas. Quedan cinco diseños y no diecisiete, y una fuente nueva casi siempre cabe en alguno.
+- **La herramienta con mala fama**: El equipo ya había intentado copiar los cambios de su base y lo quitó porque la hacía lenta. Al platicarlo, apuntaba a la configuración y no a la herramienta. En lugar de descartarla, el plan empieza por preparar la base y probar la copia con una tabla.
+- **Dos formas de correr lo mismo**: Las cargas diarias son cortas y frecuentes; la primera es larga y ocurre una vez. El servicio que ordena los pasos cobra distinto en cada caso. Recomendé el modo rápido para las diarias y el largo para la primera, y la calculadora compara tres combinaciones.
+- **La persona dueña del dato**: Para las 11 áreas recomendé un dueño del negocio, no de tecnología. Esa persona define qué significa cada cifra y quién la puede ver. El equipo de datos cuida que se cumpla. Sin ese nombre, los permisos los termina decidiendo quien instala las tablas.
+- **Contar el trabajo antes de prometer**: El plan tiene 68 tareas para tres personas. En 20 semanas habrían necesitado 110 por ciento de su tiempo; en 22 baja a 102. Sigue justo y el documento lo dice. Si el equipo es más chico o se comparte con otros proyectos, las semanas crecen.
+- **Lo que no alcancé a ver**: La revisión se hizo con lo que el equipo declaró en las sesiones y en sus documentos; no inspeccioné el sistema en vivo. Por eso el documento separa lo confirmado de lo supuesto. Es un diseño para decidir, no una certificación de lo instalado.
 
 ## Herramientas
 AWS · Apache Iceberg · dbt · AWS Lake Formation

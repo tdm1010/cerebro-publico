@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 A quien no tiene historial de crédito es difícil evaluarlo. Construimos una calificación de crédito que se calcula en tiempo real con datos del teléfono celular. Lo hice en DataKnow.
 
+## Ficha
+- **Mercado**: Crédito
+- **Empresa**: Una empresa de información crediticia
+- **Hasta dónde llegó**: Diseñado y desarrollado
+- **Mi papel**: Parte del equipo que lo construyó
+- **Tamaño**: Diseñado para cientos de solicitudes por segundo
+- **A quién le sirve**: Financieras que atienden a personas sin historial
+
 ## El reto
 A quien no tiene historial de crédito es difícil evaluarlo para un préstamo, porque no hay nada que consultar en el buró.
 
@@ -65,6 +73,28 @@ La persona está sentada con un ejecutivo: el límite era de 10 minutos. Por eso
 
 ## Resultado
 Una calificación en tiempo real para personas sin historial de crédito.
+
+## Dos formas de pedir una calificación
+|   | Una persona | Una lista completa |
+|---|---|---|
+| Cómo llega | Desde la app, en la reunión | Como archivo, desde un portal |
+| Qué la mueve | Kinesis, en flujo continuo | Step Functions, paso a paso |
+| Qué importa más | Contestar pronto | No perder ninguna |
+| Cómo se entrega | Una API | Un archivo con los resultados |
+
+## Cómo se cuidan los datos del teléfono
+| Momento | Qué lo protege |
+|---|---|
+| Antes de salir del teléfono | La persona da permiso y se cifra |
+| Al llegar | Se comprueba quién llama |
+| Al guardarse | Cifrado, con llaves administradas |
+| Para analizar después | Una cuenta aparte |
+
+## Más a fondo
+- **Hay una persona esperando**: Se pedía que la calificación saliera durante la reunión con un ejecutivo, en 10 minutos como máximo. Era el requisito, no una medición. Eso explica el diseño: los datos entran en flujo continuo y el cómputo crece solo.
+- **De «qué apps tiene» a «qué tipo de apps»**: Una lista de apps dice poco por sí sola. El proceso traduce cada una a su categoría con un catálogo de referencia, y eso usa el modelo. Tener guardadas las categorías evita pedirlas en cada solicitud.
+- **Cobrar nunca retrasa la respuesta**: Cada consulta se factura, pero por su propia fila. Si el sistema de cobro está lento o caído, la calificación sale igual y el cobro espera su turno.
+- **También se guarda el dato original**: Se guarda el dato como llegó y también el procesado. Si cambia el modelo, se puede recalcular el pasado y ver si el nuevo habría acertado más.
 
 ## Herramientas
 Amazon Kinesis · AWS Lambda · Amazon SageMaker · AWS Glue

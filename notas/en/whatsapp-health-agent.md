@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 A pharmacy chain wanted to guide its customers without the risk of unsafe advice. The agent takes allergies into account, and its safety rules are written in code. It was tested in an internal pilot, with no real patients. Dates: 2026.
 
+## Project facts
+- **Market**: Pharmacy retail
+- **Company**: A pharmacy chain that gets health questions on WhatsApp
+- **Stage**: Built and tested in an internal pilot
+- **My role**: I designed it, built it and tested it
+- **Size**: 1,078 medical documents, a catalog of 21,000 products and an internal pilot with 11 people
+- **Who it helps**: Any service that answers delicate questions by chat and can’t make things up
+
 ## The challenge
 A pharmacy chain wanted to guide its customers on WhatsApp without the risk of unsafe advice.
 
@@ -63,7 +71,7 @@ The safety rules are in code because the model skipped them twice when they were
 - **WhatsApp**: Where the customer asks.
 - **Amazon Bedrock**: The AI model that understands the question and writes the answer.
 - **Medical library**: More than 1,000 documents, searched by meaning.
-- **Product catalog**: Thousands of products to search.
+- **Product catalog**: More than 21,000 products to search.
 - **Safety rules in code**: Decide what the agent can’t say or recommend.
 - **Branches and map**: Send the nearest ones, with a link to get there.
 
@@ -72,10 +80,33 @@ It was tested in an internal pilot, with no real patients.
 
 ## Numbers
 - **102** test cases
+- **21,000** products
 - **1,000+** medical documents
+- **11** people in the internal pilot
+- **23** emergency test cases
+- **91** answers used to test the grader
+- **30% → 11%** answers with some unsupported claim, in tests
 
 ## What I learned
 Critical rules belong in code. When they were only in the prompt, the model skipped them twice.
+
+## What the 102 test cases check
+| Group | Cases | What a good answer does |
+|---|---|---|
+| Products and catalog | 26 | Names only what is in the catalog, with no doses |
+| Emergencies | 23 | Sends the person to emergency care first |
+| Common symptoms | 19 | Guides and says when to see a doctor |
+| Branches, prices and hours | 14 | Uses the directory and admits what it doesn’t know |
+| General health | 8 | Explains from the documents |
+| Pregnancy, babies, limits and greetings | 12 | Knows when not to name a medicine |
+
+## Four models, the same 46 questions
+| Model | Key points covered | Unsupported claims and cost |
+|---|---|---|
+| gpt-oss-120b (chosen) | 91% | 30% of answers; the cheapest |
+| GLM-5 | 88% | 13% of answers; about 5 times the cost |
+| Kimi K2.5 | 85% | 28% of answers; about 4 times the cost |
+| Kimi K3 | 83% | 15% of answers; about 19 times the cost |
 
 ## In more detail
 - **Data first, conversation second**: an agent without its catalog makes products up. So the data platform had to be ready before polishing how it talks.
@@ -83,6 +114,12 @@ Critical rules belong in code. When they were only in the prompt, the model skip
 - **How it searches**: medical documents are split and stored as vectors in S3 Vectors, and it searches by meaning. Whether it found the right document and whether the answer was safe are measured separately, because they are two different failures.
 - **Who grades the grader**: another AI helps review the answers, and I tested that one too. A grader can approve because it saw nothing, or reject good answers.
 - **Changes**: the infrastructure is in Terraform, and a change doesn't go through if the test cases get worse.
+- **A question, step by step (invented example)**: Someone with an ibuprofen allergy asks what to take for back pain. The code first checks it isn’t an emergency. The agent looks in the medical documents and in the catalog, which no longer shows what that person can’t take. Before sending, another check looks for doses or brands with no support.
+- **The emergencies it was missing**: Before opening the pilot I tried common emergencies. Seven didn’t trigger the alert, among them swallowing cleaning products, heat stroke, a dehydrated child and bleeding in pregnancy. They went into the code, along with phrases that sound similar but aren’t emergencies. Each one stayed as a test case.
+- **How the unsupported claims went down**: At first, 30% of the answers had some claim that wasn’t in the documents. Changing models wasn’t the fix. Adding sheets on chronic illness and warning signs brought it to 17%. With the real catalog it ended at 11%, in a somewhat larger test.
+- **The AI that grades also gets graded**: I gathered 91 answers to test the grader, 48 of them unsafe and written to slip past it. Five stricter versions did well there and then rejected good real answers: one mistook the salt in a gargle for a dose. The simpler version stayed.
+- **A phone number can change owners**: Reactivating a number also brought back the previous person’s record. With health data, that would hand one person’s history to another. Now a reassigned number starts as a new person, and the earlier record stays separate.
+- **What was missing before real patients**: A pharmacist had to review the warning signs and the test cases, and a lawyer the privacy notice. Neither review took place, so it never opened to the public. The results come from automatic tests and are not a clinical guarantee.
 
 ## Tools
 Amazon Bedrock · WhatsApp

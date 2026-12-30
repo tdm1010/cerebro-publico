@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 De los archivos que llegan a S3 a las tablas que usa el negocio, todo en Databricks. Corregí reglas que agregaban mal entre capas y bajé los tiempos de procesamiento. Lo hice en EY.
 
+## Ficha
+- **Mercado**: Energía
+- **Empresa**: Una compañía eléctrica, en EY
+- **Hasta dónde llegó**: Construido
+- **Mi papel**: De los archivos a las tablas del negocio
+- **Tamaño**: Lecturas que llegan todo el día
+- **A quién le sirve**: Negocios con sensores, medidores o máquinas
+
 ## El reto
 Los medidores inteligentes de los hogares mandan lecturas todo el día. Cuando los archivos llegaban a la nube, algunas reglas de negocio no agregaban bien los datos entre una capa y la siguiente, y procesarlos tardaba demasiado.
 
@@ -54,6 +62,20 @@ Todas las capas agregan con las mismas funciones, así un número significa lo m
 
 ## Resultado
 Bajaron los tiempos de procesamiento, los números cuadran entre una capa y otra, y los procesos resisten mejor las caídas y las interrupciones.
+
+## Qué estaba mal y qué hice
+| Problema | Qué hice |
+|---|---|
+| Los números no cuadraban entre capas | Las mismas funciones en todas |
+| Una lectura se podía sumar dos veces | Actualizar lo que existe y agregar lo nuevo |
+| Procesar tardaba demasiado | Jobs y clusters a la medida de cada carga |
+
+## Por qué pasa una lectura
+| Capa | Qué guarda | Para qué sirve |
+|---|---|---|
+| Llegada | El archivo original | Volver a procesar todo si hace falta |
+| Limpia | Lecturas sin duplicados | Confiar en el detalle |
+| Negocio | Hechos y dimensiones | Contestar preguntas rápido |
 
 ## Herramientas
 Databricks · SQL · Delta Lake · AWS

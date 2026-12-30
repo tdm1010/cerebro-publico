@@ -1,0 +1,4 @@
+- **A person is waiting**: The request was for the score to come out during a meeting with an advisor, in 10 minutes at most. That was the requirement, not a measurement. It explains the design: data comes in as a stream and the computing power grows by itself.
+- **From “which apps” to “what kind of apps”**: A list of apps says little by itself. The process translates each one into its category with a reference catalog, and that is what the model uses. Keeping the categories saved avoids asking for them in every request.
+- **Billing never delays the answer**: Each query is billed, but through its own queue. If the billing system is slow or down, the score still goes out and the charge waits its turn.
+- **The raw data is also kept**: Both the data as it arrived and the processed version are kept. If the model changes, the past can be calculated again and you can see whether the new one would have done better.

@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 A software company had no AI agents yet. I designed the platform from scratch: one main agent talks with the user and hands each task to a specialist. AI interprets, code does the math and a person approves. It runs in production. Dates: 2026.
 
+## Project facts
+- **Market**: Business software
+- **Company**: A software company with no AI agents yet
+- **Stage**: In production
+- **My role**: Lead architect and main developer
+- **Size**: One main agent and several specialists
+- **Who it helps**: Teams that review many documents and numbers by hand
+
 ## The challenge
 A software company wanted AI to help professionals with detailed work on documents and numbers. It had no AI agents yet.
 
@@ -54,6 +62,26 @@ It runs in production. If something fails, the task waits in line and isn’t lo
 
 ## What I learned
 Protect what already works before adding something new.
+
+## Who does each part of the work
+| Part | Who does it | Why |
+|---|---|---|
+| Understand the request | The main agent | One single door for the person |
+| Read and classify | A specialist agent | It knows one kind of task well |
+| Do the math | Code | The same input gives the same result |
+| Approve | A person | Someone has to answer for it |
+
+## If something fails, what happens
+| What fails | What the platform does |
+|---|---|
+| A task stops halfway | It stays in the queue and is tried again |
+| Too much work arrives | Kubernetes adds more agents |
+| A change breaks something | The tests stop it before it goes out |
+| The AI misreads something | A person sees it before approving |
+
+## In more detail
+- **Why several agents and not one**: One agent that knows everything needs very long instructions, and each new rule can break an older one. With specialists, each one has few instructions and its own tests. You can improve one without touching the rest.
+- **Why the math is in code**: A model can write a very convincing number that is wrong. When the calculation is code, it can be repeated, reviewed and explained line by line. The AI decides what to calculate; it never writes the result.
 
 ## Tools
 Amazon Bedrock · Kubernetes

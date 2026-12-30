@@ -30,10 +30,7 @@ In a health agent, the safety rules lived in the instructions and the model skip
 @titular Yes, if you also measure what you lose.
 @parte
 A voice AI company wanted to cut its spending. We tried five models and put the two finalists through 700 real conversations.
-@tabla What it gained and what it gave up | What | Result
-- Cost | 54% less
-- Wait | 7.8 seconds instead of 13.9
-- Errors caught | Fewer than before
+@visual llm-evaluation-for-voice-ai | actual-y-ganador
 @parte We also deliver the uncomfortable part
 The winner caught fewer errors, and we reported it that way. Choosing well isn’t picking the cheapest: it’s knowing what you’re giving up.
 @sigue How did you run the test? | What other costs have you cut?
@@ -43,4 +40,15 @@ The winner caught fewer errors, and we reported it that way. Choosing well isn�
 @de nada
 @titular Names are for LinkedIn; the problems I solved, we can talk about right here.
 @sigue What industries have you worked in? | What was your hardest project?
+</ejemplo>
+
+<ejemplo pregunta="Who was the pharmacy data platform for?">
+@de pharmacy-data-platform
+@titular A pharmacy chain with 21,000 products no AI could make sense of.
+@parte
+The names looked like lines on a receipt, short and full of codes. An agent can’t tell from that what a medicine contains or whether it needs a prescription. The company’s name is confidential. The size of the work isn’t.
+@visual pharmacy-data-platform | ficha
+@parte What changed for the agent
+I matched the catalog with almost 15,000 official records. Now each product says what it contains and where that fact came from.
+@sigue How does it decide on prescriptions? | Who uses that catalog?
 </ejemplo>

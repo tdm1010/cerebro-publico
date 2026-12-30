@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 The documents had images, tables and formats that a traditional RAG couldn’t handle well. I built AI solutions that read each format its own way, find the right passages and write the answer from them. I did it at EY.
 
+## Project facts
+- **Market**: Internal knowledge
+- **Company**: At EY
+- **Stage**: Built
+- **My role**: I built the AI process
+- **Size**: 4 document formats
+- **Who it helps**: Companies with answers buried in slides, PDFs and spreadsheets
+
 ## The challenge
 The documents had images, tables and formats that are hard to turn into vectors. A traditional RAG, made for plain text, lost much of what they said.
 
@@ -45,6 +53,22 @@ A traditional RAG treats everything as running text. Here each format is read it
 
 ## Result
 Answers that come from the company’s own documents, even from the ones a traditional RAG couldn’t read well.
+
+## What gets lost in each format
+| Format | What a traditional RAG loses | What you have to keep |
+|---|---|---|
+| PDF | Images and tables on the page | Text, image and table, together |
+| Slides | Where each thing is | The order and the position |
+| Spreadsheet | What a number belongs to | Its row and its column |
+| Web page | Content mixed with menus | Only the content |
+
+## Where a RAG usually fails
+| Step | The failure | What to check first |
+|---|---|---|
+| Reading | The table arrived as loose words | The extracted text |
+| Splitting | The idea was cut in half | The size of each piece |
+| Search | The right paragraph doesn’t show up | What was found, without the AI |
+| Answer | The AI adds something of its own | If each fact is in the text |
 
 ## Tools
 RAG · Databricks · LangChain

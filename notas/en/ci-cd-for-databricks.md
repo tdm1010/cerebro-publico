@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 Together with the DevSecOps team, I designed the process that installs each change to the data platform on its own, always with the same steps. I did it at DataKnow.
 
+## Project facts
+- **Market**: Credit
+- **Company**: A credit information company
+- **Stage**: Built in 2023
+- **My role**: I designed it with the DevSecOps team
+- **Size**: Three environments, two reviewed steps
+- **Who it helps**: Teams that still install changes by hand
+
 ## The challenge
 When the infrastructure of a data platform is installed by hand, a forgotten step can break it.
 
@@ -52,6 +60,25 @@ Jenkins moves the code and MLflow moves the model. With the same steps every tim
 
 ## Result
 Every change follows the same path, with no manual steps.
+
+## One branch for each environment
+| Environment | Who gets in | What has to happen |
+|---|---|---|
+| Development | The developer | Work on a separate branch |
+| Tests | Jenkins | A person approves the change |
+| Production | Jenkins | Another approval, same steps |
+
+## Code and models travel separately
+| What travels | Who moves it | Why |
+|---|---|---|
+| The code | Jenkins, from the repository | It leaves a history |
+| The model | MLflow, from the previous environment | It must be the same one that was tested |
+| The permissions | Code, when it is registered | Read only, and only what’s needed |
+
+## In more detail
+- **The branch says what is installed**: Each environment is tied to a branch. To know what is in production you don’t have to go in and look: you read the branch, with who approved each change and when.
+- **What was still done by hand**: The first step, uploading the notebooks to development, was done from each person’s computer because the platform wasn’t connected to the repository yet. From there on, everything was automatic. Today I would start by connecting it.
+- **Why Jenkins**: It was the company’s official tool and it had already passed its audits. Bringing in another one, even if it was newer, meant certifying it from the beginning.
 
 ## Tools
 CI/CD · Jenkins · Databricks

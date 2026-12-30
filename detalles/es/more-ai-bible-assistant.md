@@ -5,3 +5,4 @@
 - **La app**: una sola app web, empaquetada para iPhone y Android con Capacitor, con servidor en Node.js e inicio de sesión con Amazon Cognito. La base de datos es Turso.
 - **Privacidad**: nadie lee las consultas de otra persona.
 - **También con otras herramientas**: la biblioteca tiene un servidor MCP, así un asistente de IA la puede consultar.
+- **El mismo método sirve en otros temas**: Cambia la Biblia por contratos, manuales o normas y el problema es el mismo: una respuesta solo sirve si puedes comprobar de dónde salió. Buscar primero en la fuente principal y que el código compare cada cita funciona igual.

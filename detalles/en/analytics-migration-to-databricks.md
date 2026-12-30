@@ -1,0 +1,2 @@
+- **Moving to the cloud wasn’t enough**: The same Python code would have kept using one machine, only a rented one. What changed the time was rewriting it so the work is split among many. That’s why the project was more about rewriting than about moving.
+- **The heaviest stage**: Comparing each variable with what you want to predict took the most work. There are many, and each one is reviewed separately. It is also where splitting the work among machines helps the most.

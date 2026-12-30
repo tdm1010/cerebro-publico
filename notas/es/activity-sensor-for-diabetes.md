@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 Construí el prototipo de un sensor para personas con diabetes: el circuito, su microcontrolador y los algoritmos de pasos, ritmo cardiaco, temperatura y sueño. Lo hice en Ibero.
 
+## Ficha
+- **Mercado**: Investigación en salud
+- **Empresa**: El instituto de investigación aplicada de la Universidad Iberoamericana
+- **Hasta dónde llegó**: Prototipo de investigación, 2019
+- **Mi papel**: Practicante de investigación: circuito, prototipo y algoritmos
+- **Tamaño**: 4 mediciones en un solo aparato
+- **A quién le sirve**: Quien quiera saber de dónde vengo: física y señales
+
 ## El reto
 Para estudiar a personas con diabetes, los investigadores necesitaban medir su actividad y algunas señales del cuerpo.
 
@@ -38,6 +46,14 @@ Un solo aparato junta varias mediciones, así las señales son del mismo momento
 
 ## Resultado
 Terminó en un prototipo para investigación. No medía glucosa ni es un dispositivo médico.
+
+## Qué medía, y con qué
+| Medición | De dónde sale |
+|---|---|
+| Pasos | Un sensor de movimiento (IMU) |
+| Ritmo cardiaco | Su propio sensor |
+| Temperatura | Su propio sensor |
+| Calidad del sueño | Un algoritmo, con las lecturas |
 
 ## Más a fondo
 - **Qué medía**: pasos, ritmo cardiaco, temperatura y calidad del sueño.

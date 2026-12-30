@@ -30,10 +30,7 @@ En un agente de salud, las reglas de seguridad estaban en las instrucciones y el
 @titular Sí, si mides también lo que pierdes.
 @parte
 Una empresa de IA de voz quería bajar su gasto. Probamos cinco modelos y pusimos a los dos finalistas en 700 conversaciones reales.
-@tabla Lo que ganó y lo que cedió | Qué | Resultado
-- Costo | 54 % menos
-- Espera | 7.8 segundos en lugar de 13.9
-- Errores detectados | Menos que antes
+@visual llm-evaluation-for-voice-ai | actual-y-ganador
 @parte Lo incómodo también se entrega
 El ganador detectaba menos errores, y así lo reportamos. Elegir bien no es escoger lo más barato: es saber qué estás cediendo.
 @sigue ¿Cómo hiciste la prueba? | ¿Qué otros costos has bajado?
@@ -43,4 +40,15 @@ El ganador detectaba menos errores, y así lo reportamos. Elegir bien no es esco
 @de nada
 @titular De nombres prefiero platicar por LinkedIn; de los problemas que resolví, aquí mismo.
 @sigue ¿En qué industrias has trabajado? | ¿Cuál fue tu proyecto más difícil?
+</ejemplo>
+
+<ejemplo pregunta="¿Para qué empresa fue la plataforma de farmacias?">
+@de pharmacy-data-platform
+@titular Una cadena de farmacias con 21,000 productos que ninguna IA podía entender.
+@parte
+Los nombres venían como en un ticket, cortos y con claves. Así, un agente no sabe qué contiene una medicina ni si pide receta. El nombre de la empresa es confidencial; lo que se movió, no.
+@visual pharmacy-data-platform | ficha
+@parte Lo que cambió para el agente
+Crucé el catálogo con casi 15,000 registros oficiales. Ahora cada producto dice qué contiene y de dónde salió ese dato.
+@sigue ¿Cómo decide si pide receta? | ¿Quién usa ese catálogo?
 </ejemplo>

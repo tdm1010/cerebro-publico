@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Ayuda a la empresa a identificar virus en imágenes de laboratorio. Construí su base en AWS en partes separadas: entrenar la IA, analizar las imágenes y mostrar los resultados corren cada uno por su cuenta. Lo hice en EY.
 
+## Ficha
+- **Mercado**: Farmacéutica, laboratorio
+- **Empresa**: Una farmacéutica global, en EY
+- **Hasta dónde llegó**: Se construyó la base
+- **Mi papel**: Construí la base de la plataforma en AWS
+- **Tamaño**: Tres partes que corren por separado
+- **A quién le sirve**: Cualquier proceso donde alguien revisa imágenes una por una
+
 ## El reto
 Una farmacéutica global quería que la IA le ayudara a identificar virus en imágenes de laboratorio.
 
@@ -42,6 +50,20 @@ Cada parte corre por su cuenta, así una puede cambiar sin detener a las otras.
 
 ## Resultado
 La empresa tiene una base modular: puede mejorar el modelo sin tocar lo demás.
+
+## Tres partes, y qué permite cada una
+| Parte | Qué hace | Qué se puede cambiar |
+|---|---|---|
+| Entrenamiento | La IA aprende con imágenes conocidas | El modelo |
+| Análisis | Cada imagen nueva pasa por el modelo | Cuántas se procesan |
+| Resultados | Muestran lo que encontró el modelo | Cómo lo ve la gente |
+
+## Qué hace la IA y qué hace el especialista
+| Paso | Quién |
+|---|---|
+| Pasar por todas las imágenes | La IA |
+| Señalar lo que parece un virus | La IA |
+| Confirmarlo | El especialista |
 
 ## Herramientas
 AWS · Databricks

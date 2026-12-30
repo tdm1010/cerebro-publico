@@ -12,6 +12,14 @@ origen: pagina
 ## What it is
 In a pharmaceutical company, each analyst downloaded sales files and transformed them by hand in Excel. I helped build the warehouse where the rules live in one place and the report arrives ready. I did it at DataKnow.
 
+## Project facts
+- **Market**: Pharma, sales
+- **Company**: A pharmaceutical company
+- **Stage**: Built
+- **My role**: Data mapping, migration and rules
+- **Size**: Hundreds of tables in a few; 4 kinds of user
+- **Who it helps**: Sales teams where everyone has their own Excel
+
 ## The challenge
 With the rules in each person’s Excel, two people could give two different numbers. And making each report took a good part of the day.
 
@@ -49,6 +57,17 @@ With the rules in a single place, two people asking the same question get the sa
 
 ## Result
 The reports stopped being made by hand and everyone looks at the same number.
+
+## An analyst’s day, before and after
+| Task | Before | After |
+|---|---|---|
+| Get the data | Download files one by one | They arrive in one place |
+| Apply the rules | In each person’s Excel | In the warehouse |
+| Catch a bad file | When the report came out wrong | Before loading it |
+| Make the report | Every time, by hand | It’s ready in Power BI |
+
+## In more detail
+- **Why a queue between files**: Several files can arrive at the same time. The queue lets them wait their turn and keeps track of what is still pending. If something stops, it picks up where it was, without anyone having to remember.
 
 ## Tools
 Amazon Redshift · AWS Step Functions · AWS Lambda · Amazon SQS · Amazon S3 · SQL · Power BI

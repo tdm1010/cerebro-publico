@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 I wanted AI answers I could trust when studying the Bible, so I designed and built an assistant. It searches Scripture first, and a checker compares every quote with the original before you see it. Dates: 2026.
 
+## Project facts
+- **Market**: AI and religious study
+- **Company**: My own product, open by invitation
+- **Stage**: Working, by invitation
+- **My role**: I designed and built it
+- **Size**: One app for web, iPhone and Android
+- **Who it helps**: Any assistant that has to quote its sources exactly
+
 ## The challenge
 I wanted AI answers I could trust when studying the Bible: Scripture first, and quotes that are real.
 
@@ -59,6 +67,21 @@ It’s live by invitation, and every quote is checked before you see it.
 ## What I learned
 The expensive mistake isn’t the AI model, it’s splitting the text badly.
 
+## Three searches, one for each kind of question
+| Search | When it helps | Example |
+|---|---|---|
+| By meaning | The words are different, the topic is the same | Anxiety finds “do not be afraid” |
+| By exact word | A name or a phrase | Zacchaeus |
+| By reference | You already know the verse | John 3:16 |
+
+## What the AI does and what code does
+| Task | Who does it | Why |
+|---|---|---|
+| Understand the question | The AI | People ask in their own words |
+| Bring the exact verse | Code | A quote is not guessed |
+| Write the explanation | The AI | Only with the passages found |
+| Check every quote | Code | It compares word by word |
+
 ## In more detail
 - **Two sizes of text**: I search by verse, which is precise, and answer with the whole passage, which gives context. With that change, a verse that wasn't even in the top 50 results became the first.
 - **Two searches at once**: one by meaning, with vectors, and one by exact word. The first finds "do not be afraid" when you ask about anxiety; the second, a proper name.
@@ -67,6 +90,7 @@ The expensive mistake isn’t the AI model, it’s splitting the text badly.
 - **The app**: a single web app, packaged for iPhone and Android with Capacitor, with a Node.js server and sign-in with Amazon Cognito. The database is Turso.
 - **Privacy**: nobody reads another person's questions.
 - **With other tools too**: the library has an MCP server, so an AI assistant can query it.
+- **The same method works elsewhere**: Replace the Bible with contracts, manuals or regulations and the problem is the same: an answer is only useful if you can check where it came from. Searching the main source first, and having code compare each quote, carries over without changes.
 
 ## See also
 - [[whatsapp-health-agent|WhatsApp Health Agent]]

@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 A logistics software company found out what it spent on the cloud 20 to 30 days later. I led the plan and the dashboards to see it in less than 24 hours. The solution worked in a test environment. Dates: 2026.
 
+## Project facts
+- **Market**: Logistics software
+- **Company**: A logistics software company
+- **Stage**: Worked in a test environment
+- **My role**: I led the plan and the dashboards
+- **Size**: 3 official AWS dashboards and one for leadership
+- **Who it helps**: Companies with several AWS accounts and a bill nobody can explain
+
 ## The challenge
 A logistics software company found out what it spent on the cloud 20 to 30 days later, when it was too late to act.
 
@@ -18,7 +26,7 @@ A logistics software company found out what it spent on the cloud 20 to 30 days 
 - I led the project: the proposal, the plan and the method.
 - We started from AWS’s own open dashboards instead of building them from zero.
 - We designed how to bring together the spending of 3 accounts in one place.
-- I decided that place should be an account of the client, so the solution stays theirs even if they change providers.
+- That place was planned as an account of the client, so the solution stays theirs even if they change providers.
 - We tried it in our own test environment first, permissions and costs included.
 
 ## Architecture, step by step
@@ -61,13 +69,37 @@ We rehearsed in our own account first. That is where the permission errors showe
 ## Result
 The solution worked in a test environment. The goal: see the spending in less than 24 hours.
 
+## Numbers
+- **3** official AWS dashboards working in the test
+- **15 min** starting limit for each job, by design
+
 ## What I learned
 Rehearse at home before asking the client for access.
+
+## Three places to keep the data
+| Place | In favor | Against |
+|---|---|---|
+| The provider’s billing account | It sees the full bill | The client loses it when changing providers |
+| The client’s network account | It already belonged to the client | The client named another as its main account |
+| The client’s production account | The client keeps data and dashboards | Some discounts may arrive incomplete |
+
+## What each source can explain
+| Source | What it tells | What it leaves out |
+|---|---|---|
+| Cost Explorer | Daily spending, with 12 months of history | The detail of each resource |
+| Budget alerts | That the limit was passed | Why it happened |
+| The detailed export | Each charge, resource and discount | Anything before it was turned on |
 
 ## In more detail
 - **The source**: the Cost and Usage Report, version 2.0, which has spending resource by resource. Glue organizes it, Athena queries it and QuickSight shows it.
 - **The hard decision**: where the solution lives. If it stays in the account of the provider that does the billing, the client loses it when they change provider. So it goes in an account of the client's.
 - **What I would do differently**: confirm in the first conversation who owns the billing, because permissions come from there.
+- **The case that explains the need**: A test machine left on over a weekend used to be found only when the bill arrived. A budget alert says that spending went up, but not which machine did it. With the detailed export, that machine appears with its own charge when the data is updated.
+- **Why it runs before dawn**: The plan was to organize the data between 2 and 3 in the morning. AWS needs time to settle the previous day’s charges, and people look at the dashboard when they start work. Running it several times a day would cost more and show almost the same.
+- **A brake for stuck jobs**: The client worried that a job could get stuck and keep charging. The design starts with a 15-minute limit. Once there are real runs to measure, the limit becomes one and a half times the average, so a slow day fits and a stuck job stops.
+- **Three folders, in order**: The delivery came in three numbered folders: permissions, data export and dashboards. Each one can be installed, checked and removed separately. Removing the dashboards doesn’t erase the spending data, and the dashboard service needs an explicit confirmation because it charges every month.
+- **What was left out on purpose**: An early draft had several data layers, an orchestrator and tables that accept changes. It was dropped because spending data arrives once a day and is only read. A daily crawler and SQL views answered the same questions with fewer parts to look after.
+- **What the test couldn’t prove**: The test account had no savings plans or credits, so those parts of the dashboards showed zero. They worked, but nobody saw them with real data. That check was left for the client’s account, where discounts do exist and may depend on who pays the bill.
 
 ## Tools
 FinOps · AWS Glue · Amazon Athena · Amazon QuickSight

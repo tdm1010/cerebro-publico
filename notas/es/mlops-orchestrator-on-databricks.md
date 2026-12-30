@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Poner a trabajar un modelo de crédito nuevo tomaba de 6 a 9 meses, porque cada uno se certificaba desde cero. Ayudé a diseñar y construir la app que mueve los modelos entre ambientes y corre las predicciones cuando cambian los datos. Lo hice en DataKnow.
 
+## Ficha
+- **Mercado**: Crédito
+- **Empresa**: Una empresa de información crediticia
+- **Hasta dónde llegó**: Desplegado en producción en octubre de 2023
+- **Mi papel**: Parte del diseño y del desarrollo
+- **Tamaño**: Dos modelos integrados, tres ambientes
+- **A quién le sirve**: Empresas donde cada modelo nuevo empieza de cero
+
 ## El reto
 Poner a trabajar un modelo de crédito nuevo tomaba de 6 a 9 meses, porque cada uno se construía y se certificaba desde cero.
 
@@ -60,9 +68,30 @@ Lo que tardaba meses no era el modelo sino certificar cada aplicación. Con una 
 ## Resultado
 La meta: un modelo nuevo trabajando en 2 meses, en lugar de 6 a 9.
 
+## Qué necesita un modelo nuevo
+| Paso | Antes | Con el orquestador |
+|---|---|---|
+| La aplicación | Construir una por modelo | La misma para todos |
+| La certificación | Desde cero, cada vez | Una vez |
+| Las variables | Se preparaban otra vez | Se toman del Feature Store |
+| Lo que es nuevo | Casi todo | El modelo y su configuración |
+
+## Qué corre cuando cambian los datos
+| Paso | Qué hace |
+|---|---|
+| Comparar | Encuentra solo lo que cambió |
+| Actualizar | Deja listas las variables |
+| Revisar el modelo | Registra la versión nueva, si la hay |
+| Calificar | Solo a las personas con cambios |
+| Publicar | Deja la última calificación lista para consultar |
+
 ## Más a fondo
 - **De dónde salía la demora**: no era entrenar el modelo, era construir y certificar una app completa para cada uno. Certificar una sola app y reutilizarla ataca justo eso.
 - **Qué dispara una predicción**: un evento en las capas del lakehouse. Cuando los datos se actualizan, corre sola.
+- **Solo lo que cambió**: La tabla tenía decenas de millones de personas. Calificar a todas cada vez era lento y caro, así que el proceso compara lo nuevo con lo que ya tenía y trabaja solo con quienes cambiaron. En una corrida sin cambios terminó en unos 7 minutos.
+- **El vacío que escondía cambios**: Al comparar dos tablas, la forma de siempre no trata dos vacíos como iguales. Escondía unos cambios e inventaba otros. Cambiamos la forma de comparar y dejamos la razón escrita en el código.
+- **El modelo se mueve, no se vuelve a entrenar**: Entre ambientes viaja el mismo modelo. Si se entrenara otra vez en cada uno, lo que llega a producción no sería lo que se probó. Al llegar, se prueba con un ejemplo guardado.
+- **Del diseño a producción**: La plataforma pasó del diseño a producción en unos cinco meses de 2023. Los dos meses por cada modelo nuevo eran la meta; no tengo una medición.
 
 ## Herramientas
 Databricks · MLOps · MLflow · Delta Lake

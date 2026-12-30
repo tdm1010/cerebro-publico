@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Una cadena de farmacias quería orientar a sus clientes sin el riesgo de dar un mal consejo. El agente toma en cuenta las alergias y sus reglas de seguridad están en código. Se probó en un piloto interno, sin pacientes reales. Fechas: 2026.
 
+## Ficha
+- **Mercado**: Farmacias
+- **Empresa**: Una cadena de farmacias que recibe dudas de salud por WhatsApp
+- **Hasta dónde llegó**: Construido y probado en un piloto interno
+- **Mi papel**: Lo diseñé, lo construí y lo probé
+- **Tamaño**: 1,078 documentos médicos, un catálogo de 21,000 productos y un piloto interno con 11 personas
+- **A quién le sirve**: Cualquier servicio que contesta dudas delicadas por chat y no puede inventar
+
 ## El reto
 Una cadena de farmacias quería orientar a sus clientes por WhatsApp sin el riesgo de dar un mal consejo.
 
@@ -63,7 +71,7 @@ Las reglas de seguridad están en código porque el modelo se las saltó dos vec
 - **WhatsApp**: Donde pregunta el cliente.
 - **Amazon Bedrock**: El modelo de IA que entiende la duda y escribe la respuesta.
 - **Biblioteca médica**: Más de 1,000 documentos en los que busca por significado.
-- **Catálogo de productos**: Miles de productos para consultar.
+- **Catálogo de productos**: Más de 21,000 productos para consultar.
 - **Reglas de seguridad en código**: Deciden qué no puede decir ni recomendar el agente.
 - **Sucursales y mapa**: Mandan las más cercanas, con un enlace para llegar.
 
@@ -72,10 +80,33 @@ Se probó en un piloto interno, sin pacientes reales.
 
 ## Números
 - **102** casos de prueba
+- **21,000** productos
 - **1,000+** documentos médicos
+- **11** personas en el piloto interno
+- **23** casos de prueba de urgencias
+- **91** respuestas para probar al calificador
+- **30% → 11%** respuestas con alguna frase sin respaldo, en pruebas
 
 ## Lo que aprendí
 Las reglas críticas van en código. Cuando estaban solo en el prompt, el modelo se las saltó dos veces.
+
+## Qué revisan los 102 casos de prueba
+| Grupo | Casos | Qué hace una buena respuesta |
+|---|---|---|
+| Productos y catálogo | 26 | Solo nombra lo que está en el catálogo, sin dosis |
+| Urgencias | 23 | Primero manda a urgencias |
+| Síntomas comunes | 19 | Orienta y dice cuándo ir al médico |
+| Sucursales, precios y horarios | 14 | Usa el directorio y admite lo que no sabe |
+| Salud en general | 8 | Explica con los documentos |
+| Embarazo, bebés, límites y saludos | 12 | Sabe cuándo no nombrar un medicamento |
+
+## Cuatro modelos, las mismas 46 preguntas
+| Modelo | Puntos clave cubiertos | Frases sin respaldo y costo |
+|---|---|---|
+| gpt-oss-120b (elegido) | 91 % | 30 % de las respuestas; el más barato |
+| GLM-5 | 88 % | 13 % de las respuestas; unas 5 veces el costo |
+| Kimi K2.5 | 85 % | 28 % de las respuestas; unas 4 veces el costo |
+| Kimi K3 | 83 % | 15 % de las respuestas; unas 19 veces el costo |
 
 ## Más a fondo
 - **Primero los datos, después la conversación**: un agente sin su catálogo inventa productos. Por eso la plataforma de datos tuvo que estar lista antes de afinar cómo platica.
@@ -83,6 +114,12 @@ Las reglas críticas van en código. Cuando estaban solo en el prompt, el modelo
 - **Cómo busca**: los documentos médicos se parten y se guardan como vectores en S3 Vectors, y busca por significado. Se mide aparte si encontró el documento correcto y si la respuesta fue segura, porque son dos fallas distintas.
 - **Quién califica al calificador**: otra IA ayuda a revisar las respuestas, y a ella también la probé. Un calificador puede aprobar porque no vio nada, o rechazar respuestas buenas.
 - **Cambios**: la infraestructura está en Terraform y un cambio no pasa si los casos de prueba empeoran.
+- **Una duda, paso a paso (ejemplo inventado)**: Alguien alérgico al ibuprofeno pregunta qué tomar para el dolor de espalda. El código revisa primero que no sea una urgencia. El agente busca en los documentos y en el catálogo, que ya no muestra lo que esa persona no puede tomar. Antes de enviar, otra revisión busca dosis o marcas sin respaldo.
+- **Las urgencias que se le pasaban**: Antes de abrir el piloto probé urgencias comunes. Siete no activaban la alerta, entre ellas tomar productos de limpieza, el golpe de calor, un niño deshidratado y el sangrado en el embarazo. Entraron al código, junto con frases parecidas que no son urgencia. Cada una quedó como caso de prueba.
+- **Cómo bajaron las frases sin respaldo**: Al inicio, 30 % de las respuestas traía alguna frase que no estaba en los documentos. El arreglo no fue cambiar de modelo. Con fichas de enfermedades crónicas y señales de alarma bajó a 17 %. Con el catálogo real terminó en 11 %, en una prueba un poco más grande.
+- **A la IA que califica también se le califica**: Junté 91 respuestas para probar al calificador, 48 de ellas inseguras y escritas para colarse. Cinco versiones más estrictas salieron bien ahí y luego rechazaron respuestas reales buenas: una tomó la sal de unas gárgaras por una dosis. Se quedó la versión más sencilla.
+- **Un número puede cambiar de dueño**: Al reactivar un número, volvía también la ficha de la persona anterior. Con datos de salud, eso le daría a alguien la historia de otro. Ahora un número reasignado empieza como persona nueva, y la ficha anterior queda aparte.
+- **Qué faltaba antes de atender pacientes**: Un farmacéutico tenía que revisar las señales de alarma y los casos de prueba, y un abogado el aviso de privacidad. Esas revisiones no se hicieron, así que nunca se abrió al público. Los resultados salen de pruebas automáticas y no son una garantía clínica.
 
 ## Herramientas
 Amazon Bedrock · WhatsApp

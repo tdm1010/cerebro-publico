@@ -10,7 +10,15 @@ origen: pagina
 # Cierre ordenado de una plataforma
 
 ## Qué es
-Al terminar un proyecto había que entregar el código, conservar los datos y dejar de pagar. Lo hice en días: cada tabla se comparó con su copia antes de apagar algo. Fechas: 2026.
+Al terminar un proyecto había que entregar el código, conservar los datos y dejar de pagar. Lo hice en días, y comparé la base principal con su copia, tabla por tabla, antes de apagarla. Fechas: 2026.
+
+## Ficha
+- **Mercado**: Operación en la nube
+- **Empresa**: Una empresa con un sitio web, dos bases de datos y un agente de IA en la nube
+- **Hasta dónde llegó**: Hecho y verificado
+- **Mi papel**: Hice el inventario, los respaldos, la verificación y las bajas
+- **Tamaño**: 2 bases con 75 tablas y 1.8 millones de filas, 6 repositorios de código y 475 archivos, en 4 días
+- **A quién le sirve**: Cualquier proyecto que termina y se tiene que entregar sin perder nada
 
 ## El reto
 Apagar es fácil. Lo difícil es no perder datos, no dejar a las visitas frente a un error y no dejar algo cobrando.
@@ -51,9 +59,38 @@ Respaldar, verificar, apagar y al final borrar. Todo paso antes del último se p
 
 ## Números
 - **45 / 45** tablas verificadas
+- **1.8 M** filas que coincidieron, tabla por tabla
+- **94** recursos quitados con código de la cuenta cerrada
+- **5 → 1** llaves de cifrado que quedaron
+- **90** días en que se podía reabrir la cuenta
 
 ## Lo que aprendí
 La salida se planea desde el inicio: de quién es, quién tiene acceso y en qué formato se entrega.
+
+## Qué se revisó antes de borrar
+| Qué | Cómo se revisó | Resultado |
+|---|---|---|
+| Base principal | Filas contadas en el original y la copia | 45 de 45 tablas, 1.8 millones de filas |
+| Base del sitio | Exportación marcada como completa | 30 tablas, sin conteo previo para comparar |
+| Archivos del sitio | Cantidad y tamaño en los dos lados | 475 archivos, 221 MB, iguales |
+| Código | La revisión de Git en cada respaldo | 6 de 6 repositorios, con todas sus ramas |
+
+## Qué se apagó y en qué orden
+| Paso | Qué se quitó | Por qué en ese momento |
+|---|---|---|
+| 1. Dirección | Las visitas regresan al sitio anterior | Para que nadie vea un error |
+| 2. Sitio | 45 recursos | Leía datos de la capa de abajo |
+| 3. Datos | 16 recursos | Ya nadie los usaba |
+| 4. Base de la cuenta | 33 recursos | Sostenía todo lo demás |
+| 5. Cuenta | La cuenta completa | Se podía reabrir durante 90 días |
+
+## Más a fondo
+- **La base sin conteo previo**: La base del sitio era privada, y nadie contó sus filas antes de exportarla. La exportación terminó completa y hay un respaldo que se puede restaurar, pero no hay un número con qué compararla. La lección es sencilla: primero se cuenta, aunque la base sea chica.
+- **Un cambio pequeño que habría borrado una cuenta**: Solo había que cambiar el correo de contacto de la cuenta. Al cambiarlo en el código, la herramienta propuso borrar la cuenta y crear otra. Un seguro contra borrado lo detuvo. El correo se cambió primero por fuera, y después se igualó el código.
+- **Lo que seguía cobrando sin nada prendido**: Con todo apagado, la mayor parte de la cuenta eran llaves de cifrado: había cinco y cada una cuesta cada mes. Se volvieron a cifrar más de 800 archivos en su lugar y quedó una llave. También se apagó su rotación automática, porque cada versión nueva suma un cargo.
+- **En qué se convirtió cada cosa**: Las bases pasaron a archivos que se consultan solo cuando hace falta. El código pasó a su nuevo dueño con su historia. Las fotos del sitio quedaron en el archivo. El agente de IA está apagado, pero se puede volver a prender: lee archivos, así que no dependía de ninguna base.
+- **Cuando la herramienta dice que falló y no falló**: El cierre de la cuenta sí se hizo, pero la herramienta siguió esperando a que desapareciera de la lista y se le acabó el tiempo. Las cuentas cerradas se siguen viendo un tiempo. Se revisó el estado directo y se sacó del código sin intentar borrarla otra vez.
+- **Qué no se probó**: Hay respaldos de las dos bases y los datos se pueden leer. Pero no se ensayó una restauración completa: nadie volvió a armar todo desde cero ni le tomó el tiempo. En un sistema que tuviera que volver, haría esa prueba antes de apagar el original.
 
 ## Herramientas
 Terraform · Amazon RDS · Amazon S3 · AWS Glue · Amazon Athena

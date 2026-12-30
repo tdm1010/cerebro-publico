@@ -1,0 +1,3 @@
+- **La misma persona, dos respuestas**: Alguien puede deberle mucho a una entidad y casi nada a otra. El proceso calcula qué parte de la deuda es con quien pregunta y cuánta con las demás. Por eso el resultado no se puede dejar listo antes.
+- **Las reglas viajan con el modelo**: Antes de calificar, separa a quienes no se debe calificar, como empresas o personas sin cuentas activas. Esas reglas viven dentro del modelo, así nadie lo puede usar sin ellas.
+- **Cada modelo trae su explicación**: Junto a cada modelo se guardó qué pesa más en su resultado. En crédito, un número que nadie puede explicar es difícil de defender ante quien lo recibe.

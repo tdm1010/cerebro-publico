@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Los documentos tenían imágenes, tablas y formatos que un RAG tradicional no resolvía bien. Construí soluciones de IA que leen cada formato a su manera, encuentran los párrafos correctos y escriben la respuesta con ellos. Lo hice en EY.
 
+## Ficha
+- **Mercado**: Conocimiento interno
+- **Empresa**: En EY
+- **Hasta dónde llegó**: Construido
+- **Mi papel**: Construí el proceso de IA
+- **Tamaño**: 4 formatos de documento
+- **A quién le sirve**: Empresas con respuestas enterradas en láminas, PDF y hojas de cálculo
+
 ## El reto
 Los documentos tenían imágenes, tablas y formatos difíciles de convertir en vectores. Un RAG tradicional, hecho para texto corrido, perdía buena parte de lo que decían.
 
@@ -45,6 +53,22 @@ Un RAG tradicional trata todo como texto corrido. Aquí cada formato se lee prim
 
 ## Resultado
 Respuestas que salen de los documentos de la propia empresa, incluso de los que un RAG tradicional no leía bien.
+
+## Qué se pierde en cada formato
+| Formato | Qué pierde un RAG tradicional | Qué hay que conservar |
+|---|---|---|
+| PDF | Imágenes y tablas de la hoja | Texto, imagen y tabla, juntos |
+| Presentación | Dónde está cada cosa | El orden y la posición |
+| Hoja de cálculo | De qué es cada número | Su renglón y su columna |
+| Página web | Contenido mezclado con menús | Solo el contenido |
+
+## Dónde suele fallar un RAG
+| Paso | La falla | Qué revisar primero |
+|---|---|---|
+| Lectura | La tabla llegó como palabras sueltas | El texto extraído |
+| Corte | La idea quedó partida | El tamaño de cada parte |
+| Búsqueda | El párrafo correcto no aparece | Lo encontrado, sin la IA |
+| Respuesta | La IA agrega algo suyo | Si cada dato está en el texto |
 
 ## Herramientas
 RAG · Databricks · LangChain

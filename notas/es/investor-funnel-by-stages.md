@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 Una cadena de franquicias filtraba a mano a las personas que querían invertir. Revisar a todas es caro, y revisar a pocas deja ir a las buenas. Diseñé un embudo que va de lo gratis a lo caro. La entrada web funcionó en un ambiente de desarrollo. El resto es diseño y no se construyó. Fechas: 2026.
 
+## Ficha
+- **Mercado**: Franquicias
+- **Empresa**: Una cadena de franquicias que busca personas que inviertan
+- **Hasta dónde llegó**: La entrada web funcionó en desarrollo; el resto es diseño
+- **Mi papel**: Diseñé la arquitectura y tomé las decisiones
+- **Tamaño**: Una entrada web de 4 pasos, probada con 60 comprobaciones, y un diseño con 3 calificaciones posibles
+- **A quién le sirve**: Cualquier negocio que filtra solicitudes y paga por cada revisión
+
 ## El reto
 Hay que saber pronto quién va en serio, sin gastar en todos y sin pedir datos delicados antes de tiempo.
 
@@ -55,8 +63,39 @@ Cada paso cuesta más que el anterior, así que cada paso tiene que ganarse el s
 ## Resultado
 La cuenta, la solicitud, el aviso de privacidad y la agenda funcionaron en desarrollo. Leer documentos, consultar el buró y calificar se quedaron en diseño. No hay resultados medidos.
 
+## Números
+- **60 / 60** comprobaciones de la entrada web, en desarrollo
+- **4** pasos en la entrada web
+- **10 s** mínimo con el aviso de privacidad abierto
+
 ## Lo que aprendí
 Haz primero las preguntas baratas. Las caras son para quien llega hasta ahí.
+
+## Qué cuesta cada paso y cuándo corre
+| Paso | Costo | Solo corre si… |
+|---|---|---|
+| Formulario y reglas simples | Casi nada | Siempre |
+| Resumen de la motivación, con IA | Centavos | El formulario muestra intención real |
+| Lectura del estado de cuenta | Centavos por documento | Declara capital suficiente y lo sube |
+| Buró de crédito | Un cobro por consulta | Todo lo anterior salió bien y lo autoriza |
+| Cierre | Tiempo de una persona | El caso ya está completo |
+
+## Qué pesa en la calificación
+| Señal | Peso | Qué contesta |
+|---|---|---|
+| Fraude o impago grave en su historial | Descarta | ¿Hay un riesgo que no se acepta? |
+| Capital disponible | Alto | ¿Puede invertir sin quedarse sin nada? |
+| Comportamiento de pago | Medio | ¿Cumple sus compromisos? |
+| Motivación | Medio | ¿Entiende en qué se mete? |
+| Cuánta deuda puede cargar | No cuenta | Invierte; no pide prestado |
+
+## Más a fondo
+- **Una solicitud, paso a paso (ejemplo inventado)**: Laura llena el formulario y dice cuánto puede invertir. Las reglas ven que alcanza y la IA resume por qué quiere entrar. Sube su estado de cuenta y las sumas cuadran. Solo entonces se le pide autorizar el buró. Una persona recibe el caso con calificación alta y sus razones.
+- **Cómo se delata un estado de cuenta alterado**: El saldo inicial más lo que entró, menos lo que salió, debe dar el saldo final. Y un mes tiene que empezar donde terminó el anterior. El diseño también mira qué programa hizo el archivo y cuándo se cambió. Nada de eso prueba un fraude: manda el caso a una persona.
+- **Por qué no ir directo con el buró**: Un contrato directo es para quien presta dinero, y obliga a reportar toda su cartera cada mes. Esta empresa no presta. Un intermediario ya tiene ese contrato, recoge la autorización de la persona y deja un folio por cada consulta.
+- **Qué se guarda y qué se borra**: El estado de cuenta se borra después de sacarle los datos necesarios. La autorización y el folio de la consulta se guardan al menos un año, porque prueban que hubo permiso. Así se diseñó; nunca se usó con estados de cuenta reales.
+- **Qué sí funcionó**: El equipo construyó la entrada de cuatro pasos, con video, aviso de privacidad, cuenta y agenda. El aviso solo se puede aceptar después de 10 segundos abierto y de llegar al final. El recorrido completo pasó 60 de 60 comprobaciones en desarrollo.
+- **Una sola puerta**: La idea original era un segundo número de WhatsApp con una IA que platicara con cada persona. Pasé la entrada al sitio: un formulario con reglas ya filtra, los documentos se suben ahí mismo y no hay otro canal que mantener. WhatsApp quedó como opción para recordatorios.
 
 ## Herramientas
 Amazon Bedrock · AWS Lambda · DynamoDB · Amazon Cognito · AWS KMS · AWS Lake Formation · Amazon QuickSight

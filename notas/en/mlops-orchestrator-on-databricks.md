@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 Putting a new credit model into production took 6 to 9 months, because each one was certified from scratch. I helped design and build the app that moves models between environments and runs the predictions when the data changes. I did it at DataKnow.
 
+## Project facts
+- **Market**: Credit
+- **Company**: A credit information company
+- **Stage**: Deployed to production in October 2023
+- **My role**: Part of the design and development
+- **Size**: Two models connected, three environments
+- **Who it helps**: Companies where each new model starts from zero
+
 ## The challenge
 Putting a new credit model into production took 6 to 9 months, because each one had to be built and certified from scratch.
 
@@ -60,9 +68,30 @@ What took months wasn’t the model but certifying each application. With a sing
 ## Result
 The goal: a new model in production in 2 months instead of 6 to 9.
 
+## What a new model needs
+| Step | Before | With the orchestrator |
+|---|---|---|
+| The application | Build one for each model | The same for all |
+| Certification | From the beginning, each time | Once |
+| The variables | Prepared again | Taken from the Feature Store |
+| What is new | Almost everything | The model and its settings |
+
+## What runs when the data changes
+| Step | What it does |
+|---|---|
+| Compare | Finds only what changed |
+| Update | Leaves the variables ready |
+| Check the model | Registers the new version, if there is one |
+| Score | Only the people with changes |
+| Publish | Leaves the latest score ready to look up |
+
 ## In more detail
 - **Where the delay came from**: it wasn't training the model, it was building and certifying a whole app for each one. Certifying a single app and reusing it goes straight at that.
 - **What triggers a prediction**: an event in the lakehouse layers. When the data updates, it runs on its own.
+- **Only what changed**: The table had tens of millions of people. Scoring all of them each time was slow and expensive, so the process compares the new data with what it already had and works only with those who changed. In one run with no changes, it finished in about 7 minutes.
+- **The empty value that hid changes**: When comparing two tables, the usual way doesn’t treat two empty values as equal. It hid some changes and invented others. We changed the way of comparing and left the reason written in the code.
+- **The model moves, it isn’t trained again**: Between environments, the same model travels. If it were trained again in each one, what reaches production wouldn’t be what was tested. On arrival it is tried with a saved example.
+- **From design to production**: The platform went from design to production in about five months of 2023. The two-month figure for each new model was the goal; I don’t have a measurement of it.
 
 ## Tools
 Databricks · MLOps · MLflow · Delta Lake

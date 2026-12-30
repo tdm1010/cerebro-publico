@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Llevo la arquitectura de datos de una biofarmacéutica de Estados Unidos. Diseño la solución, ayudo a construirla y guío a un equipo de 6 desarrolladores, con colegas en EE. UU. e India. Lo hice en EY.
 
+## Ficha
+- **Mercado**: Biofarmacéutica
+- **Empresa**: Una biofarmacéutica de Estados Unidos, en EY
+- **Hasta dónde llegó**: En curso: es mi puesto actual
+- **Mi papel**: Arquitecto de datos
+- **Tamaño**: 6 desarrolladores, dos países
+- **A quién le sirve**: Equipos en varios países que construyen lo mismo
+
 ## El reto
 Una biofarmacéutica de Estados Unidos necesita una sola arquitectura de datos con la que todo un equipo pueda construir, desde distintos países.
 
@@ -44,6 +52,14 @@ Con las razones por escrito, todos construyen el mismo diseño, aunque estén en
 
 ## Resultado
 Es mi puesto actual: un solo diseño guía el trabajo de 6 desarrolladores.
+
+## Cómo avanza una decisión en el equipo
+| Momento | Qué hago | Qué recibe el equipo |
+|---|---|---|
+| Antes de diseñar | Pregunto para qué se usarán los datos | Un objetivo claro |
+| Al decidir | Escribo qué se eligió y por qué | La razón, y no solo la orden |
+| Mientras se construye | También construyo y resuelvo dudas | A quién preguntarle |
+| Antes de avanzar | Reviso que siga el diseño | Menos sorpresas al final |
 
 ## Herramientas
 Data Architecture · AWS

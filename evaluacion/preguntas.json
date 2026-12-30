@@ -633,5 +633,54 @@
     "grupo": "negocio",
     "pregunta": "¿Cuál fue tu proyecto más difícil?",
     "agente": "portafolio"
+  },
+  {
+    "id": "f-empresa",
+    "grupo": "fichas",
+    "pregunta": "¿Para qué empresa fue el agente de WhatsApp y de qué tamaño?",
+    "agente": "portafolio",
+    "debe_pieza": "visual"
+  },
+  {
+    "id": "f-modelos",
+    "grupo": "fichas",
+    "pregunta": "¿Qué modelo de IA ganó en la prueba de voz y qué se perdió?",
+    "agente": "portafolio",
+    "debe_pieza": "visual"
+  },
+  {
+    "id": "f-nofunciona",
+    "grupo": "fichas",
+    "pregunta": "¿Qué no puede contestar el asistente de pedidos perdidos?",
+    "agente": "portafolio",
+    "debe_pieza": "visual"
+  },
+  {
+    "id": "f-mercados",
+    "grupo": "fichas",
+    "pregunta": "¿En qué mercados has trabajado?",
+    "agente": "portafolio"
+  },
+  {
+    "id": "f-retener",
+    "grupo": "fichas",
+    "pregunta": "¿Cómo decides a quién llamar primero en cobranza?",
+    "agente": "portafolio",
+    "debe_pieza": "visual"
+  },
+  {
+    "id": "f-capas",
+    "grupo": "fichas",
+    "pregunta": "¿Por qué no cuadraban los números de los medidores?",
+    "agente": "portafolio",
+    "debe_pieza": "visual"
+  },
+  {
+    "id": "f-size",
+    "grupo": "fichas",
+    "pregunta": "How big was the air cargo project and did it get built?",
+    "idioma": 0,
+    "agente": "portafolio",
+    "debe_pieza": "visual"
   }
 ]

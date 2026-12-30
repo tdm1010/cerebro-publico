@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Junto con el equipo de DevSecOps, diseñé el proceso que instala solo cada cambio de la plataforma de datos, siempre con los mismos pasos. Lo hice en DataKnow.
 
+## Ficha
+- **Mercado**: Crédito
+- **Empresa**: Una empresa de información crediticia
+- **Hasta dónde llegó**: Construido en 2023
+- **Mi papel**: Lo diseñé con el equipo de DevSecOps
+- **Tamaño**: Tres ambientes, dos pasos con revisión
+- **A quién le sirve**: Equipos que todavía instalan cambios a mano
+
 ## El reto
 Cuando la infraestructura de una plataforma de datos se instala a mano, un paso olvidado la puede romper.
 
@@ -52,6 +60,25 @@ Jenkins mueve el código y MLflow mueve el modelo. Con los mismos pasos cada vez
 
 ## Resultado
 Cada cambio sigue el mismo camino, sin pasos a mano.
+
+## Una rama para cada ambiente
+| Ambiente | Quién entra | Qué tiene que pasar |
+|---|---|---|
+| Desarrollo | Quien desarrolla | Trabajar en una rama aparte |
+| Pruebas | Jenkins | Una persona aprueba el cambio |
+| Producción | Jenkins | Otra aprobación, los mismos pasos |
+
+## El código y los modelos viajan aparte
+| Qué viaja | Quién lo mueve | Por qué |
+|---|---|---|
+| El código | Jenkins, desde el repositorio | Deja historia |
+| El modelo | MLflow, desde el ambiente anterior | Debe ser el mismo que se probó |
+| Los permisos | El código, al registrarlo | Solo lectura, y solo lo necesario |
+
+## Más a fondo
+- **La rama dice qué hay instalado**: Cada ambiente está atado a una rama. Para saber qué hay en producción no hay que entrar a mirar: se lee la rama, con quién aprobó cada cambio y cuándo.
+- **Lo que todavía era a mano**: El primer paso, subir los notebooks a desarrollo, se hacía desde la computadora de cada quien, porque la plataforma aún no estaba conectada al repositorio. De ahí en adelante, todo era automático. Hoy empezaría por conectarlo.
+- **Por qué Jenkins**: Era la herramienta oficial de la empresa y ya había pasado sus auditorías. Traer otra, aunque fuera más nueva, significaba certificarla desde cero.
 
 ## Herramientas
 CI/CD · Jenkins · Databricks

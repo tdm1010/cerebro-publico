@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 It helps the company identify viruses in lab images. I built its foundation on AWS in separate parts: training the AI, analyzing the images and showing the results each run on their own. I did it at EY.
 
+## Project facts
+- **Market**: Pharma, laboratory
+- **Company**: A global pharmaceutical company, at EY
+- **Stage**: The base was built
+- **My role**: I built the base of the platform on AWS
+- **Size**: Three parts that run separately
+- **Who it helps**: Any process where people review images one by one
+
 ## The challenge
 A global pharmaceutical company wanted AI to help it identify viruses in lab images.
 
@@ -42,6 +50,20 @@ Each part runs on its own, so one can change without stopping the others.
 
 ## Result
 The company has a modular base: it can improve the model without touching the rest.
+
+## Three parts, and what each one allows
+| Part | What it does | What you can change |
+|---|---|---|
+| Training | The AI learns from known images | The model |
+| Analysis | Each new image goes through the model | How many are processed |
+| Results | Show what the model found | How people see it |
+
+## What the AI does and what the specialist does
+| Step | Who |
+|---|---|
+| Go through every image | The AI |
+| Point out what looks like a virus | The AI |
+| Confirm it | The specialist |
 
 ## Tools
 AWS · Databricks

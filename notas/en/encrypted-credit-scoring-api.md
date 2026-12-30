@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 Credit data is sensitive. I helped build the service that delivers each score through a private API: the score is calculated beforehand in Databricks, and the API only looks it up. The data is stored encrypted. I did it at DataKnow.
 
+## Project facts
+- **Market**: Credit
+- **Company**: A credit information company
+- **Stage**: It went to production in 2023
+- **My role**: Part of the team, from tests to production
+- **Size**: Tens of millions of scores ready to look up
+- **Who it helps**: Anyone who serves sensitive data to other systems
+
 ## The challenge
 Credit data is sensitive: it has to be used to calculate a score without leaving it exposed.
 
@@ -62,6 +70,26 @@ The score is calculated beforehand and the API only looks it up: it is faster an
 
 ## Result
 Each customer gets the score of who they ask about, and the data is stored encrypted.
+
+## Calculate before, or when asked?
+|   | Calculated before | Calculated when asked |
+|---|---|---|
+| What a query does | Reads one record | Runs the whole model |
+| If the calculation fails | The last score is still there | There is no answer |
+| When it makes sense | The data changes in periods | The data changes every minute |
+
+## What the answer carries
+| Piece | What it is for |
+|---|---|
+| The score | Decide |
+| Reason for exclusion | Know why someone isn’t scored |
+| Response code | Tell “no data” from “it failed” |
+
+## In more detail
+- **No answer is also an answer**: Not everyone can be scored: it may be a company, or someone with no information. Instead of a zero or an error, the API says why. That stops the other system from confusing “unknown” with “bad”.
+- **The hardest part was the network**: The code was not what took longest. The function had to reach an internal billing server from the cloud, and that meant opening the right path in each environment, with its own rules. It took weeks of coordination.
+- **Ready for another product**: The key of each record includes the product, not only the person. Adding a new score didn’t mean another table or another API, only new records.
+- **Only what counts is billed**: If whoever asks isn’t registered as a client, the query is answered but not billed. That way an automatic health check doesn’t create charges.
 
 ## Tools
 AWS KMS · AWS Lambda · Amazon API Gateway · REST APIs

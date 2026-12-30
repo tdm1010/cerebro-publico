@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 Una fintech regulada contestaba quejas y solicitudes a mano. Diseñé un agente que quita los datos personales antes de que los vea la IA y le pasa a una persona lo que no tiene seguro. Es un diseño: no se construyó. Fechas: 2026.
 
+## Ficha
+- **Mercado**: Servicios financieros
+- **Empresa**: Una fintech regulada que atiende a personas y a empresas
+- **Hasta dónde llegó**: Diseño y propuesta, no construido
+- **Mi papel**: Diseñé la arquitectura, la seguridad, el plan y la propuesta
+- **Tamaño**: Unos cientos de tickets al mes, y un plan de 21 hitos y 182 tareas
+- **A quién le sirve**: Cualquier negocio regulado que quiera contestar con IA sin exponer los datos de sus clientes
+
 ## El reto
 Llegaban mezcladas las quejas de personas y de empresas, con reglas distintas. Un chatbot sin controles no era opción.
 
@@ -55,8 +63,40 @@ En una empresa regulada, la seguridad se diseña primero y con el equipo de segu
 ## Resultado
 Llegó hasta propuesta, con análisis de amenazas y manual de incidentes. No hay resultados, porque no se construyó.
 
+## Números
+- **75** tickets de referencia planeados para cada cambio
+- **30+** amenazas revisadas en el diseño
+- **12** tipos de incidente en la guía
+- **182** tareas en el plan de trabajo
+
 ## Lo que aprendí
 En un sector regulado, la seguridad se diseña primero y con el equipo de seguridad del cliente en la mesa.
+
+## Qué tenía que pasar antes de salir
+| Prueba | Con qué | Qué debía cumplir |
+|---|---|---|
+| Casos de referencia | 75 tickets con su respuesta correcta | 85 % de categorías correctas y cero datos filtrados |
+| Todas las categorías | 100 tickets inventados | Cubrir a personas y a empresas |
+| De punta a punta | 18 tickets | Unos resueltos y otros pasados a una persona |
+| Ataques | 20 intentos de engañarlo | Bloquearlos todos |
+| Carga | 500 tickets por hora durante media hora | Aguantar sin rechazar ninguno |
+
+## Salir poco a poco
+| Etapa | Tickets para el agente | Para avanzar |
+|---|---|---|
+| Primeras 24 horas | 10 % | Pocos errores, a tiempo y sin incidentes graves |
+| Siguientes 24 horas | 50 % | Las mismas condiciones, con más volumen |
+| Salida completa | 100 % | Aviso formal de salida y guardia compartida |
+| Siguientes 72 horas | 100 % | Los dos equipos de guardia, revisando cada dos horas |
+
+## Más a fondo
+- **Dos tickets, dos finales**: Una persona pregunta algo que está en los documentos oficiales. El agente lo encuentra, el código le da confianza alta y la respuesta sale. Una empresa manda un reclamo poco común. La búsqueda encuentra poco, la confianza baja y le llega a una persona, con la categoría y el motivo ya escritos.
+- **De dónde sale la confianza**: Mezcla tres señales: qué tan bueno es el documento que encontró, qué tan claro cae el ticket en una categoría y si la respuesta tiene sentido con las dos cosas. La tercera pesa menos que las otras. Los pesos eran un punto de partida y se ajustarían con tickets reales.
+- **La prueba que detiene un cambio**: Los 75 tickets de referencia, 40 de personas y 35 de empresas, correrían en cada cambio. Ocho traían datos personales a propósito. Si bajaba la calificación de categorías o se colaba un solo dato, el cambio no salía. Cada resultado se guardaba con la versión de sus instrucciones.
+- **Cuánto se guarda cada cosa**: La memoria del agente dura 24 horas. El ticket, ya sin datos personales, se borra a los 30 días. El registro de auditoría se queda siete años y no se puede borrar. Son distintos a propósito: uno sirve para contestar, otro para operar y el último para explicar qué pasó.
+- **Qué hacer cuando algo falla**: El diseño traía más de 30 amenazas revisadas y una guía para 12 tipos de incidente, la mitad de infraestructura y la mitad de datos. Cada una de las nueve alarmas llevaba a una página de esa guía. Una alarma que no dice qué hacer solo despierta a la gente.
+- **Qué cambiaría con más tickets**: Con unos cientos de tickets, el buscador de documentos es cerca de 70 % del costo estimado de nube, y cuesta lo mismo aunque nadie escriba. Con diez veces más tickets, el total crecería menos de la mitad. Con poco volumen, el buscador es lo primero que hay que revisar.
+- **Qué quedó fuera**: Esta versión solo cubría la mesa de ayuda. WhatsApp, la aplicación, la memoria de largo plazo y la recuperación en otra región quedaron para después. El agente también tenía temas cerrados: no da consejos de inversión ni legales, aunque el cliente insista.
 
 ## Herramientas
 Amazon Bedrock AgentCore · Bedrock Guardrails · Amazon Comprehend · MCP · Terraform

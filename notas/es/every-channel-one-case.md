@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 En una fintech de crédito, WhatsApp, las llamadas, el correo y la página vivían cada uno por su lado. El cliente repetía su historia y nadie veía el caso completo. El equipo propuso juntarlos en un solo expediente. Fue una propuesta: no se construyó. Fechas: 2025.
 
+## Ficha
+- **Mercado**: Crédito
+- **Empresa**: Una fintech de crédito que atiende por varios canales
+- **Hasta dónde llegó**: Propuesta, no construida
+- **Mi papel**: El equipo hizo la propuesta
+- **Tamaño**: Cuatro canales, calculados para 100,000 mensajes de texto y 10,000 minutos de llamada al mes, como supuesto
+- **A quién le sirve**: Cualquier empresa donde el cliente escribe, llama y manda correos por el mismo asunto
+
 ## El reto
 Cada canal guardaba su parte de la conversación. Para saber qué había pasado con un cliente, había que buscar en varios lugares.
 
@@ -55,8 +63,37 @@ Cada canal tiene su puerta, pero el expediente es uno solo. Así se suma un cana
 ## Resultado
 Se quedó en propuesta y no siguió adelante. No hay resultados, porque no se construyó.
 
+## Números
+- **4** canales en un solo caso
+- **~3/4** del costo de nube estimado de WhatsApp era el buscador
+- **1 year** se guardarían las grabaciones de llamadas
+
 ## Lo que aprendí
 Sumar canales es fácil. Lo que importa es que todos escriban en el mismo lugar.
+
+## Qué hace solo cada canal
+| Canal | Solo | Con una persona |
+|---|---|---|
+| WhatsApp | Entiende la petición, manda documentos y actualiza el caso | Cuando una regla lo indica |
+| Teléfono | Da saldo, estado y seguimiento con un menú de teclas | Transfiere a la fila correcta |
+| Correo | Identifica de qué se trata y abre el caso | Los adjuntos ya están en el caso |
+| Formulario web | Abre el caso con los datos ya llenos | Empieza con todo escrito |
+
+## La versión completa contra la sencilla
+| Qué | Completa | Sencilla |
+|---|---|---|
+| Entiende texto libre | Sí | Sí |
+| Abre y actualiza el caso | Sí | Sí |
+| Pasa a una persona | Sí | Sí |
+| Contesta buscando en documentos de la empresa | Sí | No |
+| Costo fijo al mes | Alto: el buscador está siempre encendido | Bajo |
+
+## Más a fondo
+- **Un cliente, tres canales**: Así debía funcionar. Un cliente pregunta por WhatsApp y se abre un caso. Al otro día manda un documento por correo, y se agrega a ese caso. Después llama, y quien contesta ve las dos cosas. Nadie le pide que empiece de nuevo.
+- **Por qué el buscador se podía quitar**: En el cálculo, el buscador de documentos era cerca de tres cuartas partes del costo mensual de nube del canal de WhatsApp. Cobra por estar encendido, no por cada pregunta. Por eso se dibujó como una parte aparte: la empresa podía empezar sin él y agregarlo cuando las preguntas lo pidieran.
+- **Los números eran supuestos**: Para calcular el diseño, el equipo supuso 100,000 mensajes de texto y 10,000 minutos de llamada al mes, la mitad de entrada y la mitad de salida, y 1,000 correos al día. No son volúmenes medidos. Sirven para que cualquiera cambie uno y vea qué se mueve.
+- **Lo que depende de otros**: Hay pasos que no dependen del código. WhatsApp pide verificar el número y aprobar cada plantilla antes de escribir primero. Las llamadas internacionales empiezan bloqueadas y se abren país por país. Esos trámites conviene empezarlos pronto, porque ningún programador los puede acelerar.
+- **Qué quedó fuera**: No había cambios dentro del sistema de clientes, ni redes sociales, ni campañas masivas, ni reportes a la medida. La primera versión solo tenía que probar una cosa: que un contacto de cualquier canal termina en el mismo caso. Lo demás podía esperar sin romper eso.
 
 ## Herramientas
 Amazon Connect · Amazon Lex · Amazon Bedrock · Amazon Kendra · Amazon OpenSearch · Amazon SES · Salesforce · DynamoDB

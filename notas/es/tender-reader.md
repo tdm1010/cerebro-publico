@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 En una firma de seguros, leer cada licitación tomaba desde unas horas hasta un día completo. Mientras se leía una, se vencían otras. Fui consultor en la propuesta de un sistema que las busca, las lee y entrega un resumen cada día. Fue una propuesta: no se construyó. Fechas: 2026.
 
+## Ficha
+- **Mercado**: Seguros
+- **Empresa**: Una firma de seguros que participa en licitaciones
+- **Hasta dónde llegó**: Propuesta, no construida
+- **Mi papel**: Fui consultor en la propuesta
+- **Tamaño**: Unos 30 documentos al día, de dos fuentes, en un plan de seis hitos
+- **A quién le sirve**: Cualquier equipo que lee documentos largos para decidir si participa
+
 ## El reto
 La lectura dependía de un director técnico, y los plazos seguían corriendo mientras tanto.
 
@@ -57,8 +65,38 @@ Las preguntas sobre una licitación son siempre las mismas. Por eso basta un cam
 ## Resultado
 Se quedó en propuesta. La meta era pasar de horas a minutos, con un nivel de precisión acordado con la empresa. No hay resultados medidos.
 
+## Números
+- **4 h–1 day** para leer una licitación a mano
+- **~30** documentos al día, esperados
+- **2** lecturas de cada documento
+- **10** documentos de muestra para probar antes de seguir
+
 ## Lo que aprendí
 No todo necesita un agente. Si basta una petición bien escrita, lo demás es costo.
+
+## Un día del sistema propuesto
+| Cuándo | Qué hace | Qué evita |
+|---|---|---|
+| 6:00 | Trae lo que cambió en la carpeta de la empresa | Copiar todo otra vez |
+| 7:00 | Busca licitaciones nuevas en la fuente pública | Que alguien revise el sitio a mano |
+| Al llegar cada archivo | Lo lee dos veces y guarda los datos | Esperar a juntar un lote |
+| A la hora acordada | Manda el resumen del día anterior | Abrir cada documento para saber qué es |
+
+## Qué hacer con la calificación de prueba
+| Datos correctos en 10 muestras | Qué significa | Qué sigue |
+|---|---|---|
+| Más de 85 % | Alcanza para una primera versión | Seguir con el plan |
+| De 70 a 85 % | Sirve, con límites conocidos | Dejar escrito dónde falla |
+| Menos de 70 % | Todavía no es confiable | Volver a hablar del alcance |
+
+## Más a fondo
+- **Una licitación, paso a paso**: El sistema encuentra una licitación nueva y revisa que sea de seguros y que pase de un valor asegurado mínimo. Baja los archivos, pasa los de Word a PDF y los lee dos veces. Al día siguiente, el equipo ve el valor, las fechas y los grupos en el resumen. Una persona decide si participa.
+- **Lo descartado también se anotaba**: Un filtro que esconde cosas en silencio es peligroso: nadie nota lo que se perdió. El plan anotaba cada licitación que el filtro dejaba fuera, para que el equipo la pudiera revisar. Las reglas, además, se confirmarían con tres ejemplos reales antes de encenderlas.
+- **Diez documentos antes de prometer**: La empresa daría diez documentos de muestra, cinco de cada fuente, con los datos ya sacados a mano. El sistema leería los mismos diez y se compararía dato por dato. La primera corrida era solo con el lector de texto, para ver cuánto aportaba de verdad la IA.
+- **Saber de dónde salió cada dato**: Cada lectura dejaría un registro: el archivo original, la versión de las instrucciones que recibió la IA y lo que contestó. Si semanas después un valor se ve mal, se puede saber si falló el documento, el lector o las instrucciones, y no solo que algo falló.
+- **La alarma del silencio**: Si pasaban dos días sin un solo documento nuevo, sonaría una alarma. Puede ser una semana tranquila, o que la fuente pública haya cambiado sin avisar. Desde fuera, las dos cosas se ven igual. Por eso la falta de noticias también contaba como señal.
+- **De un deseo grande a una tarea**: El pedido original era un lago de datos, gestión de documentos y tableros en unos dos meses. Lo realista eran de cuatro a nueve. La propuesta se redujo a una sola cosa que se pudiera comprobar: leer licitaciones y mandar un resumen. Los tableros y más fuentes quedaron para después.
+- **Qué cambiaría con más volumen**: Treinta documentos al día caben en funciones pequeñas y separadas. Arriba de cien, convendría agregar un coordinador de pasos y compartir las conexiones a la base de datos. La primera versión, además, leía hasta cinco páginas por documento; los más largos pedían otra forma de lectura, planeada para una segunda fase.
 
 ## Herramientas
 Amazon Textract · Amazon Bedrock · AWS Lambda · Amazon S3 · Amazon EventBridge · Amazon AppFlow · DynamoDB · Aurora PostgreSQL · Amazon SES · AWS CDK

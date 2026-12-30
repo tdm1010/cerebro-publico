@@ -1,0 +1,1 @@
+- **Why a queue between files**: Several files can arrive at the same time. The queue lets them wait their turn and keeps track of what is still pending. If something stops, it picks up where it was, without anyone having to remember.

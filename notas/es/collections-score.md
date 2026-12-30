@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 Una entidad financiera con cuentas atrasadas quiere saber a quién llamar primero. Integré los modelos a la plataforma y construí el proceso que recibe un archivo y lo regresa con la calificación. Lo hice en DataKnow.
 
+## Ficha
+- **Mercado**: Crédito y cobranza
+- **Empresa**: Una empresa de información crediticia
+- **Hasta dónde llegó**: Probado en producción en octubre de 2023
+- **Mi papel**: Integré los modelos y construí el proceso
+- **Tamaño**: 4 modelos y unas 160 variables
+- **A quién le sirve**: Equipos que deben decidir a quién contactar primero
+
 ## El reto
 Quien debe pocos días no se comporta como quien debe meses. Y el resultado depende de qué entidad pregunta.
 
@@ -47,6 +55,26 @@ No se calculó por adelantado porque el resultado depende de quién pregunta. Po
 
 ## Resultado
 Se probó en producción en 2023. En una muestra de 50 casos, la versión nueva coincidió con la original en todos. No tengo una medición de cuánto más se cobró.
+
+## Cuatro etapas, cuatro modelos
+| Etapa | Quién está ahí |
+|---|---|
+| Preventiva | Va al corriente, pero se puede atrasar |
+| Temprana | Se acaba de atrasar |
+| Intermedia | Lleva un tiempo atrasado |
+| Tardía | Lleva mucho sin pagar |
+
+## Qué entra y qué sale
+| Momento | Archivo | Qué trae |
+|---|---|---|
+| Entra | La lista de cuentas | También sus propias columnas |
+| Sale | La lista calificada | Calificación, grupo y sus columnas |
+| Sale | El resumen | Cuántos se calificaron y cuántos no |
+
+## Más a fondo
+- **La misma persona, dos respuestas**: Alguien puede deberle mucho a una entidad y casi nada a otra. El proceso calcula qué parte de la deuda es con quien pregunta y cuánta con las demás. Por eso el resultado no se puede dejar listo antes.
+- **Las reglas viajan con el modelo**: Antes de calificar, separa a quienes no se debe calificar, como empresas o personas sin cuentas activas. Esas reglas viven dentro del modelo, así nadie lo puede usar sin ellas.
+- **Cada modelo trae su explicación**: Junto a cada modelo se guardó qué pesa más en su resultado. En crédito, un número que nadie puede explicar es difícil de defender ante quien lo recibe.
 
 ## Herramientas
 Databricks · LightGBM · MLflow · Delta Lake · AWS Lambda · Amazon S3

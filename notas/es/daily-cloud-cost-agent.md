@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 La factura de la nube llega tarde y no dice quién gastó. Construí un agente que cada día manda el gasto por cuenta, por proyecto y por modelo de IA, y contesta preguntas en el chat. Lo uso a diario. Fechas: 2026.
 
+## Ficha
+- **Mercado**: Gasto en la nube
+- **Empresa**: Un equipo con varias cuentas de AWS
+- **Hasta dónde llegó**: En uso diario
+- **Mi papel**: Lo construí y lo opero
+- **Tamaño**: Un reporte al día, en unos 15 segundos
+- **A quién le sirve**: Equipos chicos que quieren notar un cargo antes de que llegue la factura
+
 ## El reto
 Un cargo de red aparecía cada día y nadie sabía quién lo había creado. Hacía falta un aviso diario, sin abrir la consola.
 
@@ -52,8 +60,38 @@ Un correo diario cuesta menos que un tablero. En el laboratorio, el tablero lleg
 ## Resultado
 Funciona todos los días. El primer cargo que sacó a la luz llevó a limpiar recursos que ya nadie usaba.
 
+## Números
+- **~15 s** por corrida
+- **1.5×** el promedio de la semana, para llamarlo pico
+- **7** días de comparación
+
 ## Lo que aprendí
 Si una tarea siempre es igual, basta un script. La IA aporta cuando alguien pregunta.
+
+## Qué dispara cada aviso
+| Aviso | Cuándo sale | Qué agrega |
+|---|---|---|
+| Pico | 1.5 veces el promedio semanal, más un dólar | El servicio que más subió |
+| Servicio nuevo | Hoy cobra y en la semana no | Su nombre y su monto |
+| Anomalía de AWS | El detector de AWS ve algo raro | Fechas y causa probable |
+| Fuera de reposo | Una cuenta tranquila gasta o tiene aviso | Vuelve su tarjeta completa |
+
+## Qué contesta cada sección
+| Sección | Pregunta que contesta |
+|---|---|
+| Resumen | ¿Cuánto se gastó y cómo cerrará el mes? |
+| Por cliente | ¿Para quién es este gasto? |
+| Por cuenta | ¿Qué cuenta cambió en los últimos siete días? |
+| Por proyecto | ¿De qué proyecto es cada cargo? |
+| Modelos de IA | ¿Qué modelo cobró y quién lo llamó? |
+
+## Más a fondo
+- **El cargo que nadie reconocía**: El reporte mostraba cada día un cargo pequeño de red, pero el nombre del servicio no lo explicaba. Separarlo por tipo de uso dio la respuesta: una conexión privada siempre prendida y direcciones que nadie usaba. Se quitaron, junto con copias viejas que seguían cobrando.
+- **Por qué dos condiciones para un pico**: Una cuenta que pasa de dos centavos a diez creció cinco veces, y no importa. Una que gasta mucho puede subir un dólar cualquier día normal. Pedir las dos cosas, una vez y media el promedio y al menos un dólar más, quita los dos tipos de ruido.
+- **Cuentas en reposo**: Las cuentas con poca actividad ocupan un renglón en lugar de una tarjeta completa, y así el correo se queda corto. Se despiertan solas si tienen un aviso o gastan un dólar en un día. Decidir cuáles descansan le toca a una persona, no al agente.
+- **Cómo se estima el cierre del mes**: Parte del pronóstico de la propia AWS. Lo que falta por gastar se reparte entre las cuentas según su promedio de los últimos siete días. Si AWS no da pronóstico, usa ese promedio por los días que quedan. Los impuestos van aparte, porque llegan de golpe.
+- **Que el total cuadre**: Cuando se cierra una cuenta, deja de tener tarjeta, pero lo que gastó ese mes sigue en el total. Sin una explicación, la suma de las tarjetas no coincidiría. Una nota nombra las cuentas cerradas y su monto del mes, y así los números cuadran.
+- **Lo que todavía no hace**: No separa el gasto por región ni por persona, y no busca por sí solo recursos olvidados. También depende de una computadora siempre prendida: si se apaga, no hay reporte y nada avisa.
 
 ## Herramientas
 OpenClaw · Docker · Node.js · AWS Cost Explorer · Amazon SES

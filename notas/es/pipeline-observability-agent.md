@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Hay fallas que detienen un proceso de datos y otras que dejan todo en verde con datos equivocados. Diseñé y dirigí la prueba de concepto de un agente de IA que encuentra las dos, explica la causa y recomienda el arreglo en minutos. Lo hice en EY.
 
+## Ficha
+- **Mercado**: Farmacéutica, operación de datos
+- **Empresa**: Una biofarmacéutica, en EY
+- **Hasta dónde llegó**: Prueba de concepto, aprobada para implementarse
+- **Mi papel**: Líder técnico y arquitecto
+- **Tamaño**: 3 corridas probadas, con datos simulados
+- **A quién le sirve**: Equipos que cuidan procesos de datos todos los días
+
 ## El reto
 Un proceso de datos puede fallar de dos formas. A veces se detiene y salta una alerta. Otras veces todo sale en verde, pero los datos están mal: pueden pasar días o semanas antes de que alguien lo note. Y luego un experto pasaba unas 2 horas revisando registros para hallar la causa.
 
@@ -74,6 +82,15 @@ Lo más difícil es siempre conectar los sistemas en producción de forma segura
 
 ## Resultado
 En la prueba de concepto, un diagnóstico pasó de unas 2 horas a minutos. Funcionó de principio a fin con datos simulados, y se mostró atrapando un cambio en los archivos de las dos formas: la silenciosa y la que detiene el proceso. Se presentó y se aprobó para pasar a implementación. Mi parte terminó ahí: implementarla quedó en manos de otros.
+
+## Cinco herramientas, y ninguna cambia datos
+| Herramienta | Para qué le sirve |
+|---|---|
+| Leer los registros de Spark | Ver qué hizo cada trabajo |
+| Leer el código del trabajo | Entender qué debía hacer |
+| Consultar los registros del almacén | Saber qué se cargó |
+| Ver la lista de archivos | Notar si falta alguno |
+| Mandar la tarjeta | Avisar a una persona |
 
 ## Más a fondo
 - **Mi papel**: líder técnico y arquitecto. Diseñé la solución y dirigí al equipo que la construyó, en tres etapas cortas. Las decisiones de diseño fueron mías.

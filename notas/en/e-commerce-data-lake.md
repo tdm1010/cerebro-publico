@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 A B2B e-commerce company had its data in three systems, and every report told a different story. I led the project that joined them in one data lake that loads by itself. Dates: 2025 – 2026.
 
+## Project facts
+- **Market**: Business-to-business e-commerce
+- **Company**: A company that sells online to other businesses
+- **Stage**: Built and delivered
+- **My role**: I led the project; a developer on the team wrote the code
+- **Size**: 3 systems, 3 ways of loading and one sales model
+- **Who it helps**: Any company whose sale is split between an app, a database and a CRM
+
 ## The challenge
 A B2B e-commerce company had its data in three systems. Reports were put together by hand, and each one told a different story.
 
@@ -64,6 +72,36 @@ One tool per source instead of one for everything: each system delivers its data
 
 ## Result
 One version of the truth, which loads by itself.
+
+## Numbers
+- **1,000** records per page requested from the app
+- **2** loads a day from the app
+- **24 h** of changes brought from the CRM in each load
+
+## What happens when something fails
+| What fails | What the system does | Does a person step in? |
+|---|---|---|
+| A load from the app | Checks that the file arrived and retries | Only if the email says it failed |
+| A step in the clean layer | Retries a limited number of times | If the retries run out |
+| An installation left halfway | Detects it, deletes it and creates it again | No |
+| An error in the installation scripts | Stops at the first one | Yes, to fix it |
+| A structure change in the database | The copy may stop working | Yes, to create the copy again |
+
+## Who can do what
+| Who | What it can do | What it can’t do |
+|---|---|---|
+| The administrator | Create roles, secrets and connections, once | It isn’t needed for each change |
+| The installer | Install changes within this project | Touch other projects or regions |
+| The cleaning jobs | Read and write the data layers | Get in without permission on the data |
+| The dashboards | Query the final data | Change the data |
+
+## In more detail
+- **The path of one sale**: The customer is in the CRM, the order in the database and the follow-up in the app. Each part arrives on its own and is stored as it came. Then the names are fixed, duplicates are removed and, at the end, the three parts are joined into one row that means the same to everyone.
+- **How it knows where it left off**: The process that fills the clean layer keeps a mark of the last thing it processed. On the next run it looks for changes from there, respects the order between tables and moves the mark forward only at the end. The technical name is watermark.
+- **A thousand records at a time**: The app doesn’t hand over a whole table at once. A function requests pages of 1,000 records, compresses them and stores them. Another decides which tables go and how many run at the same time. The app’s large tables follow their own path because they come in a different format.
+- **What wasn’t worth bringing**: The app also keeps internal log tables that say nothing about sales. They were left out of the load through a written list of tables. Bringing everything seems safer, but it costs time on every load and fills the lake with data nobody will ask for.
+- **What doesn’t arrive instantly**: The app is loaded in the morning and in the evening, and the CRM once a day. A sale from midday appears in the dashboards later. That is enough to analyze sales, not to handle an order. If it were needed, that part would require a different path.
+- **What was left out**: There are no automatic rules yet to check the quality of the data between one layer and the next. The load says whether it finished, not whether a figure makes sense. We also have no measurement of how much time the business saved, so we don’t promise a number.
 
 ## Tools
 Amazon S3 · AWS Glue · Athena · Metabase

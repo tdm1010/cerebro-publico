@@ -1,0 +1,3 @@
+- **The same person, two answers**: Someone can owe a lot to one lender and almost nothing to another. The process calculates how much of the debt is with whoever asks and how much is with the rest. That’s why the result can’t be prepared beforehand.
+- **The rules travel with the model**: Before scoring, it separates those who shouldn’t be scored, such as companies or people with no active accounts. Those rules live inside the model, so nobody can use it without them.
+- **Each model carries its explanation**: Along with each model we kept what weighs most in its result. In credit, a number nobody can explain is hard to defend in front of whoever receives it.

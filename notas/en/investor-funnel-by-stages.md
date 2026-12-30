@@ -12,6 +12,14 @@ origen: pagina
 ## What it is
 A franchise chain filtered by hand the people who wanted to invest. Reviewing everyone is expensive, and reviewing only a few lets the good ones go. I designed a funnel that goes from what is free to what is expensive. The web entry worked in a development environment. The rest is a design and it wasn’t built. Dates: 2026.
 
+## Project facts
+- **Market**: Franchises
+- **Company**: A franchise chain that looks for people to invest
+- **Stage**: The web entry worked in development; the rest is design
+- **My role**: I designed the architecture and made the decisions
+- **Size**: A 4-step web entry, tested with 60 checks, and a design with 3 possible ratings
+- **Who it helps**: Any business that filters applications and pays for each check
+
 ## The challenge
 You have to know soon who is serious, without spending on everyone and without asking for sensitive data before its time.
 
@@ -55,8 +63,39 @@ Each step costs more than the previous one, so each step has to earn the next. A
 ## Result
 The account, the application, the privacy notice and the calendar worked in development. Reading documents, checking the bureau and rating stayed as a design. There are no measured results.
 
+## Numbers
+- **60 / 60** checks passed by the web entry, in development
+- **4** steps in the web entry
+- **10 s** minimum with the privacy notice open
+
 ## What I learned
 Ask the cheap questions first. The expensive ones are for those who get that far.
+
+## What each step costs, and when it runs
+| Step | Cost | It only runs if… |
+|---|---|---|
+| Form and simple rules | Almost nothing | Always |
+| Summary of the motivation, with AI | Cents | The form shows real intent |
+| Reading the bank statement | Cents per document | They declare enough capital and upload it |
+| Credit bureau | A fee per query | Everything before went well and they authorize it |
+| Closing | A person’s time | The case is already complete |
+
+## What weighs in the rating
+| Signal | Weight | What it answers |
+|---|---|---|
+| Fraud or serious default on record | Discards | Is there a risk that can’t be accepted? |
+| Available capital | High | Can they invest without being left with nothing? |
+| Payment behavior | Medium | Do they keep their commitments? |
+| Motivation | Medium | Do they understand what they are getting into? |
+| How much debt they can take on | Doesn’t count | They invest; they don’t borrow |
+
+## In more detail
+- **An application, step by step (invented example)**: Laura fills in the form and says how much she can invest. The rules see that it is enough and the AI summarizes why she wants to. She uploads her bank statement and it adds up. Only then is she asked to authorize the bureau. A person receives the case rated high, with its reasons.
+- **How an altered statement gives itself away**: The opening balance plus what came in, minus what went out, must give the closing balance. And one month has to begin where the last one ended. The design also looks at which program made the file and when it was changed. None of this proves fraud: it sends the case to a person.
+- **Why not go directly to the bureau**: A direct contract is meant for those who lend money, and it obliges them to report their whole portfolio every month. This company doesn’t lend. An intermediary already has that contract, collects the person’s authorization and leaves a folio for each query.
+- **What is kept and what is deleted**: The bank statement is deleted after the needed data is taken from it. The authorization and the query folio are kept for at least a year, because they prove that there was permission. That is how it was designed; it was never used with real statements.
+- **What did work**: The team built the four-step entry, with a video, a privacy notice, an account and a calendar. The notice can only be accepted after 10 seconds open and after reaching the end. The complete run passed 60 of 60 checks in development.
+- **A single door**: The original idea was a second WhatsApp number with an AI that would talk to each person. I moved the entry to the website: a form with rules already filters, documents are uploaded in the same place and there is no second channel to maintain. WhatsApp stayed as an option for reminders.
 
 ## Tools
 Amazon Bedrock · AWS Lambda · DynamoDB · Amazon Cognito · AWS KMS · AWS Lake Formation · Amazon QuickSight

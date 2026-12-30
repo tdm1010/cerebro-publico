@@ -12,6 +12,14 @@ origen: pagina
 ## What it is
 On the day of a homeowners’ assembly everyone asks for access at once, and support can’t keep up. The team proposed a WhatsApp assistant that answers the simple questions with rules and leaves only the difficult ones to the AI. It was a proposal: it wasn’t built. Dates: 2025.
 
+## Project facts
+- **Market**: Residential property management
+- **Company**: A platform for homeowners’ virtual assemblies
+- **Stage**: Proposal, not built
+- **My role**: The team proposed it
+- **Size**: Three requests answered, with several assemblies at once
+- **Who it helps**: Any support team with one very busy day
+
 ## The challenge
 All the work arrives in a few hours, and most of the questions are the same ones.
 
@@ -55,8 +63,34 @@ The hard part isn’t answering, it is answering everyone in the same hour. The 
 ## Result
 It stayed as a proposal. There are no measured results.
 
+## Numbers
+- **5** functions in the design
+- **10×** more simultaneous requests in the planned load test
+
 ## What I learned
 If most of the questions are repeated, start with rules. The AI is for the rest.
+
+## What neighbors would be able to ask
+| Request | What it would check | What it would send |
+|---|---|---|
+| How do I get in? | Who is asking and for which assembly | The link and the access code |
+| Which homes do I represent? | The representation records | The list of homes |
+| What vote was recorded for me? | The voting history | The recorded vote |
+
+## One idea, two versions
+| Topic | For the assembly | For the help desk |
+|---|---|---|
+| How a request arrives | WhatsApp | Help desk or WhatsApp |
+| Where the answer comes from | The assembly’s records | PDF documents |
+| How it ends | The reply is sent | Closed with evidence, or passed to someone |
+
+## In more detail
+- **A message, step by step**: A neighbor writes “I can’t get in”. The first function takes the home, the name and the assembly from the message and puts it in the queue. Another one decides what kind of request it is, a third looks for the code and writes the reply, and the last one reviews it before sending.
+- **Why five small functions**: Receiving, coordinating, classifying, writing and reviewing were separate pieces. On the day of the assembly they don’t all work the same: receiving has to be immediate, while writing can take a little longer. Being separate, each one grows on its own, and a failure is easier to find.
+- **Knowing where each message is**: Each message would have one of three states: in process, completed or error. With that, the team could see during the assembly how many people were still waiting, instead of finding out from complaints. The minutes and the evidence would be stored separately, in case someone asked later.
+- **How it was going to be tested**: The plan included three tests before opening it to neighbors: the full path with sample data, failures caused on purpose, such as slow replies and lost connections, and a load of ten times more simultaneous requests. The last one mattered most, because the problem was the peak.
+- **The version for a help desk**: The same idea was planned for support requests. The assistant would look for the answer in PDF documents and ask whether the problem was solved. If it was, it would close the request with evidence. If not, it would assign it to a person with everything already said.
+- **What was left for later**: The first version was only for WhatsApp. In the help desk version, other channels, several languages, documents that weren’t PDF and training a model of its own were left out. The idea was to solve the most repeated questions first and see what people really asked.
 
 ## Tools
 Twilio · Amazon API Gateway · Amazon SQS · AWS Lambda · Amazon Bedrock · DocumentDB · DynamoDB · Amazon S3

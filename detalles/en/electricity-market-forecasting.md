@@ -1,0 +1,2 @@
+- **What is already known isn’t forecast**: Part of what a company will owe is already in its statements. The model takes it as given and only forecasts the rest. It’s simpler and leaves less room for error.
+- **The end was a warning, not a chart**: A forecast nobody acts on is useless. What mattered was telling the company in time that it was getting close to its limit, so it could do something about it.

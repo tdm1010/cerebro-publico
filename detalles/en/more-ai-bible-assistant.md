@@ -5,3 +5,4 @@
 - **The app**: a single web app, packaged for iPhone and Android with Capacitor, with a Node.js server and sign-in with Amazon Cognito. The database is Turso.
 - **Privacy**: nobody reads another person's questions.
 - **With other tools too**: the library has an MCP server, so an AI assistant can query it.
+- **The same method works elsewhere**: Replace the Bible with contracts, manuals or regulations and the problem is the same: an answer is only useful if you can check where it came from. Searching the main source first, and having code compare each quote, carries over without changes.

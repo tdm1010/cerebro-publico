@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 El día de una asamblea de vecinos todos piden acceso a la vez y el soporte se satura. El equipo propuso un asistente en WhatsApp que contesta lo simple con reglas y le deja a la IA solo lo difícil. Fue una propuesta: no se construyó. Fechas: 2025.
 
+## Ficha
+- **Mercado**: Administración de condominios
+- **Empresa**: Una plataforma de asambleas virtuales de vecinos
+- **Hasta dónde llegó**: Propuesta, no construida
+- **Mi papel**: El equipo la propuso
+- **Tamaño**: Tres solicitudes resueltas, con varias asambleas a la vez
+- **A quién le sirve**: Cualquier equipo de soporte con un día muy cargado
+
 ## El reto
 Todo el trabajo llega en unas horas, y la mayoría de las preguntas son las mismas.
 
@@ -55,8 +63,34 @@ Lo difícil no es contestar, sino contestarles a todos en la misma hora. La fila
 ## Resultado
 Se quedó en propuesta. No hay resultados medidos.
 
+## Números
+- **5** funciones en el diseño
+- **10×** más peticiones a la vez en la prueba de carga planeada
+
 ## Lo que aprendí
 Si la mayoría de las preguntas se repiten, empieza con reglas. La IA es para el resto.
+
+## Qué podría preguntar un vecino
+| Solicitud | Qué revisaría | Qué mandaría |
+|---|---|---|
+| ¿Cómo entro? | Quién pregunta y para qué asamblea | El enlace y el código de acceso |
+| ¿A qué viviendas represento? | Los registros de representación | La lista de viviendas |
+| ¿Qué voto quedó registrado? | El historial de votos | El voto registrado |
+
+## Una idea, dos versiones
+| Tema | Para la asamblea | Para la mesa de ayuda |
+|---|---|---|
+| Cómo llega una solicitud | WhatsApp | Mesa de ayuda o WhatsApp |
+| De dónde sale la respuesta | Los registros de la asamblea | Documentos en PDF |
+| Cómo termina | Sale la respuesta | Se cierra con evidencia o pasa a alguien |
+
+## Más a fondo
+- **Un mensaje, paso a paso**: Un vecino escribe «no puedo entrar». La primera función saca del mensaje la vivienda, el nombre y la asamblea, y lo pone en la fila. Otra decide qué tipo de solicitud es, una tercera busca el código y arma la respuesta, y la última la revisa antes de mandarla.
+- **Por qué cinco funciones pequeñas**: Recibir, coordinar, clasificar, armar y revisar eran piezas separadas. El día de la asamblea no todas trabajan igual: recibir tiene que ser inmediato, y armar la respuesta puede tardar un poco. Al estar separadas, cada una crece por su cuenta y es más fácil encontrar una falla.
+- **Saber en qué va cada mensaje**: Cada mensaje tendría uno de tres estados: en proceso, completado o error. Con eso, el equipo podría ver durante la asamblea cuánta gente seguía esperando, en lugar de enterarse por las quejas. Las actas y la evidencia se guardarían aparte, por si alguien preguntaba después.
+- **Cómo se iba a probar**: El plan incluía tres pruebas antes de abrirlo a los vecinos: el camino completo con datos de ejemplo, fallas provocadas a propósito, como respuestas lentas y conexiones perdidas, y una carga de diez veces más peticiones al mismo tiempo. La última era la más importante, porque el problema era el pico.
+- **La versión para una mesa de ayuda**: La misma idea se planeó para solicitudes de soporte. El asistente buscaría la respuesta en documentos PDF y preguntaría si el problema quedó resuelto. Si sí, cerraría la solicitud con evidencia. Si no, se la asignaría a una persona con todo lo que ya se dijo.
+- **Qué se dejó para después**: La primera versión era solo para WhatsApp. En la de mesa de ayuda quedaron fuera otros canales, varios idiomas, documentos que no fueran PDF y entrenar un modelo propio. La idea era resolver primero lo más repetido y ver qué preguntaba de verdad la gente.
 
 ## Herramientas
 Twilio · Amazon API Gateway · Amazon SQS · AWS Lambda · Amazon Bedrock · DocumentDB · DynamoDB · Amazon S3

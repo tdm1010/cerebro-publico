@@ -11,6 +11,13 @@ origen: pagina
 ## What it is
 Companies in Mexico’s electricity market must keep a financial safety indicator within its limit. I built the forecasts and econometric models that warned early if it was going to be exceeded. I did it at Bravos Energía.
 
+## Project facts
+- **Market**: Energy, wholesale market
+- **Company**: Bravos Energía, for companies in the electricity market
+- **Stage**: Built between 2020 and 2021
+- **My role**: I built the forecasts and models
+- **Who it helps**: Companies with a limit they can’t go over
+
 ## The challenge
 In Mexico’s electricity market, each company must keep a financial safety indicator within its limit. If it goes over, it has to act fast.
 
@@ -47,6 +54,26 @@ It ends in an alert and not in a chart, because the goal was for someone to act 
 
 ## Result
 The forecasts gave early warning of the financial risk.
+
+## What feeds the forecast
+| Data | What it adds |
+|---|---|
+| Energy assigned | What the market gave each company |
+| Meter readings | What was really used |
+| Contracts | What is already agreed |
+| Prices | What moves the debt the most |
+| Account statements | What is already owed |
+
+## History alone, or with outside data
+| Method | What it sees | What it misses |
+|---|---|---|
+| History only | What usually happens | A sudden change in price |
+| With regressors | Also what explains it | What nobody has recorded |
+| Scenarios | Several possible futures | Which one will happen |
+
+## In more detail
+- **What is already known isn’t forecast**: Part of what a company will owe is already in its statements. The model takes it as given and only forecasts the rest. It’s simpler and leaves less room for error.
+- **The end was a warning, not a chart**: A forecast nobody acts on is useless. What mattered was telling the company in time that it was getting close to its limit, so it could do something about it.
 
 ## Tools
 Python · SQL · Time Series Forecasting · Econometrics

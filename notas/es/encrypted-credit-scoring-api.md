@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Los datos de crédito son delicados. Ayudé a construir el servicio que entrega cada calificación por una API privada: se calcula antes en Databricks y la API solo la consulta. Los datos se guardan cifrados. Lo hice en DataKnow.
 
+## Ficha
+- **Mercado**: Crédito
+- **Empresa**: Una empresa de información crediticia
+- **Hasta dónde llegó**: Pasó a producción en 2023
+- **Mi papel**: Parte del equipo, de las pruebas a producción
+- **Tamaño**: Decenas de millones de calificaciones listas para consultar
+- **A quién le sirve**: Quien entrega datos delicados a otros sistemas
+
 ## El reto
 Los datos de crédito son delicados: hay que usarlos para calcular una calificación sin dejarlos expuestos.
 
@@ -62,6 +70,26 @@ La calificación se calcula antes y la API solo la busca: es más rápido y más
 
 ## Resultado
 Cada cliente recibe la calificación de quien consulta, y los datos se guardan cifrados.
+
+## ¿Calcular antes o al momento?
+|   | Calculado antes | Calculado al momento |
+|---|---|---|
+| Qué hace una consulta | Lee un registro | Corre todo el modelo |
+| Si falla el cálculo | Sigue ahí la última calificación | No hay respuesta |
+| Cuándo conviene | Los datos cambian por periodos | Los datos cambian cada minuto |
+
+## Qué trae la respuesta
+| Dato | Para qué sirve |
+|---|---|
+| La calificación | Decidir |
+| Motivo de exclusión | Saber por qué alguien no se califica |
+| Código de respuesta | Distinguir «no hay dato» de «falló» |
+
+## Más a fondo
+- **No calificar también es una respuesta**: No a todos se les puede calificar: puede ser una empresa o alguien sin información. En lugar de un cero o un error, la API dice por qué. Así el otro sistema no confunde «no se sabe» con «es malo».
+- **Lo más pesado fue la red**: Lo que más tardó no fue el código. La función tenía que llegar desde la nube a un servidor interno de cobro, y eso pidió abrir el camino correcto en cada ambiente, con sus reglas. Fueron semanas de coordinación.
+- **Lista para otro producto**: La llave de cada registro incluye el producto, y no solo a la persona. Sumar una calificación nueva no pedía otra tabla ni otra API, solo registros nuevos.
+- **Solo se cobra lo que toca**: Si quien pregunta no está dado de alta como cliente, la consulta no se factura. Así una revisión automática del sistema no genera cobros.
 
 ## Herramientas
 AWS KMS · AWS Lambda · Amazon API Gateway · REST APIs
