@@ -52,3 +52,8 @@ test('si al rehacerla tampoco trae titular, sube la primera frase', () => {
   r.recibe(mala); assert.match(r.falta(), /titular/); r.borra(); r.recibe(mala); r.termina();
   assert.deepEqual(P.map(p => p.k), ['de', 'titular', 'parte', 'parte']); assert.equal(P[1].t, 'Prefiero hablar de lo que construí.'); assert.deepEqual(P[2].t, ['Las reglas van en código.']); assert.equal(P[3].h, 'Los permisos van en los datos');
 });
+test('analista: «en total» es la suma completa, no la de unos renglones', async () => {
+  const {cifrasMal} = await import('../lib/analista.js'), C = [{cols:['Área', 'Empleados'], filas:[['Marketing', 36], ['Recursos humanos', 34], ['Ingeniería', 34], ['Ventas', 32], ['Operaciones', 32], ['Finanzas', 32]], sql:''}];
+  assert.deepEqual(cifrasMal('**Hay 168 empleados en total**, repartidos en seis áreas.', C), ['168']); assert.deepEqual(cifrasMal('En total son 168 empleados.', C), ['168']); assert.deepEqual(cifrasMal('There are 168 people in total.', C), ['168']);
+  assert.deepEqual(cifrasMal('**Hay 200 empleados en total**, en seis áreas. En total son 200 empleados.', C), []); assert.deepEqual(cifrasMal('Las tres primeras áreas suman 104 empleados en total. Marketing tiene 36.', C), []);
+});
