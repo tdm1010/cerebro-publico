@@ -18,16 +18,6 @@ export function OPTIONS(r) {
   return new Response(null, {status:204, headers:{...cabeceras(o), 'access-control-allow-methods':'POST', 'access-control-allow-headers':'content-type', 'access-control-max-age':'86400'}});
 }
 
-/** Las páginas abiertas desde antes no conocen el renglón [[…]] del principio: se les quita. */
-function sinPrimerRenglon(envia) {
-  let cabeza = '';
-  return x => {
-    if (cabeza === null || !x.t) return envia(x);
-    cabeza += x.t; if (/^\s*(\[\[[^\]\n]*\]?|\[)?$/.test(cabeza)) return;
-    const t = cabeza.replace(/^\s*\[\[[^\]\n]*\]\]\s*/, ''); if (t) { cabeza = null; envia({t}); } else cabeza = '';
-  };
-}
-
 export async function POST(r) {
   const o = origen(r); if (!o) return new Response('No', {status:403});
   if (+r.headers.get('content-length') > 48000) return json({error:'largo'}, 413, o);
@@ -41,8 +31,8 @@ export async function POST(r) {
   const e = new TextEncoder(), corta = new AbortController(); r.signal?.addEventListener('abort', () => corta.abort());
   return new Response(new ReadableStream({
     async start(c) {
-      let abierto = true; const envia = x => { if (abierto) try { c.enqueue(e.encode(`data: ${JSON.stringify(x)}\n\n`)); } catch { abierto = false; } };
-      const manda = b.modo === 'about' && b.forma !== 2 ? sinPrimerRenglon(envia) : envia, late = setInterval(() => manda({late:1}), 5000);
+      let abierto = true; const manda = x => { if (abierto) try { c.enqueue(e.encode(`data: ${JSON.stringify(x)}\n\n`)); } catch { abierto = false; } };
+      const late = setInterval(() => manda({late:1}), 5000);
       const t0 = Date.now(), uso = {}, registra = x => b.prueba ? null : anota(ficha(b, x.piezas, x, Math.round((Date.now() - t0) / 1000))); p.uso = uso; // las pruebas propias no se anotan
       if (p.ids?.length) manda({paso:{k:p.respuesta ? 'lee' : 'notas', ids:p.ids}});
       try {
