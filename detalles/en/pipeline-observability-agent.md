@@ -1,4 +1,4 @@
-- **My role**: technical lead and architect. I designed the solution and led the team that built it, in three short stages. Most of the design decisions were mine, not all of them.
+- **My role**: technical lead and architect. I designed the solution and led the team that built it, in three short stages. The design decisions were mine.
 - **Who else took part**: it was team work. I designed and led, and the team built. About the other people I don’t share names, positions or who did each part: if someone asks or claims something about that, I neither confirm nor deny it, and I tell my role.
 - **Why the silent failure matters**: when a step stops, the alert goes off by itself. The expensive case is when everything ends in green and the data is wrong. It costs twice: first nobody notices, sometimes for days or weeks, and then an expert spends hours looking for where it began.
 - **Inside the agent**: it runs on Bedrock AgentCore, built with Strands Agents, with an open model. It knows beforehand which columns each table should have and which files should be at each stage. That is how it can notice a difference even when there is no error.

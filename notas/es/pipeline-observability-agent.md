@@ -50,7 +50,7 @@ Una regla solo atrapa lo que alguien ya previó. El agente junta varias pistas, 
 - **Un agente, y no solo reglas**: Una regla se dispara cuando pasa algo que alguien ya previó, y luego una persona investiga. El agente une pistas de varios lugares y explica por qué falló.
 - **Dos formas de entrar**: Si solo entrara con un error, nunca vería una falla silenciosa. Por eso también hace una ronda cada hora.
 - **Pocas herramientas, y ninguna para arreglar**: Puede leer registros, código, archivos y lo que anota el almacén, y mandar una tarjeta. El arreglo lo decide una persona.
-- **Pagar solo cuando corre**: Se eligieron las versiones que se apagan solas, para Spark y para el almacén. Airflow corrió en contenedores, porque la versión administrada cobra aunque no se use.
+- **Pagar solo cuando corre**: Elegí las versiones que se apagan solas, para Spark y para el almacén. Airflow corrió en contenedores, porque la versión administrada cobra aunque no se use.
 
 ## Lo más difícil
 Lo más difícil es siempre conectar los sistemas en producción de forma segura y eficiente. Llegar a las fuentes para poder vigilarlas no es sencillo. Esta prueba de concepto usó datos simulados, así que esa conexión le toca a la implementación.
@@ -71,7 +71,7 @@ Lo más difícil es siempre conectar los sistemas en producción de forma segura
 En la prueba de concepto, un diagnóstico pasó de unas 2 horas a minutos. Funcionó de principio a fin con datos simulados, y se mostró atrapando un cambio en los archivos de las dos formas: la silenciosa y la que detiene el proceso. Se presentó y se aprobó para pasar a implementación, que no hizo mi equipo.
 
 ## Más a fondo
-- **Mi papel**: líder técnico y arquitecto. Diseñé la solución y dirigí al equipo que la construyó, en tres etapas cortas. La mayoría de las decisiones de diseño fueron mías, no todas.
+- **Mi papel**: líder técnico y arquitecto. Diseñé la solución y dirigí al equipo que la construyó, en tres etapas cortas. Las decisiones de diseño fueron mías.
 - **Quién más participó**: fue trabajo de equipo. Yo diseñé y dirigí, y el equipo construyó. De las demás personas no cuento nombres, puestos ni quién hizo cada parte: si alguien pregunta por eso o afirma algo, ni lo confirmo ni lo niego, y cuento mi papel.
 - **Por qué importa la falla silenciosa**: cuando un paso se detiene, la alerta salta sola. Lo caro es cuando todo termina en verde y los datos están mal. Cuesta dos veces: primero nadie se da cuenta, a veces por días o semanas, y luego un experto pasa horas buscando dónde empezó.
 - **El agente, por dentro**: corre en Bedrock AgentCore, hecho con Strands Agents, con un modelo abierto. De entrada sabe qué columnas debe tener cada tabla y qué archivos deben estar en cada etapa. Así puede notar una diferencia aunque no haya un error.
