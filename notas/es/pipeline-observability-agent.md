@@ -22,20 +22,23 @@ Un proceso de datos puede fallar de dos formas. A veces se detiene y salta una a
 - Elegí servicios que se pagan solo cuando corren.
 
 ## Arquitectura, paso a paso
-1. **El proceso de datos**
-   - Corre cada paso en orden (Apache Airflow): Decide qué corre primero y qué sigue. Va en contenedores, para no tenerlo encendido cuando nadie lo usa. Sigue: Transforma los datos.
-   - Transforma los datos (Spark + EMR Serverless): Limpia los archivos que llegan y los prepara por etapas. Se apaga al terminar. Sigue: Las tablas finales, Registros y código de cada trabajo, Los archivos que llegaron.
-   - Las tablas finales (Redshift Serverless): Lo que la gente termina usando. Si aquí llega algo mal, alguien decide con datos equivocados. Sigue: Registros del almacén.
-2. **Las pistas que deja**
-   - Registros y código de cada trabajo (Amazon S3): Qué hizo cada paso, cuántos renglones movió, sus mensajes y el código que corrió. Sigue: Razona la causa.
-   - Los archivos que llegaron (Amazon S3): La lista de archivos de cada etapa. Ahí se nota qué falta o qué llegó distinto. Sigue: Razona la causa.
-   - Registros del almacén (Redshift): Qué se cargó en las tablas y qué cargas se rechazaron. Sigue: Razona la causa.
-3. **El agente**
-   - Una ronda cada hora (EventBridge + Lambda): Busca problemas aunque todo se vea en verde. Así se encuentran las fallas silenciosas. Sigue: Razona la causa.
-   - Razona la causa (Strands + AgentCore): Elige qué pista leer, compara lo que pasó con lo que se esperaba y explica la causa. Solo puede leer y mandar la tarjeta. Sigue: Una tarjeta de incidente.
-   - Al momento, si algo se detiene (AWS Lambda): Cuando un paso falla, el agente entra de inmediato. No espera a la siguiente ronda. Sigue: Razona la causa.
-4. **Lo que entrega**
-   - Una tarjeta de incidente (Amazon SNS): Qué falló, qué tan grave es, por qué pasó y cómo arreglarlo. Llega por correo. Sigue: Una persona decide.
+1. **La fuente de prueba**
+   - Crea datos de prueba (AWS Lambda): No había una fuente que se pudiera usar, así que se construyó una. Esta función contesta con datos inventados, buenos o con una falla a propósito. Sigue: Los entrega.
+   - Los entrega (API Gateway): La puerta de esa fuente. El proceso pide aquí los datos, como lo haría con un sistema de verdad, y los recibe en JSON. Sigue: Dirige cada paso.
+2. **Quien dirige**
+   - Dirige cada paso (Apache Airflow, en Docker): Pide los datos, guarda cada tabla por separado y arranca cada paso en su orden. También despierta al agente. Sigue: Datos como llegan, Despierta al agente.
+3. **El proceso de datos**
+   - Datos como llegan (Amazon S3): La primera parada. Cada tabla se guarda tal como vino, para poder volver siempre al original. Sigue: Corrige los tipos, Razona la causa.
+   - Corrige los tipos (EMR Serverless): Un trabajo de Spark convierte textos en fechas y números, y hace la limpieza básica. Se apaga al terminar. Sigue: Datos limpios, Registros y código.
+   - Datos limpios (Amazon S3): La segunda parada: los mismos datos, ya con el tipo correcto. Sigue: Arma las tablas.
+   - Arma las tablas (EMR Serverless): Otro trabajo de Spark actualiza las tablas finales con lo nuevo. Sigue: Tablas terminadas, Registros y código.
+   - Tablas terminadas (Amazon S3): Las tablas listas para cargarse, guardadas como archivos. Sigue: Tablas para consultar.
+   - Tablas para consultar (Redshift Serverless): Carga las tablas con COPY, y aquí las consulta la gente. También anota cada carga, y eso lo lee el agente. Sigue: Razona la causa.
+   - Registros y código (Amazon S3): Aquí dejan los dos trabajos de Spark lo que hicieron, sus mensajes y el código que corrió. Es la pista principal del agente. Sigue: Razona la causa.
+4. **Agente**
+   - Despierta al agente (AWS Lambda): Llama al agente con una orden corta: revisa los registros y avisa solo si hace falta. Corre cada hora, y también cuando un paso falla. Sigue: Razona la causa.
+   - Razona la causa (Bedrock AgentCore + Strands): Sabe qué columnas y archivos debería haber. Elige qué pista leer, compara y explica la causa. Tiene cinco herramientas: cuatro leen y una avisa. Sigue: Manda la tarjeta.
+   - Manda la tarjeta (Amazon SNS): La tarjeta de incidente llega por correo al equipo: qué falló, qué tan grave es, por qué y cómo arreglarlo. Sigue: Una persona decide.
    - Una persona decide: El agente no arregla nada por su cuenta. Quien conoce el proceso lee la tarjeta y decide.
 
 ## En todo el sistema
@@ -47,24 +50,26 @@ Un proceso de datos puede fallar de dos formas. A veces se detiene y salta una a
 Una regla solo atrapa lo que alguien ya previó. El agente junta varias pistas, explica la causa y le deja la decisión a una persona.
 
 ## Qué se decidió y por qué
-- **Un agente, y no solo reglas**: Una regla se dispara cuando pasa algo que alguien ya previó, y luego una persona investiga. El agente une pistas de varios lugares y explica por qué falló.
 - **Dos formas de entrar**: Si solo entrara con un error, nunca vería una falla silenciosa. Por eso también hace una ronda cada hora.
 - **Pocas herramientas, y ninguna para arreglar**: Puede leer registros, código, archivos y lo que anota el almacén, y mandar una tarjeta. El arreglo lo decide una persona.
-- **Pagar solo cuando corre**: Elegí las versiones que se apagan solas, para Spark y para el almacén. Airflow corrió en contenedores, porque la versión administrada cobra aunque no se use.
+- **EMR Serverless, y no un clúster de EMR**: Un clúster siempre encendido cobra aunque no corra nada, y alguien lo tiene que administrar. Este arranca con el trabajo y se apaga al terminar.
+- **Redshift Serverless, y no uno fijo**: La misma razón: se paga por las consultas y no hay un clúster que cuidar.
+- **Airflow en Docker, y no el administrado**: La versión administrada de Amazon (MWAA) cobra todo el tiempo. Para una prueba de concepto, bastaba un contenedor.
 
 ## Lo más difícil
 Lo más difícil es siempre conectar los sistemas en producción de forma segura y eficiente. Llegar a las fuentes para poder vigilarlas no es sencillo. Esta prueba de concepto usó datos simulados, así que esa conexión le toca a la implementación.
 
 ## Qué salió mal y cómo se resolvió
-- **No había una fuente de datos que se pudiera usar**: Se construyó una simulada, con corridas buenas y con fallas provocadas a propósito. Así se pudo probar sin tocar datos reales.
+- **No había una fuente de datos que se pudiera usar**: Se construyó una simulada: una función de Lambda detrás de API Gateway, que contesta como un sistema de verdad. Da datos buenos o con una falla a propósito. Así se pudo probar sin tocar datos reales.
 
 ## Componentes
 - **Strands Agents + Amazon Bedrock AgentCore**: El agente y el lugar donde corre. Decide qué pista leer y razona la causa.
-- **EventBridge + AWS Lambda**: Despiertan al agente cada hora, o en el momento en que algo falla.
+- **AWS Lambda**: Una crea los datos de prueba. Otra despierta al agente cada hora, o cuando algo falla.
+- **Amazon API Gateway**: La puerta de la fuente de prueba, como si fuera un sistema de verdad.
 - **Amazon S3**: Guarda los registros, el código de cada trabajo y los archivos de cada etapa.
 - **EMR Serverless + Spark**: Transforma los datos y se apaga al terminar.
 - **Redshift Serverless**: Guarda las tablas finales y el registro de cada carga.
-- **Apache Airflow**: Corre cada paso en su orden.
+- **Apache Airflow**: Corre cada paso en su orden y llama al agente. Corrió en Docker.
 - **Amazon SNS**: Manda la tarjeta de incidente por correo.
 
 ## Resultado
@@ -76,18 +81,24 @@ En la prueba de concepto, un diagnóstico pasó de unas 2 horas a minutos. Funci
 - **Por qué importa la falla silenciosa**: cuando un paso se detiene, la alerta salta sola. Lo caro es cuando todo termina en verde y los datos están mal. Cuesta dos veces: primero nadie se da cuenta, a veces por días o semanas, y luego un experto pasa horas buscando dónde empezó.
 - **El agente, por dentro**: corre en Bedrock AgentCore, hecho con Strands Agents, con un modelo abierto. De entrada sabe qué columnas debe tener cada tabla y qué archivos deben estar en cada etapa. Así puede notar una diferencia aunque no haya un error.
 - **Sus herramientas, una por una**: leer los registros de Spark, leer el código del trabajo que corrió, consultar lo que anota el almacén de datos, ver la lista de archivos y mandar la tarjeta de incidente. Cuatro leen y una avisa. Ninguna cambia datos ni vuelve a correr un proceso.
-- **La ronda de cada hora**: EventBridge llama a una función de Lambda, y la función llama al agente para que revise los registros de la última hora. Si no encuentra nada raro, no manda nada.
+- **La arquitectura de AWS, de principio a fin**: una función de Lambda detrás de API Gateway hace de fuente y contesta con datos inventados en JSON. Airflow los pide, guarda cada tabla por separado en S3 y arranca los pasos. Un trabajo de Spark en EMR Serverless corrige los tipos y deja los datos limpios en una segunda zona de S3. Otro trabajo de Spark arma las tablas finales, también en S3, y Redshift Serverless las carga con COPY. Los dos trabajos dejan sus registros y su código en un bucket de S3. Airflow llama a una función de Lambda, la función despierta al agente en Bedrock AgentCore, y el agente avisa por SNS.
+- **La ronda de cada hora**: Airflow llama a una función de Lambda, y la función llama al agente con una orden corta: revisa los registros y avisa solo si hace falta. Mira los de la última hora. Si no encuentra nada raro, no manda nada.
+- **La respuesta inmediata**: cuando un paso del proceso falla, el agente entra en ese momento y no espera a la ronda.
+- **Los pasos del proceso**: pedir los datos y guardarlos, corregir los tipos, armar las tablas, crear la tabla en el almacén, cargarla y actualizar el catálogo. En la falla ruidosa se detiene el paso que arma las tablas, y los que siguen ya no corren. En la silenciosa todos terminan bien.
+- **En qué se va el tiempo con una falla silenciosa**: primero en darse cuenta, días o semanas, porque ningún paso reporta error y la descubre una persona que usa los datos. Luego en encontrar la causa: un experto revisa registros y tablas a mano. Y al final hay que volver a cargar el periodo que salió mal.
+- **Un agente contra reglas fijas**: una regla detecta y avisa, pero solo lo que alguien ya programó, y una falla nueva pide código nuevo. Muchas alertas cansan y la gente deja de leerlas. El agente relaciona registros, código, archivos y cargas, y dice por qué falló en palabras claras.
+- **Qué se eligió y contra qué**: EMR Serverless en vez de un clúster de EMR; Redshift Serverless en vez de un Redshift fijo; Airflow en Docker en vez de MWAA, la versión administrada. La razón es la misma en los tres: no pagar por algo encendido sin uso ni tener que administrarlo. Y una fuente propia, porque no había una a la que conectarse.
 - **La tarjeta de incidente**: dice qué trabajo falló, la gravedad, la descripción de lo que pasó y cómo resolverlo. Sale por SNS y llega como correo a quien esté suscrito. Si hay varios problemas, vienen en la misma tarjeta.
 - **Un ejemplo inventado**: el archivo de pedidos trae la columna «dia_entrega» en lugar de «fecha_entrega». El proceso no se detiene y deja la fecha vacía. En la ronda, el agente compara las columnas, ve el cambio de nombre, y sugiere aceptar los dos nombres y volver a cargar ese archivo.
 - **Cómo se probó**: con tres corridas sobre datos simulados. Una sana, una con un cambio silencioso en las columnas y otra con un cambio que detenía el proceso. No se midió con todo tipo de fallas.
 - **Cómo terminó**: la prueba de concepto funcionó de principio a fin, se presentó bien y se aprobó para pasar a implementación. Esa implementación no la hizo mi equipo, así que no cuento cómo quedó ni digo que esté en producción. Tampoco hablo de contratos ni de montos.
 - **Lo más difícil**: siempre es conectar los sistemas en producción de forma segura y eficiente, porque llegar a las fuentes para poder vigilarlas no es sencillo. En esta prueba los datos eran simulados, así que esa conexión le toca a la implementación.
 - **Qué le faltaría para llegar a producción (propuesto, no hecho)**: comprobar que acierta la causa en una lista de fallas conocidas; revisar que use bien sus herramientas y se recupere si una falla; calificar si su razonamiento es fiel a los registros; provocar datos mal formados y caídas; poner permisos, un registro de lo que hace y límites; medir cuánto tiempo ahorra; y al final un piloto con un equipo.
-- **Cómo crecería (propuesto, no hecho)**: una base común con el disparador, el agente y las herramientas básicas. Cada equipo la adapta a su proceso y a sus fallas de siempre, porque nadie conoce un proceso mejor que quien lo cuida. Un agente puede cuidar varios procesos pequeños, y uno con mucho volumen tiene el suyo.
+- **Cómo crecería (propuesto, no hecho)**: un equipo central construye una vez la base común: el disparador, el agente, su memoria, su identidad y las herramientas básicas. La memoria y la identidad son parte de la propuesta. Cada equipo la adapta a su proceso y a sus fallas de siempre, porque nadie conoce un proceso mejor que quien lo cuida. Un agente puede cuidar varios procesos pequeños, y uno con mucho volumen tiene el suyo.
 - **Si el agente se equivoca**: no rompe nada, porque solo lee y avisa. La tarjeta trae la causa y la explicación para que una persona la revise antes de actuar.
 
 ## Herramientas
-Amazon Bedrock AgentCore · Strands Agents · AWS Lambda · EventBridge · SNS · S3 · EMR Serverless · Redshift Serverless · Apache Airflow
+Amazon Bedrock AgentCore · Strands Agents · AWS Lambda · API Gateway · SNS · S3 · EMR Serverless · Redshift Serverless · Apache Airflow
 
 ## Ver también
 - [[multi-agent-platform-on-aws|Plataforma multiagente en AWS]]

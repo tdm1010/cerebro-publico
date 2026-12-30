@@ -18,4 +18,4 @@ I work with: AWS, Microsoft Azure, Azure Data Factory, Google Cloud, Google BigQ
 - **AWS Lambda**: [[pipeline-observability-agent|Pipeline Observability Agent]], [[real-time-credit-scoring|Real-Time Credit Scoring]], [[encrypted-credit-scoring-api|Encrypted Credit Scoring API]], [[multi-account-aws-landing-zone|Multi-Account AWS Landing Zone]], [[lost-order-alerts|Lost Order Alerts]]
 - **CI/CD**: [[ci-cd-for-databricks|CI/CD for Databricks]]
 - **GitHub Actions**: [[low-cost-cloud-base-for-a-store-site|Low-Cost Cloud Base for a Store Site]]
-- **Docker**: [[daily-cloud-cost-agent|Daily Cloud Cost Agent]], [[audio-transcription-on-gpu|Audio Transcription on GPU]]
+- **Docker**: [[pipeline-observability-agent|Pipeline Observability Agent]], [[daily-cloud-cost-agent|Daily Cloud Cost Agent]], [[audio-transcription-on-gpu|Audio Transcription on GPU]]

@@ -18,4 +18,4 @@ Trabajo con: AWS, Microsoft Azure, Azure Data Factory, Google Cloud, Google BigQ
 - **AWS Lambda**: [[pipeline-observability-agent|Agente de observabilidad de pipelines]], [[real-time-credit-scoring|Scoring de crédito en tiempo real]], [[encrypted-credit-scoring-api|API de scoring con datos cifrados]], [[multi-account-aws-landing-zone|Landing zone multicuenta en AWS]], [[lost-order-alerts|Avisos de pedidos perdidos]]
 - **CI/CD**: [[ci-cd-for-databricks|CI/CD para Databricks]]
 - **GitHub Actions**: [[low-cost-cloud-base-for-a-store-site|Base de nube de bajo costo para una tienda]]
-- **Docker**: [[daily-cloud-cost-agent|Agente de costos diarios de la nube]], [[audio-transcription-on-gpu|Transcripción de audio en GPU]]
+- **Docker**: [[pipeline-observability-agent|Agente de observabilidad de pipelines]], [[daily-cloud-cost-agent|Agente de costos diarios de la nube]], [[audio-transcription-on-gpu|Transcripción de audio en GPU]]
