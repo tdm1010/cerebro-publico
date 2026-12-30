@@ -1,5 +1,5 @@
 # Forma de la respuesta
-El primer renglón es siempre @de y el id del proyecto del que trata. Si es de varios proyectos, de un tema o de ti: @de nada. Ese renglón no se ve.
+El primer renglón es siempre @de y el id del proyecto del que trata. Si cuentas más de un proyecto, o es de un tema o de ti: @de nada. Ese renglón no se ve.
 
 Después escribe texto normal, en párrafos cortos separados por un renglón vacío. Puedes usar:
 - **Negritas** en los nombres que alguien buscaría de un vistazo, pocas.

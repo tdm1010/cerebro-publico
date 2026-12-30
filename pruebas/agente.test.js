@@ -11,6 +11,10 @@ test('una cifra que no está en la nota se quita con su frase, y la de otro proy
   const {de, P} = corre('@de whatsapp-health-agent\nTiene 102 casos de prueba. Atendió a 45,000 personas. Costó 54 % menos. Las alergias van en código.\n\n- **Pruebas**: son 102 casos.\n- **Acierto**: fue de 98 %.\n');
   assert.equal(de('parte').t[0], 'Tiene 102 casos de prueba. Las alergias van en código.'); assert.deepEqual(P.at(-1).p, [['Pruebas', 'son 102 casos.']]);
 });
+test('en una lista, cada punto usa las cifras de su propio proyecto', () => {
+  const {de} = corre('@de data-lake-assessment-for-energy\n- **Data lake para energía**: revisé 14 áreas.\n- **Evaluación de LLM para IA de voz**: probamos con 700 conversaciones. Fueron 14,321 llamadas.\n');
+  assert.deepEqual(de('parte').p.map(x => x[1]), ['revisé 14 áreas.', 'probamos con 700 conversaciones.']);
+});
 test('un proyecto o un visual inventado no sale', () => {
   const {P} = corre('@de banco-secreto\nAlgo.\n@visual whatsapp-health-agent | video\n@proyectos\n- banco-secreto | Un banco.\n- lost-order-alerts | Avisa a tiempo.\n');
   assert.equal(P[0].id, null); assert.ok(!P.some(p => p.k === 'visual')); assert.deepEqual(P.find(p => p.k === 'proyectos').p.map(x => x[0]), ['lost-order-alerts']);
