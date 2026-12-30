@@ -82,6 +82,6 @@ test('analista: lo que le contesta al revisor no llega a la persona, y siempre h
 test('cada tema trae proyectos que existen, y las listas salen completas en los dos idiomas', () => {
   const V = JSON.parse(readFileSync(new URL('../indice/visuales.json', import.meta.url), 'utf8')); for (const t of JSON.parse(readFileSync(new URL('../agentes/portafolio/temas.json', import.meta.url), 'utf8'))) for (const id of t.proyectos) assert.ok(V[id], id);
   assert.equal(tema('¿qué tipos de agentes ha hecho tomas?', 1).proyectos.length, 15); assert.equal(tema('what kinds of AI agents has he built?', 0).proyectos.length, 15); assert.equal(tema('hablame de assessments, que ha hecho tomas?', 1).proyectos.length, 3);
-  assert.deepEqual(tema('¿qué agentes ha hecho en salud?', 1).proyectos.sort(), ['children-s-health-assistant', 'pipeline-observability-agent', 'whatsapp-health-agent']); assert.ok(tema('¿qué ha hecho con databricks?', 1).proyectos.length > 6);
+  assert.deepEqual(tema('¿qué agentes ha hecho en salud?', 1).proyectos.sort(), ['children-s-health-assistant', 'pipeline-observability-agent', 'whatsapp-health-agent']); const D = tema('¿qué ha hecho con databricks?', 1).proyectos; assert.ok(D.length > 6 && !D.includes('low-cost-cloud-base-for-a-store-site'), D.join());
   for (const q of ['¿cómo funciona el agente de salud?', 'hola', '¿dónde vive?', 'háblame del agente de WhatsApp']) assert.equal(tema(q, 1), null, q);
 });
