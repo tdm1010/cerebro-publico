@@ -135,7 +135,7 @@ Las instrucciones del agente están en [`agentes/portafolio`](../agentes/portafo
 
 El revisor es código, no otra IA. No cuesta y no se le puede convencer.
 
-<!-- diagrama: lib/verifica.js, lib/contrato.js | a9b84efc39 -->
+<!-- diagrama: lib/verifica.js, lib/contrato.js | ae98dae121 -->
 ```mermaid
 flowchart TB
   accTitle: Qué se revisa antes de que salga
@@ -144,7 +144,7 @@ flowchart TB
   existe -->|"no"| fuera["Se quita"]
   existe -->|"sí"| cifra{"¿Cada cifra está en las notas?"}
   cifra -->|"no"| frase["Se quita esa frase o ese renglón"]
-  cifra -->|"sí"| prod{"¿Dice «en producción»? ¿Su nota lo dice?"}
+  cifra -->|"sí"| prod{"¿Dice qué está en producción? ¿Su nota lo dice?"}
   prod -->|"no lo dice"| frase
   prod -->|"va bien"| privado{"¿Trae correos, teléfonos o enlaces?"}
   privado -->|"sí"| frase
@@ -152,6 +152,8 @@ flowchart TB
   frase --> forma
   forma --> sale["Sale a la página"]
 ```
+
+Tampoco pasa una cuenta de cuántos proyectos están en uso, porque ninguna nota la trae.
 
 En una lista, las cifras de cada renglón se comparan con la nota de **su** proyecto. Así no se le pega a uno el resultado de otro.
 

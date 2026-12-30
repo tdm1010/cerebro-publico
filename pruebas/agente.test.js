@@ -26,6 +26,8 @@ test('si preguntan cómo funciona un proyecto, sale su arquitectura aunque la IA
 });
 test('«en producción» solo se dice de lo que sí llegó', () => {
   assert.equal(corre('@de pipeline-observability-agent\nHoy está en producción. Una persona decide.\n').de('parte').t[0], 'Una persona decide.');
+  for (const f of ['Solo uno está en producción; los demás van de piloto a prueba.', 'Solo uno está en producción.', 'Only one is in production.', 'La mayoría está en uso.']) assert.equal(corre(`@de nada\nEstos se comparan bien. ${f}\n`).de('parte').t[0], 'Estos se comparan bien.', f);
+  assert.match(corre('@de nada\nLa plataforma multiagente está en producción.\n').de('parte').t[0], /producción/);
   assert.match(corre('@de multi-agent-platform-on-aws\nEstá en producción.\n').de('parte').t[0], /producción/);
 });
 test('no salen contactos, enlaces, código ni frases sobre sus notas', () => {
