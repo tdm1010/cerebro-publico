@@ -3,6 +3,25 @@
   "framework": null,
   "buildCommand": "npm run vercel-build",
   "outputDirectory": "publico",
-  "functions": { "api/chat.js": { "maxDuration": 60, "includeFiles": "{lib,datos,indice,salud}/**" }, "api/estado.js": { "maxDuration": 15, "includeFiles": "{lib,datos}/**" } },
-  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 60,
+      "includeFiles": "{lib,datos,indice,salud,agente}/**"
+    },
+    "api/estado.js": {
+      "maxDuration": 15,
+      "includeFiles": "{lib,datos}/**"
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
 }
