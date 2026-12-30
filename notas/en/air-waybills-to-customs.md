@@ -12,6 +12,14 @@ origen: pagina
 ## What it is
 In an air cargo company, a team typed the data of each waybill by hand, racing against the clock. I designed a system that reads the PDFs, checks them and prepares the file for customs. It is a design: it wasn’t built. Dates: 2026.
 
+## Project facts
+- **Market**: Air cargo
+- **Company**: An air cargo company that prepares customs files for each flight
+- **Stage**: Design and proposal, not built
+- **My role**: I defined the scope, the architecture, the plan and the costs
+- **Size**: Thousands of waybills a month, with 13 to 17 fields typed by hand on each one
+- **Who it helps**: Any team that retypes data from PDFs with many layouts into an official form
+
 ## The challenge
 Each airline uses a different format, and a mistake means corrections or fines.
 
@@ -48,14 +56,47 @@ Empty is better than guessed: at customs, a made-up figure costs more than a mis
 - **Empty rather than guessed**: At customs, a made-up figure costs more than a missing one.
 - **No new screen**: The team already works with email and Excel.
 
-## What went wrong and how it was solved
+## What could fail and how the design handles it
 - **The volume was misunderstood**: When we clarified it, the estimated cost doubled. Now I ask for volumes in writing.
 
 ## Result
 It reached a proposal. When reviewing the fields we saw that not all of them come in the document, and that is why the initial stage exists.
 
+## Numbers
+- **13–17** fields per waybill
+- **7** fields that were clear in the samples
+- **10–15 min** per flight: the goal, against about an hour by hand
+- **62** tasks in the work plan
+
 ## What I learned
 Ask for a sample of the documents before drawing anything.
+
+## Which fields can really be read
+| Data | Clear in the samples? | What it needs |
+|---|---|---|
+| Waybill number and type | Yes | Tell the main one from its parts |
+| Weight and pieces | Yes | Add up the parts and compare |
+| Origin and destination | Yes | Check against airport codes |
+| Description of the goods | Yes | Copy it as written |
+| Consignee, agent and date | Not always | More samples from each layout |
+| Tariff code and declared value | Not always | Rules or a catalog, not just reading |
+
+## The short trial against the full project
+| What changes | Short trial | Full project |
+|---|---|---|
+| Time | 3 weeks | 8 weeks |
+| Documents | 30 to 50 real waybills, one batch | 50 or more, plus load tests |
+| Fields | The 7 clear ones | All 13 to 17 |
+| What gets built | 4 scripts | The whole flow, from email to Excel |
+| What it leaves | A report to decide: go, adjust or stop | A system the team can use |
+
+## In more detail
+- **One flight, step by step**: The PDFs for a flight arrive by email. Each one is read on its own and matched to its main waybill. When the last one comes in, the system waits five minutes for latecomers, compares weights and pieces, and returns one Excel file. Doubtful cells carry a comment for the person who checks.
+- **Why the size of the flight matters**: A typical flight took about an hour of typing. One with more than 200 waybills could take several hours. Reading documents in parallel changes that, because a big flight stops being a long line. The goal was 10 to 15 minutes per flight. It was never measured.
+- **How the reading would be graded**: Ten waybills would be checked by hand and used as the truth. Each field would get its own grade, because a good average can hide a bad weight. Above 85 %, the field was ready. Between 60 and 85 %, it needed another round. Below that, it wasn’t viable yet.
+- **Finding out who made the mistake**: Every error would be sorted by its origin: the text reader missed it, the AI misunderstood it, or the format we asked for was wrong. Each cause has a different fix. Changing the prompt doesn’t help if the text never came out of the PDF.
+- **An honest limit of the trial**: Thirty to fifty documents are enough to spot a serious problem, not to promise a percentage. The design said so and asked for the margin of error next to each grade. In the full project, some documents were for tuning and others were kept aside for the final test.
+- **What was left for later**: There was no direct connection to the company’s systems or to the customs validator, no review screen and no reports on past flights. Files would come in by email and be deleted after 30 days. Connecting systems only made sense once the reading had proved itself.
 
 ## Tools
 Amazon Textract · Amazon Bedrock · AWS Step Functions · DynamoDB · AWS CDK
@@ -66,3 +107,4 @@ Amazon Textract · Amazon Bedrock · AWS Step Functions · DynamoDB · AWS CDK
 - [[rag-for-complex-documents|RAG for Complex Documents]]
 - [[children-s-health-assistant|Children’s Health Assistant]]
 - [[ai-search-review-for-education|AI Search Review for Education]]
+- [[tender-reader|Tender Reader]]

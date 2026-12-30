@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 En una farmacéutica, cada analista bajaba archivos de ventas y los transformaba a mano en Excel. Ayudé a construir el almacén donde las reglas viven en un solo lugar y el reporte llega listo. Lo hice en DataKnow.
 
+## Ficha
+- **Mercado**: Farmacéutica, ventas
+- **Empresa**: Una farmacéutica
+- **Hasta dónde llegó**: Construido
+- **Mi papel**: Mapeo, migración y reglas de los datos
+- **Tamaño**: Cientos de tablas en unas pocas; 4 tipos de usuario
+- **A quién le sirve**: Equipos de ventas donde cada quien tiene su Excel
+
 ## El reto
 Con las reglas en el Excel de cada quien, dos personas podían dar dos números distintos. Y armar cada reporte se llevaba buena parte del día.
 
@@ -50,6 +58,17 @@ Con las reglas en un solo lugar, dos personas que preguntan lo mismo reciben el 
 ## Resultado
 Los reportes dejaron de hacerse a mano y todos ven el mismo número.
 
+## El día de un analista, antes y después
+| Tarea | Antes | Después |
+|---|---|---|
+| Conseguir los datos | Bajar archivos uno por uno | Llegan a un solo lugar |
+| Aplicar las reglas | En el Excel de cada quien | En el almacén |
+| Detectar un archivo malo | Cuando el reporte salía mal | Antes de cargarlo |
+| Armar el reporte | Cada vez, a mano | Está listo en Power BI |
+
+## Más a fondo
+- **Por qué una fila entre archivos**: Varios archivos pueden llegar al mismo tiempo. La fila hace que esperen su turno y guarda qué falta. Si algo se detiene, sigue donde iba, sin que nadie tenga que acordarse.
+
 ## Herramientas
 Amazon Redshift · AWS Step Functions · AWS Lambda · Amazon SQS · Amazon S3 · SQL · Power BI
 
@@ -57,3 +76,5 @@ Amazon Redshift · AWS Step Functions · AWS Lambda · Amazon SQS · Amazon S3 �
 - [[finops-dashboards-on-aws|Tableros de FinOps en AWS]]
 - [[e-commerce-data-lake|Data lake de e-commerce]]
 - [[pharmacy-data-platform|Plataforma de datos para farmacias]]
+- [[ask-your-dashboard|Pregúntale a tu tablero]]
+- [[sales-counter-copilot|Copiloto del mostrador]]

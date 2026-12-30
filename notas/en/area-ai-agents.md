@@ -18,3 +18,5 @@ Projects in this area:
 - [[daily-cloud-cost-agent|Daily Cloud Cost Agent]]: The spending arrives by email every day
 - [[agent-for-soil-diagnosis|Agent for Soil Diagnosis]]: Technical documents and field data, in one answer
 - [[lost-order-alerts|Lost Order Alerts]]: A design: it warns before the customer calls
+- [[proposal-factory-with-ai-agents|Proposal Factory with AI Agents]]: Some agents write and others check
+- [[homeowners-assembly-assistant|Homeowners’ Assembly Assistant]]: A proposal: everyone asks at the same time

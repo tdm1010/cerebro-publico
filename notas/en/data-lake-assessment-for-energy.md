@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 An energy company wanted to know if its data lake design was right before investing more. I delivered the recommended design, a cost calculator and a 22-week plan. Dates: 2026.
 
+## Project facts
+- **Market**: Energy
+- **Company**: An energy company with a data lake under construction
+- **Stage**: Assessment delivered; building it wasn’t part of the job
+- **My role**: I was the lead architect of the assessment
+- **Size**: About 17 data sources, 11 business areas and 14 technical topics in 2 weeks
+- **Who it helps**: Any company about to invest in a data platform
+
 ## The challenge
 An energy company wanted to know if the design of its data lake was right before investing more in it.
 
@@ -71,15 +79,42 @@ In 2 weeks the company had the design, its cost and a 22-week plan to decide wit
 - **14** areas reviewed
 - **2** weeks
 - **3** cost scenarios
+- **~17** data sources, in 5 groups
+- **11** business areas with their own data
+- **68** tasks in the plan
+- **7** diagrams delivered
 
 ## What I learned
 When every decision cites its source, the gaps come to light.
+
+## 22 weeks in four parts
+| Part | Weeks | It ends when |
+|---|---|---|
+| Fix the essentials | 1 to 4 | Rules are up to date and each area has an owner |
+| The first 4 sources | 3 to 13 | They travel the whole path, with tests |
+| The other 12 sources | 10 to 22 | The 11 areas have their own tables |
+| Ongoing improvements | 10 to 22 | Storage, permissions and monitoring are adjusted |
+
+## Not everyone should see everything
+| Level | Examples | Who should see it |
+|---|---|---|
+| Restricted | Salaries, addresses and phone numbers | Only the area that owns them |
+| High | Profitability and detailed costs | The owner area and whoever it authorizes |
+| Medium | Sales totals | Areas that need them for analysis |
+| Low | Public data about the sector | Anyone with access to the lake |
 
 ## In more detail
 - **The history**: it is kept in the clean layer and not only in the raw one, because auditors need data that is already readable and has all its changes.
 - **One tool instead of three**: each transformation engine needs its own knowledge, tests and way of failing. With dbt, the rules live in one place.
 - **How I worked**: a log where every decision says where it comes from.
 - **What I would do differently**: cross-check all the documents before delivering, and review the team's workload before committing to weeks.
+- **How 14 topics were closed in 3 sessions**: Each session had its written questions and ended with a list: closed, partial or pending. After the third, 10 topics were closed and 4 partial. The partial ones weren’t hidden: they went into the document as recommendations, saying what information was missing to decide.
+- **Sources grouped by how they deliver**: Designing about 17 separate connections would have been endless. We grouped them by how they deliver data: ready-made connector, API, file server, database and public web pages. That leaves five designs, not seventeen, and a new source almost always fits into one of them.
+- **The tool that had a bad reputation**: The team had already tried copying changes from its database and removed it because it slowed things down. Talking it over, it pointed to the configuration, not the tool. Instead of discarding it, the plan starts by preparing the database and testing the copy with one table.
+- **Two ways of running the same thing**: Daily loads are short and frequent; the first load is long and happens once. The service that puts the steps in order charges differently for each case. I recommended the quick mode for the daily ones and the long mode for the first, and the calculator compares three combinations.
+- **The person who owns the data**: For the 11 areas I recommended an owner from the business, not from technology. That person defines what each figure means and who can see it. The data team makes sure it is carried out. Without that name, permissions end up being decided by whoever installs the tables.
+- **Counting the work before promising**: The plan has 68 tasks for three people. At 20 weeks they would have needed 110 percent of their time; at 22 it drops to 102. It is still tight and the document says so. If the team is smaller or shared with other projects, the weeks grow.
+- **What I didn’t get to see**: The review was done with what the team declared in the sessions and in its documents; I didn’t inspect the live system. That is why the document separates what was confirmed from what was assumed. It is a design to decide with, not a certification of what is installed.
 
 ## Tools
 AWS · Apache Iceberg · dbt · AWS Lake Formation
@@ -89,3 +124,5 @@ AWS · Apache Iceberg · dbt · AWS Lake Formation
 - [[ml-platform-for-virus-images|ML Platform for Virus Images]]
 - [[point-of-sale-that-works-offline|Point of Sale that Works Offline]]
 - [[orderly-platform-shutdown|Orderly Platform Shutdown]]
+- [[stock-referee|Stock Referee]]
+- [[every-channel-one-case|Every Channel, One Case]]

@@ -1,0 +1,1 @@
+- **Por qué una fila entre archivos**: Varios archivos pueden llegar al mismo tiempo. La fila hace que esperen su turno y guarda qué falta. Si algo se detiene, sigue donde iba, sin que nadie tenga que acordarse.

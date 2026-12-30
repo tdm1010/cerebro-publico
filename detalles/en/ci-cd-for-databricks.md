@@ -1,0 +1,3 @@
+- **The branch says what is installed**: Each environment is tied to a branch. To know what is in production you don’t have to go in and look: you read the branch, with who approved each change and when.
+- **What was still done by hand**: The first step, uploading the notebooks to development, was done from each person’s computer because the platform wasn’t connected to the repository yet. From there on, everything was automatic. Today I would start by connecting it.
+- **Why Jenkins**: It was the company’s official tool and it had already passed its audits. Bringing in another one, even if it was newer, meant certifying it from the beginning.

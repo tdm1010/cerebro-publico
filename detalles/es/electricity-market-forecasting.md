@@ -1,0 +1,2 @@
+- **Lo que ya se sabe no se pronostica**: Una parte de lo que una empresa va a deber ya está en sus estados de cuenta. El modelo la toma como dada y solo pronostica lo demás. Es más simple y deja menos lugar al error.
+- **El final era un aviso, no una gráfica**: Un pronóstico con el que nadie hace nada no sirve. Lo importante era avisarle a tiempo a la empresa que se acercaba a su límite, para que pudiera actuar.

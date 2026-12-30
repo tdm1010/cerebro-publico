@@ -2,7 +2,7 @@
 id: yo-faith
 tipo: sobre-mi
 titulo: La fe
-resumen: ¿Qué significa la fe para ti?
+resumen: ¿Qué significa la fe para él?
 claves: faith fe god dios church iglesia religion christian cristiano jesus
 origen: pagina
 ---

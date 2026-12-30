@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Una empresa de IA de voz quería gastar menos sin perder calidad. Probamos cinco modelos y corrimos los dos finalistas en 700 conversaciones reales. A cambio, el ganador detectó menos errores, y así lo reportamos. Fechas: 2026.
 
+## Ficha
+- **Mercado**: IA de voz
+- **Empresa**: Una empresa de IA de voz
+- **Hasta dónde llegó**: Prueba terminada y entregada
+- **Mi papel**: Diseñé la prueba y lideré al equipo
+- **Tamaño**: 700 conversaciones reales, calificadas con 11 criterios
+- **A quién le sirve**: Quien quiere un modelo de IA más barato sin adivinar qué se pierde
+
 ## El reto
 Una empresa de IA de voz quería gastar menos en el modelo que revisa las conversaciones de su asistente, sin perder calidad.
 
@@ -62,9 +70,31 @@ El ganador costó 54 % menos y tardó 7.8 segundos en lugar de 13.9. A cambio, d
 - **−54%** costo
 - **7.8 s** en lugar de 13.9
 - **700** conversaciones reales
+- **108 / 130** fallas reales que encontraron el ganador y el actual, de 263
+- **11** criterios por conversación, 5 de ellos críticos
+- **93–95%** de coincidencia entre etiquetas dobles
 
 ## Lo que aprendí
 Las pruebas chicas esconden diferencias grandes.
+
+## El modelo actual y el ganador
+| Medida | GPT-4o mini | Nova Lite |
+|---|---|---|
+| Fallas reales detectadas, de 263 | 130 | 108 |
+| Aciertos en los 11 criterios | 78 % | 87 % |
+| Aciertos en los 5 criterios críticos | 89 % | 88 % |
+| De 100 alarmas, cuántas eran ciertas | 48 | 42 |
+| Tiempo del 5 % más lento | 17.1 s o más | 11.2 s o más |
+| Respuestas con formato equivocado | Ninguna | Ninguna |
+
+## Cuánto cuesta cada modelo en comparación
+| Modelo | Costo por conversación | ¿Pasó a las 700? |
+|---|---|---|
+| GPT-4o mini, el actual | 1×, la referencia | Sí, para comparar |
+| Nova Micro | 0.25× | Sí |
+| Nova Lite | 0.46× | Sí |
+| Nova Pro | 5.8× | No, por costo |
+| Claude Sonnet 4.6 | 28× | No, por costo |
 
 ## Más a fondo
 - **Por qué dos rondas**: la primera, chica y barata, descarta. La segunda, grande, decide entre los que quedan. Con 40 conversaciones la diferencia de calidad no se veía; con 700, sí.
@@ -72,6 +102,12 @@ Las pruebas chicas esconden diferencias grandes.
 - **Qué se comparó**: costo, tiempo de respuesta, si respeta el formato y qué tan bien detecta los errores del asistente.
 - **El límite de la prueba**: las etiquetas de lo correcto las puso otra IA.
 - **Qué haría distinto**: que una persona revise esas etiquetas y tener los accesos y los datos antes de arrancar.
+- **Cómo engaña una muestra chica**: Con las primeras 40 conversaciones, los modelos baratos parecían iguales o mejores que el actual para encontrar fallas. Con 200, la probabilidad de que el ganador cumpliera el límite acordado era de 38 %. Con 700 bajó a 3 %. La diferencia ya estaba, pero en 40 conversaciones hay pocas fallas.
+- **La regla se acordó antes de medir**: Un modelo nuevo podía perder dos puntos como máximo en los criterios críticos. El ganador perdió 0.6 al reconocer lo que el asistente hizo bien, y ahí pasó. Al reconocer lo que hizo mal perdió 7.3 puntos y no pasó. El informe dice que la meta se cumplió a medias.
+- **Dónde estaba la diferencia**: No estaba repartida en todo. Casi toda venía de un criterio: si el asistente maneja bien las repeticiones. En los demás criterios críticos los tres modelos quedaron parecidos, y a todos se les escapaban muchas fallas. Por eso se recomendó escribir una definición más clara de qué es una repetición.
+- **Primero se revisó la copia**: Antes de comparar modelos, la copia calificó 40 conversaciones que el producto real ya había calificado. Procesó las 40, y en 36 la calificación quedó a menos de 10 puntos de 100. Sin esa revisión, una diferencia podía venir de la copia y no del modelo.
+- **Qué tanto confiar en las etiquetas**: Ochenta conversaciones se etiquetaron dos veces, por separado, y las etiquetas coincidieron entre 93 % y 95 % de las veces. Eso muestra que son consistentes, no que una persona estaría de acuerdo. La revisión humana no llegó a tiempo, y el informe lo pone como el límite principal.
+- **Qué se recomendó después**: No cambiar el modelo de inmediato. Primero, correr al ganador en paralelo con el actual, sin que los clientes lo noten, y comparar. También que una persona revise parte de las etiquetas, y medir aparte otros usos: un modelo que sirve para una tarea puede no servir para otra.
 
 ## Herramientas
 Amazon Bedrock

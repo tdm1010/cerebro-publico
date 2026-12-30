@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 Some failures stop a data process, and others leave everything green with wrong data. I designed and led the proof of concept of an AI agent that finds both, explains the cause and recommends the fix in minutes. I did it at EY.
 
+## Project facts
+- **Market**: Pharma, data operations
+- **Company**: A biopharmaceutical company, at EY
+- **Stage**: Proof of concept, approved to be implemented
+- **My role**: Technical lead and architect
+- **Size**: 3 runs tested, with simulated data
+- **Who it helps**: Teams that look after data processes every day
+
 ## The challenge
 A data process can fail in two ways. Sometimes it stops and an alert goes off. Other times everything shows green, but the data is wrong: days or weeks can go by before someone notices. After that, an expert spent about 2 hours going through logs to find the cause.
 
@@ -75,6 +83,15 @@ The hardest part is always connecting to production systems in a safe and effici
 ## Result
 In the proof of concept, a diagnosis went from about 2 hours to minutes. It worked end to end with simulated data, and it was shown catching a change in the files in both ways: the silent one and the one that stops the process. It was presented and approved to move to implementation. My part ended there: others were left in charge of implementing it.
 
+## Five tools, and none that changes data
+| Tool | What it is for |
+|---|---|
+| Read the Spark logs | See what each job did |
+| Read the job’s code | Understand what it was supposed to do |
+| Check the warehouse records | Know what was loaded |
+| See the list of files | Notice if one is missing |
+| Send the card | Tell a person |
+
 ## In more detail
 - **My role**: technical lead and architect. I designed the solution and led the team that built it, in three short stages. The design decisions were mine.
 - **Who else took part**: it was team work. I designed and led, and the team built. About the other people I don’t share names, positions or who did each part: if someone asks or claims something about that, I neither confirm nor deny it, and I tell my role.
@@ -110,3 +127,5 @@ Amazon Bedrock AgentCore · Strands Agents · AWS Lambda · API Gateway · SNS �
 - [[daily-cloud-cost-agent|Daily Cloud Cost Agent]]
 - [[agent-for-soil-diagnosis|Agent for Soil Diagnosis]]
 - [[lost-order-alerts|Lost Order Alerts]]
+- [[proposal-factory-with-ai-agents|Proposal Factory with AI Agents]]
+- [[homeowners-assembly-assistant|Homeowners’ Assembly Assistant]]

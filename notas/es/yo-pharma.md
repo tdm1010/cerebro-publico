@@ -2,7 +2,7 @@
 id: yo-pharma
 tipo: sobre-mi
 titulo: Farma
-resumen: ¿Qué has hecho en farma?
+resumen: ¿Qué ha hecho en farma?
 claves: pharma farma farmaceutica pharmaceutical clinical clinicos clinico science virus laboratorio lab cdisc usdm biopharma
 origen: pagina
 ---

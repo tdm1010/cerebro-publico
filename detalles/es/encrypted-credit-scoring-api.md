@@ -1,0 +1,4 @@
+- **No calificar también es una respuesta**: No a todos se les puede calificar: puede ser una empresa o alguien sin información. En lugar de un cero o un error, la API dice por qué. Así el otro sistema no confunde «no se sabe» con «es malo».
+- **Lo más pesado fue la red**: Lo que más tardó no fue el código. La función tenía que llegar desde la nube a un servidor interno de cobro, y eso pidió abrir el camino correcto en cada ambiente, con sus reglas. Fueron semanas de coordinación.
+- **Lista para otro producto**: La llave de cada registro incluye el producto, y no solo a la persona. Sumar una calificación nueva no pedía otra tabla ni otra API, solo registros nuevos.
+- **Solo se cobra lo que toca**: Si quien pregunta no está dado de alta como cliente, la consulta no se factura. Así una revisión automática del sistema no genera cobros.

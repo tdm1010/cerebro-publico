@@ -1,0 +1,1 @@
+- **Where my work in energy began**: It was my first job with market data. There I learned that a good report starts long before the report: with the data arriving on its own, on time and in one place.

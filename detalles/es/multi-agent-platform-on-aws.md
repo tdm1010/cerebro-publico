@@ -1,0 +1,2 @@
+- **Por qué varios agentes y no uno**: Un solo agente que sabe todo necesita instrucciones larguísimas, y cada regla nueva puede romper una anterior. Con especialistas, cada uno tiene pocas instrucciones y sus propias pruebas. Se mejora uno sin tocar a los demás.
+- **Por qué las cuentas van en código**: Un modelo puede escribir un número muy convincente y equivocado. Si la cuenta es código, se puede repetir, revisar y explicar paso a paso. La IA decide qué calcular, pero nunca escribe el resultado.

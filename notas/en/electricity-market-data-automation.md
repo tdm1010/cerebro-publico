@@ -12,6 +12,14 @@ origen: pagina
 ## What it is
 Mexico’s wholesale electricity market has its own information system. I built the bots that collect its data and looked after the databases. From there came the reports, the documents and the billing. I did it at Bravos Energía.
 
+## Project facts
+- **Market**: Energy, wholesale market
+- **Company**: Bravos Energía, for companies in the electricity market
+- **Stage**: In daily use at the time
+- **My role**: I built the bots and looked after the database
+- **Size**: Daily, weekly and monthly reports
+- **Who it helps**: Teams that download the same thing every morning
+
 ## The challenge
 The market publishes offers, prices and account statements every day. Downloading them by hand takes time and lends itself to mistakes.
 
@@ -42,6 +50,24 @@ With its own history, the same data serves for reports, billing and forecasts. I
 ## Result
 Daily, weekly and monthly reports came out of the same place, and that history fed the forecasts.
 
+## One piece of data, four uses
+| What came out | What it was like |
+|---|---|
+| Reports | Daily, weekly and monthly |
+| Documents | Already filled in |
+| Billing | Without capturing anything again |
+| History | It fed the forecasts |
+
+## By hand and with bots
+|   | By hand | With bots |
+|---|---|---|
+| When | When someone remembers | At its time |
+| Where it is kept | In loose files | In one database |
+| Yesterday’s data | You have to look for it | It’s there, with all the rest |
+
+## In more detail
+- **Where my work in energy began**: It was my first job with market data. There I learned that a good report starts long before the report: with the data arriving on its own, on time and in one place.
+
 ## Tools
 Python · SQL
 
@@ -50,3 +76,4 @@ Python · SQL
 - [[smart-meter-lakehouse|Smart Meter Lakehouse]]
 - [[global-financial-lakehouse|Global Financial Lakehouse]]
 - [[contact-center-data-platform|Contact Center Data Platform]]
+- [[one-version-of-the-truth|One Version of the Truth]]

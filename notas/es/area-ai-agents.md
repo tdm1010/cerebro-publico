@@ -18,3 +18,5 @@ Proyectos en esta área:
 - [[daily-cloud-cost-agent|Agente de costos diarios de la nube]]: El gasto llega por correo cada día
 - [[agent-for-soil-diagnosis|Agente para diagnóstico de suelos]]: Documentos técnicos y datos del campo, en una respuesta
 - [[lost-order-alerts|Avisos de pedidos perdidos]]: Un diseño: avisa antes de que llame el cliente
+- [[proposal-factory-with-ai-agents|Fábrica de propuestas con agentes]]: Unos agentes escriben y otros revisan
+- [[homeowners-assembly-assistant|Asistente para asambleas de vecinos]]: Una propuesta: todos preguntan al mismo tiempo

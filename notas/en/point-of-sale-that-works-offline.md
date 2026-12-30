@@ -12,6 +12,14 @@ origen: pagina
 ## What it is
 A pharmacy chain wanted its own system for its stores, with central control. I designed the architecture so that each store sells even without internet and the cloud coordinates. It is a design: it wasn’t built. Dates: 2026.
 
+## Project facts
+- **Market**: Pharmacy retail
+- **Company**: A pharmacy chain that wanted its own system in its stores
+- **Stage**: Design, not built
+- **My role**: I designed the architecture
+- **Size**: 7 sessions with those who run the current system and a plan of 244 tasks in 15 milestones
+- **Who it helps**: Any chain of stores that can’t stop charging when the internet goes down
+
 ## The challenge
 Changing something meant going store by store. And a pharmacy can’t stop selling because the internet went down.
 
@@ -46,8 +54,39 @@ The cloud coordinates, but it doesn’t authorize each sale. A store can’t sto
 ## Result
 It ended in an architecture, a plan and an estimate. Seven sessions with the people who operate the current system knocked down several of my assumptions before writing code.
 
+## Numbers
+- **7** sessions with those who run the system
+- **244** tasks in the plan, 37 without an estimate
+- **7.5 GB** the central database, smaller than expected
+
 ## What I learned
 A sync that fails silently is worse than one that stops.
+
+## What we believed and what we found
+| What the design assumed | What we found | What changed |
+|---|---|---|
+| The invoice comes out with the sale | The customer asks for it later | A separate invoicing portal |
+| The device manager was already paid for | It wasn’t | Review the tool and its cost |
+| There was a connected card terminal | There wasn’t one | Integrating it became new work |
+| Customer data had to be cleaned | Shoppers weren’t being identified | First capture it, with permission |
+| Moving stock was a single task | It was a whole module | Five priority functions |
+
+## The two architectures on the table
+| Question | Installed program | Web application |
+|---|---|---|
+| Where does it save the sale? | On the store’s server | In the browser or on a local server |
+| How is it updated? | Computer by computer, in groups | From a central server |
+| What does it run on? | Windows | Windows, Linux or tablets |
+| And printers and scanners? | Direct access | Possible, but had to be tested |
+| Do two registers share stock? | Yes, through the local server | Not solved without a local server |
+
+## In more detail
+- **A sale without internet, step by step**: The register charges and the store’s server saves the sale right there. It also writes it on a list of pending items. The customer leaves with their receipt. When the connection returns, the list is sent in order, and each sale carries a key so that a retry doesn’t count it twice.
+- **No internet and no power are different**: For the internet, saving locally is enough: the goal was to last up to a month, although nobody validated that figure. For power, software can’t help. It needs a battery, plus a database that doesn’t break if it shuts down in the middle of a sale.
+- **The change, in four stages**: First, copy the current data without touching anything. Second, reorganize it into an own model. Third, keep that copy current all the time. Fourth, store by store, run both systems at once and compare them. Only the last stage touches the operation, and it could be undone.
+- **What was left without a number, on purpose**: Of the 244 tasks, 37 stayed without an estimate. They came up in the sessions, and there still wasn’t enough information to give them a number. Purchasing alone went from 9 to 23 tasks once we saw how it really worked.
+- **The cloud was the easy part**: The central database was small: 7.5 GB, and about 5 of them useful. The hard part was in the stores: knowing which version each computer runs, updating it without stopping sales and getting back its data if a disk burns out.
+- **How it ended**: In the last session the group leaned toward the web version, which the people who run the current system proposed. It wasn’t formally decided. The main open question was how two registers in the same store share the last piece if each one saves in its own browser.
 
 ## Tools
 .NET · SQLite · Litestream · Aurora PostgreSQL · Amazon EventBridge · Apache Iceberg
@@ -57,3 +96,5 @@ A sync that fails silently is worse than one that stops.
 - [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]]
 - [[ml-platform-for-virus-images|ML Platform for Virus Images]]
 - [[orderly-platform-shutdown|Orderly Platform Shutdown]]
+- [[stock-referee|Stock Referee]]
+- [[every-channel-one-case|Every Channel, One Case]]

@@ -12,6 +12,14 @@ origen: pagina
 ## What it is
 A financial institution with overdue accounts wants to know who to call first. I integrated the models into the platform and built the process that receives a file and returns it with the score. I did it at DataKnow.
 
+## Project facts
+- **Market**: Credit and collections
+- **Company**: A credit information company
+- **Stage**: Tested in production in October 2023
+- **My role**: I connected the models and built the process
+- **Size**: 4 models and about 160 variables
+- **Who it helps**: Teams that have to decide who to contact first
+
 ## The challenge
 Someone who is a few days late doesn’t behave like someone who is months late. And the result depends on which institution is asking.
 
@@ -47,6 +55,26 @@ It wasn’t calculated in advance because the result depends on who is asking. T
 
 ## Result
 It was tested in production in 2023. In a sample of 50 cases, the new version matched the original in all of them. I have no measurement of how much more was collected.
+
+## Four stages, four models
+| Stage | Who is there |
+|---|---|
+| Preventive | Still up to date, but could fall behind |
+| Early | Just fell behind |
+| Middle | Has been behind for a while |
+| Late | Has gone a long time without paying |
+
+## What goes in and what comes out
+| Moment | File | What it has |
+|---|---|---|
+| Goes in | The list of accounts | Its own columns too |
+| Comes out | The scored list | Score, group and its columns |
+| Comes out | The summary | How many were scored and how many weren’t |
+
+## In more detail
+- **The same person, two answers**: Someone can owe a lot to one lender and almost nothing to another. The process calculates how much of the debt is with whoever asks and how much is with the rest. That’s why the result can’t be prepared beforehand.
+- **The rules travel with the model**: Before scoring, it separates those who shouldn’t be scored, such as companies or people with no active accounts. Those rules live inside the model, so nobody can use it without them.
+- **Each model carries its explanation**: Along with each model we kept what weighs most in its result. In credit, a number nobody can explain is hard to defend in front of whoever receives it.
 
 ## Tools
 Databricks · LightGBM · MLflow · Delta Lake · AWS Lambda · Amazon S3

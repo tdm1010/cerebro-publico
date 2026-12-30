@@ -2,7 +2,7 @@
 id: yo-industries
 tipo: sobre-mi
 titulo: Industries
-resumen: Which industries have you worked in?
+resumen: Which industries has he worked in?
 origen: pagina
 ---
 

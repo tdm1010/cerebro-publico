@@ -1,0 +1,2 @@
+- **Subir a la nube no bastaba**: El mismo código de Python habría seguido usando una sola máquina, solo que rentada. Lo que cambió el tiempo fue reescribirlo para repartir el trabajo entre muchas. Por eso el proyecto fue más de reescribir que de mudar.
+- **La etapa más pesada**: Comparar cada variable con lo que se quiere predecir fue lo que más trabajo llevó. Son muchas y cada una se revisa por separado. También es donde más ayuda repartir el trabajo entre máquinas.

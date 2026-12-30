@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 En una empresa de carga aérea, un equipo pasaba a mano los datos de cada guía, contra reloj. Diseñé un sistema que lee los PDF, los revisa y prepara el archivo para la aduana. Es un diseño: no se construyó. Fechas: 2026.
 
+## Ficha
+- **Mercado**: Carga aérea
+- **Empresa**: Una empresa de carga aérea que prepara el archivo de aduana de cada vuelo
+- **Hasta dónde llegó**: Diseño y propuesta, no construido
+- **Mi papel**: Definí el alcance, la arquitectura, el plan y los costos
+- **Tamaño**: Miles de guías al mes, con 13 a 17 datos capturados a mano en cada una
+- **A quién le sirve**: Cualquier equipo que pasa datos de PDF con muchos formatos a un archivo oficial
+
 ## El reto
 Cada aerolínea usa un formato distinto, y un error significa correcciones o multas.
 
@@ -48,14 +56,47 @@ Mejor vacío que adivinado: en la aduana, un dato inventado cuesta más que uno 
 - **Vacío antes que adivinado**: En la aduana, un dato inventado cuesta más que uno que falta.
 - **Sin pantalla nueva**: El equipo ya trabaja con correo y Excel.
 
-## Qué salió mal y cómo se resolvió
+## Qué podía fallar y cómo lo resuelve el diseño
 - **El volumen estaba mal entendido**: Al aclararlo, el costo estimado se duplicó. Desde entonces pido los volúmenes por escrito.
 
 ## Resultado
 Llegó hasta propuesta. Al revisar los campos se vio que no todos vienen en el documento, y por eso existe la etapa inicial.
 
+## Números
+- **13–17** datos por guía
+- **7** datos que se leían claros en las muestras
+- **10–15 min** por vuelo: era la meta, contra cerca de una hora a mano
+- **62** tareas en el plan de trabajo
+
 ## Lo que aprendí
 Hay que pedir una muestra de los documentos antes de dibujar nada.
+
+## Qué datos sí se pueden leer
+| Dato | ¿Claro en las muestras? | Qué necesita |
+|---|---|---|
+| Número y tipo de guía | Sí | Distinguir la principal de sus partes |
+| Peso y piezas | Sí | Sumar las partes y comparar |
+| Origen y destino | Sí | Revisar contra los códigos de aeropuerto |
+| Descripción de la mercancía | Sí | Copiarla como viene |
+| Consignatario, agente y fecha | No siempre | Más muestras de cada formato |
+| Código arancelario y valor declarado | No siempre | Reglas o un catálogo, no solo lectura |
+
+## La prueba corta contra el proyecto completo
+| Qué cambia | Prueba corta | Proyecto completo |
+|---|---|---|
+| Tiempo | 3 semanas | 8 semanas |
+| Documentos | 30 a 50 guías reales, en un lote | 50 o más, y pruebas de carga |
+| Datos | Los 7 que se leen claros | Los 13 a 17 |
+| Qué se construye | 4 programas sueltos | Todo el flujo, del correo al Excel |
+| Qué deja | Un reporte para decidir: seguir, ajustar o parar | Un sistema que el equipo puede usar |
+
+## Más a fondo
+- **Un vuelo, paso a paso**: Los PDF de un vuelo llegan por correo. Cada uno se lee por separado y se liga a su guía principal. Cuando entra el último, el sistema espera cinco minutos por si falta alguno, compara pesos y piezas, y regresa un solo Excel. Las celdas dudosas llevan un comentario para quien revisa.
+- **Por qué importa el tamaño del vuelo**: Un vuelo típico tomaba cerca de una hora de captura. Uno con más de 200 guías podía tomar varias horas. Leer los documentos en paralelo cambia eso, porque un vuelo grande deja de ser una fila larga. La meta era de 10 a 15 minutos por vuelo. Nunca se midió.
+- **Cómo se iba a calificar la lectura**: Diez guías se revisarían a mano y serían la verdad. Cada dato tendría su propia calificación, porque un buen promedio puede esconder un peso mal leído. Arriba de 85 %, el dato estaba listo. Entre 60 y 85 %, le faltaba otra vuelta. Abajo de eso, todavía no era viable.
+- **Saber quién se equivocó**: Cada error se clasificaría por su origen: el lector no vio el texto, la IA lo entendió mal o el formato que pedimos estaba mal hecho. Cada causa se arregla distinto. Cambiar la instrucción a la IA no sirve si el texto nunca salió del PDF.
+- **Un límite honesto de la prueba**: De treinta a cincuenta documentos alcanzan para ver un problema serio, no para prometer un porcentaje. El diseño lo decía y pedía el margen de error junto a cada calificación. En el proyecto completo, además, unos documentos servían para ajustar y otros se guardaban para la prueba final.
+- **Qué quedó para después**: No había conexión directa con los sistemas de la empresa ni con el validador de la aduana, ni pantalla de revisión, ni reportes de vuelos pasados. Los archivos entrarían por correo y se borrarían a los 30 días. Conectar sistemas solo tenía sentido después de probar la lectura.
 
 ## Herramientas
 Amazon Textract · Amazon Bedrock · AWS Step Functions · DynamoDB · AWS CDK
@@ -66,3 +107,4 @@ Amazon Textract · Amazon Bedrock · AWS Step Functions · DynamoDB · AWS CDK
 - [[rag-for-complex-documents|RAG para documentos complejos]]
 - [[children-s-health-assistant|Asistente de salud infantil]]
 - [[ai-search-review-for-education|Revisión de búsqueda con IA para educación]]
+- [[tender-reader|Lector de licitaciones]]

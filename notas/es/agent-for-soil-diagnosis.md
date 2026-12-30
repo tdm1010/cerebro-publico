@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 Una empresa de tecnología agrícola quería respuestas de IA con sus propios documentos y datos. Lideré una prueba de concepto de un agente que elige dónde buscar: en los documentos o en los datos del campo. Fechas: 2025.
 
+## Ficha
+- **Mercado**: Tecnología agrícola
+- **Empresa**: Una empresa de tecnología agrícola que analiza suelos
+- **Hasta dónde llegó**: Prueba de concepto, entregada y aceptada
+- **Mi papel**: Lideré el proyecto
+- **Tamaño**: 2 buscadores comparados con las mismas 16 preguntas y 41 casos de prueba diseñados
+- **A quién le sirve**: Cualquier empresa que combina manuales con mediciones propias
+
 ## El reto
 El conocimiento estaba en documentos y las mediciones en una base de datos. Un chat genérico no conocía ninguno de los dos.
 
@@ -46,8 +54,41 @@ Los documentos y los datos son preguntas distintas. Con dos herramientas separad
 ## Resultado
 La prueba de concepto se entregó y se aceptó, con un manual de cómo se debe comportar el agente. La pantalla para los usuarios quedó fuera del alcance.
 
+## Números
+- **16** preguntas hechas a los dos buscadores
+- **41** casos de prueba diseñados
+- **7** tipos de falla encontrados en el chat anterior
+- **30** mensajes recientes que toma en cuenta
+
 ## Lo que aprendí
 Antes de sumar otro buscador, hay que compararlo con la base que ya tienes.
+
+## Qué fallaba en el chat anterior
+| Qué pasaba | Qué tan seguido | Qué tan grave |
+|---|---|---|
+| Contestaba en otro idioma | Seguido | Alta |
+| Cada respuesta venía con otra estructura | Muy seguido | Alta |
+| Olvidaba la plática | Seguido | Alta |
+| Contestaba temas ajenos al campo | A veces | Alta |
+| La respuesta no era de lo que preguntaban | A veces | Alta |
+| La respuesta salía cortada | Pocas veces | Media |
+
+## Dos buscadores, las mismas preguntas
+| Qué se comparó | Base de datos con vectores | Buscador aparte |
+|---|---|---|
+| Detalle | Más completa, a veces repetitiva | Más corta y general |
+| Preguntas que rechazó | Ninguna en esta prueba | Una |
+| Tiempo de respuesta | Parecido | Parecido |
+| Renglones dentro de un archivo de datos | No los encontró | No los encontró |
+| Mucho volumen y muchos usuarios | No se probó | No se probó |
+
+## Más a fondo
+- **La respuesta de los lácteos**: Preguntamos por productos biológicos hechos con bacterias, de los que se usan en el suelo. Los dos buscadores trajeron textos sobre lácteos. Las palabras se parecían y el tema era otro. Por eso un texto parecido es solo un candidato, y el agente debe revisar que sí conteste.
+- **Primero el campo, luego el manual**: Cuando la pregunta es de un terreno en particular, el agente carga primero el resultado de ese suelo y después abre los documentos técnicos. Así busca con el dato real en la mano. Al revés, daría un consejo correcto en general que no sirve para ese terreno.
+- **Ninguno lee tablas como documentos**: Ninguno de los dos buscadores encontró respuestas que vivían en renglones de un archivo de datos. La búsqueda por significado sirve con texto, no con filas de números. Eso respalda tener dos herramientas: una para documentos y otra que consulta directo las mediciones.
+- **Qué dice cuando no sabe**: Tiene permitida una sola búsqueda en documentos por turno, para que no dé vueltas. Si no encuentra nada, dice qué intentó y pide un dato que ayude, solo uno. Nunca le enseña al usuario sus pasos internos.
+- **Un manual de modales**: El manual describe seis momentos de la plática, del saludo a un cierre abierto. También dice qué está prohibido: ignorar la experiencia del agricultor, prometer resultados, recomendar sin datos, hablarle con superioridad o salirse del tema. Se entregó igual que el código.
+- **Casos de prueba por riesgo**: Diseñamos 41 casos, 22 para el chat y 19 para las recomendaciones, en tres grupos: preguntas de todos los días, preguntas al límite de lo que sabe y preguntas críticas. Los dos últimos grupos importan más, porque una pregunta normal casi siempre sale bien.
 
 ## Herramientas
 Strands Agents · Amazon Bedrock AgentCore · Aurora PostgreSQL · MongoDB · DynamoDB
@@ -59,3 +100,5 @@ Strands Agents · Amazon Bedrock AgentCore · Aurora PostgreSQL · MongoDB · Dy
 - [[app-testing-agent|Agente que prueba una app]]
 - [[daily-cloud-cost-agent|Agente de costos diarios de la nube]]
 - [[lost-order-alerts|Avisos de pedidos perdidos]]
+- [[proposal-factory-with-ai-agents|Fábrica de propuestas con agentes]]
+- [[homeowners-assembly-assistant|Asistente para asambleas de vecinos]]

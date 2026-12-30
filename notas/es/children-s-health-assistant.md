@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 Una empresa de salud digital quería orientar a los papás que preguntan por fiebre a cualquier hora. Lideré dos fases: el asistente que contesta con el contenido médico de la empresa y su paso a una plataforma administrada. Fechas: 2025 – 2026.
 
+## Ficha
+- **Mercado**: Salud digital
+- **Empresa**: Una empresa de salud digital que orienta a papás
+- **Hasta dónde llegó**: Dos fases, entregadas y aceptadas
+- **Mi papel**: Lideré las dos fases; el código lo escribió el equipo
+- **Tamaño**: 1 tema, la fiebre; 3 rutas posibles por mensaje y 12 datos por reunir
+- **A quién le sirve**: Cualquier servicio que debe detectar lo urgente antes de contestar
+
 ## El reto
 Los papás preguntan de madrugada, y un chat general puede contestar cualquier cosa. La orientación tenía que salir de contenido revisado.
 
@@ -49,8 +57,37 @@ La plataforma y la lógica médica están separadas. Por eso se pudo cambiar una
 ## Resultado
 Las dos fases se entregaron y se aceptaron, con manuales y capacitación para el equipo de la empresa.
 
+## Números
+- **3** rutas después de cada mensaje
+- **12** datos que busca reunir
+- **8** medidas propias
+
 ## Lo que aprendí
 Si la plataforma y la lógica médica están separadas, puedes cambiar una sin tocar la otra.
+
+## Tres rutas después de cada mensaje
+| Ruta | Cuándo | Qué recibe el papá |
+|---|---|---|
+| Preguntar | Falta algo importante o no cuadra | Una pregunta a la vez |
+| Orientar | Los datos clave están completos | Orientación por partes y cuándo buscar atención |
+| Urgente | Hay una señal de alarma grave | Ir a urgencias ya, y qué llevar |
+
+## Qué puede ver el equipo
+| Qué se cuenta | Qué dice |
+|---|---|
+| Conversaciones y mensajes | Cuánto se usa |
+| Mensajes con error técnico | Si algún papá se quedó sin respuesta |
+| Conversaciones que llegan a cada paso | Dónde se va la gente |
+| Conversaciones marcadas como urgentes | Si de pronto suben los casos serios |
+| Orientación dada sin fiebre real | Si recomienda de más |
+
+## Más a fondo
+- **Qué pasa con una señal de alarma**: Después de cada mensaje, unas reglas fijas en el código buscan señales de alarma. Si encuentran una grave, el asistente se salta las preguntas que faltan y dice que hay que ir a urgencias. En esa ruta no da dosis ni sugiere esperar a ver cómo sigue.
+- **Con sueño, los números salen mal**: A las tres de la mañana cualquiera escribe una temperatura imposible. El asistente revisa que la edad y la temperatura tengan sentido. Si alguien dice que no tiene termómetro y luego da un número exacto, le pregunta cómo lo midió antes de decidir algo.
+- **Si no hay termómetro**: No se atora. Pregunta si pueden conseguir uno y, si no, explica cómo estimar con el tacto. Toma ese dato como aproximado, contesta con más cuidado e insiste en conseguir el termómetro. Un formulario se habría detenido en el campo vacío.
+- **Doce datos, tres pesos**: No todo pesa igual. La edad, la temperatura y el tiempo con fiebre son indispensables. Siguen seis importantes, como la respiración y la hidratación, y tres que completan el cuadro. Sin los indispensables no hay orientación, aunque esté todo lo demás.
+- **Otro agente hace de papá preocupado**: Para probarlo, un segundo agente hace de papá con un caso inventado. Escribe con errores, se impacienta y no cuenta todo de golpe. Al final compara la ruta esperada con la que obtuvo. Eso prueba la plática; no sustituye una revisión médica.
+- **Cómo llega la cuenta a la alarma**: Una función pequeña lee la base de conversaciones dentro de la red privada, hace las cuentas y publica cada número en el servicio de monitoreo. La parte que calcula no sabe dónde se publica. Agregar una medida es escribir una consulta, no rehacer el monitoreo.
 
 ## Herramientas
 Amazon Bedrock · AgentCore · LangGraph · Aurora PostgreSQL · DynamoDB · Terraform
@@ -61,3 +98,4 @@ Amazon Bedrock · AgentCore · LangGraph · Aurora PostgreSQL · DynamoDB · Ter
 - [[rag-for-complex-documents|RAG para documentos complejos]]
 - [[ai-search-review-for-education|Revisión de búsqueda con IA para educación]]
 - [[air-waybills-to-customs|De guías aéreas a la aduana]]
+- [[tender-reader|Lector de licitaciones]]

@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 Una empresa que analiza llamadas procesaba un audio a la vez, y parte de la memoria de la tarjeta se quedaba sin usar. Lideré la prueba que metió dos al mismo tiempo: un lote de 50 audios pasó de 79 a 52 minutos. Fechas: 2025.
 
+## Ficha
+- **Mercado**: Análisis de llamadas
+- **Empresa**: Una empresa que analiza llamadas
+- **Hasta dónde llegó**: Prueba de concepto, no en producción
+- **Mi papel**: Lideré el proyecto
+- **Tamaño**: Lotes de 10 y 50 audios en una tarjeta de 16 GB
+- **A quién le sirve**: Equipos que pagan una tarjeta gráfica que va medio vacía
+
 ## El reto
 Querían ir más rápido sin comprar más máquinas y sin quedarse sin memoria.
 
@@ -50,9 +58,36 @@ Con 10 audios tardó 21 % menos y con 50, 34 % menos, sin fallas de memoria. Tam
 
 ## Números
 - **−34%** de tiempo, con 50 audios
+- **19 → 15 min** en un lote de 10 audios
+- **2** copias del modelo en una tarjeta
+- **0** fallas de memoria con dos copias
 
 ## Lo que aprendí
 Cada audio tardó más, y aun así el lote terminó antes. Hay que medir lo que le importa al negocio.
+
+## Qué cambió en la misma tarjeta
+| Ajuste | Antes | Después |
+|---|---|---|
+| Copias del modelo | 1 | 2 |
+| Peticiones a la vez | 1 | 2 |
+| Pedazos de audio por paso | 32 | 1 |
+| Memoria usada, de 16 GB | 7.7 GB | Unos 14.5 GB |
+| Tiempo promedio por audio | 30.8 s | 63.3 s |
+
+## En qué se va el tiempo
+| Etapa | Segundos | Qué hace |
+|---|---|---|
+| Cargar los modelos | 14.2 | Prepara todo antes del primer audio |
+| Transcribir | 9.9 | Pasa la voz a texto |
+| Alinear | 3.1 | Ubica cada palabra en el tiempo |
+| Separar voces | 10.0 | Distingue quién dijo qué |
+
+## Más a fondo
+- **Dos ajustes tenían que cambiar juntos**: Agregar una segunda copia del modelo no bastaba. El servicio seguía mandando un audio a la vez, así que la segunda copia no tenía trabajo. También había que pedirle que mandara dos peticiones al mismo tiempo. Cambiar solo uno de los dos no mejoraba nada.
+- **Cómo se liberó la memoria**: Cada copia procesaba 32 pedazos de audio a la vez y usaba 7.7 GB. Dos copias así se quedaban sin memoria. Procesar un pedazo a la vez hace más lenta a cada copia, pero ocupa menos espacio al trabajar, y por eso las dos cupieron en la misma tarjeta.
+- **Por qué ganó más el lote grande**: Con 10 audios el tiempo bajó de 19 a 15 minutos, menos que la mejora de 30 % que el equipo esperaba. Con 50 sí se superó esa meta. Prender la máquina y cargar los modelos tarda lo mismo en los dos casos, así que pesa menos cuando hay más trabajo.
+- **Lo que no se midió**: La prueba midió tiempo y memoria. No revisó si el texto seguía igual de bien al procesar menos pedazos a la vez. Esa comparación hay que hacerla con los mismos audios antes de usar el cambio en producción, junto con una prueba que mezcle llamadas cortas y largas.
+- **Qué cambia con más máquinas**: Repartir el lote entre varias máquinas lo termina antes, pero cada audio cuesta más o menos lo mismo, porque cada máquina se paga por el tiempo que trabaja. Una tarjeta más grande, de 24 GB, quedó como otra opción: podría con más trabajo, pero no se probó.
 
 ## Herramientas
 Amazon SageMaker · Docker · TorchServe · Amazon S3 · Amazon CloudWatch

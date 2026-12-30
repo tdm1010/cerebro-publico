@@ -16,3 +16,4 @@ Projects in this area:
 - [[global-financial-lakehouse|Global Financial Lakehouse]]: A new platform, the same numbers
 - [[contact-center-data-platform|Contact Center Data Platform]]: Every campaign, with the same numbers
 - [[electricity-market-data-automation|Electricity Market Data Automation]]: Data that collects itself
+- [[one-version-of-the-truth|One Version of the Truth]]: A proposal: the report and the dashboard agree

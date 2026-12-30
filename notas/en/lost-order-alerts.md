@@ -12,6 +12,14 @@ origen: pagina
 ## What it is
 In a food company, some orders got lost between the sales app and the management system, and nobody found out in time. I designed the solution that detects them and warns in Teams. It is a design: it wasn’t built. Dates: 2026.
 
+## Project facts
+- **Market**: Food
+- **Company**: A food company that sells through field salespeople
+- **Stage**: Design and proposal, not built
+- **My role**: Technical lead: I designed the architecture, the plan and the costs
+- **Size**: Thousands of orders a day and hundreds of salespeople, watched every 15 minutes
+- **Who it helps**: Any business where an order is born in one system and fulfilled in another
+
 ## The challenge
 Some orders didn’t arrive and others got blocked. They were discovered in manual reviews, when the customer was already waiting.
 
@@ -47,14 +55,48 @@ Alerts first and the chat later. If you have to ask, the order is already lost.
 - **Read the changes, without touching the systems**: So as not to slow down the ones that sell.
 - **Watch the watcher**: The most important alarm is the one that says the copy stopped.
 
-## What went wrong and how it was solved
+## What could fail and how the design handles it
 - **The first design revolved around the chat**: In the third version I turned it around: first the alert.
 
 ## Result
 It reached a proposal, with a two-day workshop planned to try it. There are no results, because it wasn’t built.
 
+## Numbers
+- **15 min** between checks, by design
+- **5** types of alert
+- **100 %** of what the manual check finds: the goal, not a result
+- **≤ 8 s** to answer in 90 % of questions: the goal
+
 ## What I learned
 The value is usually in the alert, not in the chat.
+
+## The five alerts and who gets them
+| Alert | What happened | Who acts |
+|---|---|---|
+| Never arrived | Over 20 minutes and still not in the ERP | Internal support team |
+| Held by credit | The customer’s credit stops the order | Credit |
+| Held by stock | There isn’t enough product to fill it | Demand planning |
+| Held by a sales rule | It breaks a commercial condition | Sales |
+| Held by logistics | It can’t be scheduled for delivery | Logistics |
+
+## What the assistant answers and what it doesn’t
+| Question | Answers it? | Why |
+|---|---|---|
+| What happened to this order? | Yes | It sees the order in both systems |
+| What does this block code mean? | Yes | It has the catalog and the area to call |
+| Which of my orders today are missing? | Yes | The query filters by salesperson |
+| What was the exact technical error? | No | That lives in logs it doesn’t read |
+| When does the truck arrive? | No | It isn’t connected to transport or the warehouse |
+| How are sales trending? | No | That is analysis, a different project |
+
+## In more detail
+- **A lost order, step by step**: A salesperson takes an order and it never reaches the ERP. Once it is 20 minutes old, the next check catches it and marks it as new. The team gets a message, asks the assistant about that order, and moves the alert to investigating, escalated and then resolved.
+- **Before: two checks a day**: One person compared both systems by hand twice a day, about 8 minutes each time. The work was short. The wait was the problem: an order that failed right after a check stayed hidden until the next one. The design checked every 15 minutes, around 96 times a day.
+- **What the message says**: Each message carries the total, the count by type of problem, the first ten orders affected and a link to ask about them. The list stops at ten on purpose, so it can be read at a glance. The rest stays in a table that can be audited later.
+- **How it was going to be tested**: First, four made-up scenarios: three had to raise an alert and the healthy order had to stay silent. Then 100 random orders compared between the source and the copy. After that, three days side by side with the manual check, and two weeks with 10 to 15 people.
+- **The riskiest part went first**: Reading only the changes depends on permissions, on the database edition and on a maintenance window. If any of those is missing, everything else waits. That is why the plan started with a single pilot table, before building the alerts or the assistant.
+- **A tool that promised too much**: One of the four tools was going to explain why an order didn’t arrive. But it only sees the state of the order, not the internal logs of the integration. I renamed it to inspect the order, so nobody would expect a root cause it can’t give.
+- **What it left out**: It doesn’t resend orders, change data, escalate on its own or predict failures. At full scale it would need company sign-in, more than one availability zone and access to the integration logs. All of that was written down as later work, not hidden.
 
 ## Tools
 AWS DMS · Apache Iceberg · Amazon Athena · AWS Lambda · Amazon Bedrock · MCP · Microsoft Teams · Terraform
@@ -66,3 +108,5 @@ AWS DMS · Apache Iceberg · Amazon Athena · AWS Lambda · Amazon Bedrock · MC
 - [[app-testing-agent|App Testing Agent]]
 - [[daily-cloud-cost-agent|Daily Cloud Cost Agent]]
 - [[agent-for-soil-diagnosis|Agent for Soil Diagnosis]]
+- [[proposal-factory-with-ai-agents|Proposal Factory with AI Agents]]
+- [[homeowners-assembly-assistant|Homeowners’ Assembly Assistant]]

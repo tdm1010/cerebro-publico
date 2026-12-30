@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Una empresa de e-commerce B2B tenía sus datos en tres sistemas y cada reporte contaba algo distinto. Lideré el proyecto que los juntó en un data lake que se carga solo. Fechas: 2025 – 2026.
 
+## Ficha
+- **Mercado**: Comercio electrónico entre empresas
+- **Empresa**: Una empresa que vende en línea a otros negocios
+- **Hasta dónde llegó**: Construido y entregado
+- **Mi papel**: Lideré el proyecto; el código lo escribió un desarrollador del equipo
+- **Tamaño**: 3 sistemas, 3 formas de cargar y un solo modelo de ventas
+- **A quién le sirve**: Cualquier empresa con la venta repartida entre app, base y CRM
+
 ## El reto
 Una empresa de e-commerce B2B tenía sus datos en tres sistemas. Los reportes se armaban a mano y cada uno contaba algo distinto.
 
@@ -65,6 +73,36 @@ Una herramienta por fuente en lugar de una para todo: cada sistema entrega sus d
 ## Resultado
 Una sola versión de la verdad, que se carga sola.
 
+## Números
+- **1,000** registros por página que se piden a la app
+- **2** cargas al día de la app
+- **24 h** de cambios trae el CRM en cada carga
+
+## Qué pasa cuando algo falla
+| Qué falla | Qué hace el sistema | ¿Entra una persona? |
+|---|---|---|
+| Una carga de la app | Revisa que llegó el archivo y reintenta | Solo si el correo avisa que falló |
+| Un paso de la capa limpia | Reintenta un número limitado de veces | Si se acaban los reintentos |
+| Una instalación a medias | La detecta, la borra y la crea otra vez | No |
+| Un error en los scripts de instalación | Se detiene en el primero | Sí, para corregirlo |
+| Un cambio de estructura en la base | La copia puede dejar de servir | Sí, para volver a crear la copia |
+
+## Quién puede hacer qué
+| Quién | Qué puede hacer | Qué no puede hacer |
+|---|---|---|
+| El administrador | Crear roles, secretos y conexiones, una vez | No hace falta en cada cambio |
+| El instalador | Instalar cambios dentro de este proyecto | Tocar otros proyectos o regiones |
+| Los procesos de limpieza | Leer y escribir las capas de datos | Entrar sin permiso sobre los datos |
+| Los tableros | Consultar los datos finales | Cambiar los datos |
+
+## Más a fondo
+- **El camino de una venta**: El cliente está en el CRM, el pedido en la base y el seguimiento en la app. Cada parte llega por su lado y se guarda como vino. Luego se arreglan los nombres, se quitan duplicados y, al final, las tres partes se unen en un renglón que significa lo mismo para todos.
+- **Cómo sabe en dónde se quedó**: El proceso que llena la capa limpia guarda una marca de lo último que procesó. En la siguiente corrida busca cambios desde ahí, respeta el orden entre tablas y al terminar mueve la marca. Su nombre técnico es watermark, o marca de agua.
+- **De mil en mil**: La app no entrega una tabla completa de golpe. Una función pide páginas de 1,000 registros, las comprime y las guarda. Otra decide qué tablas van y cuántas corren a la vez. Las tablas grandes de la app siguen su propio camino porque vienen en otro formato.
+- **Lo que no valía la pena traer**: La app también guarda tablas de registro interno que no dicen nada de las ventas. Se dejaron fuera con una lista escrita de tablas. Traer todo parece más seguro, pero cuesta tiempo en cada carga y llena el lago de datos que nadie va a pedir.
+- **Lo que no llega al instante**: La app se carga en la mañana y en la tarde, y el CRM una vez al día. Una venta de mediodía aparece después en los tableros. Eso alcanza para analizar ventas, no para atender un pedido. Si hiciera falta, esa parte pediría otro camino.
+- **Qué quedó fuera**: Todavía no hay reglas automáticas que revisen la calidad de los datos entre una capa y otra. La carga dice si terminó, no si una cifra tiene sentido. Tampoco hay una medición del tiempo que ahorró el negocio, así que no damos un número.
+
 ## Herramientas
 Amazon S3 · AWS Glue · Athena · Metabase
 
@@ -72,3 +110,5 @@ Amazon S3 · AWS Glue · Athena · Metabase
 - [[finops-dashboards-on-aws|Tableros de FinOps en AWS]]
 - [[pharmacy-data-platform|Plataforma de datos para farmacias]]
 - [[sales-data-warehouse|Data warehouse de ventas]]
+- [[ask-your-dashboard|Pregúntale a tu tablero]]
+- [[sales-counter-copilot|Copiloto del mostrador]]

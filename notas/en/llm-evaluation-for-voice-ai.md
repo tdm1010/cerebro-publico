@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 A voice AI company wanted to spend less without losing quality. We tried five models and ran the two finalists on 700 real conversations. The trade-off: the winner caught fewer mistakes, and we said so. Dates: 2026.
 
+## Project facts
+- **Market**: Voice AI
+- **Company**: A voice AI company
+- **Stage**: Test finished and delivered
+- **My role**: I designed the test and led the team
+- **Size**: 700 real conversations, scored on 11 criteria
+- **Who it helps**: Anyone who wants a cheaper AI model without guessing what is lost
+
 ## The challenge
 A voice AI company wanted to spend less on the model that reviews its assistant’s conversations, without losing quality.
 
@@ -62,9 +70,31 @@ The winner cost 54% less and took 7.8 seconds instead of 13.9. The trade-off: it
 - **−54%** cost
 - **7.8 s** instead of 13.9
 - **700** real conversations
+- **108 / 130** real failures found by the winner and by the current model, out of 263
+- **11** criteria per conversation, 5 of them critical
+- **93–95%** agreement between double labels
 
 ## What I learned
 Small tests hide big differences.
+
+## Current model and winner, side by side
+| Measure | GPT-4o mini | Nova Lite |
+|---|---|---|
+| Real failures detected, out of 263 | 130 | 108 |
+| Correct answers, all 11 criteria | 78% | 87% |
+| Correct answers, 5 critical criteria | 89% | 88% |
+| Of 100 alarms, how many were right | 48 | 42 |
+| Time for the slowest 5% | 17.1 s or more | 11.2 s or more |
+| Answers in the wrong format | None | None |
+
+## What each model costs in comparison
+| Model | Cost per conversation | Went on to 700? |
+|---|---|---|
+| GPT-4o mini, the current one | 1×, the reference | Yes, to compare |
+| Nova Micro | 0.25× | Yes |
+| Nova Lite | 0.46× | Yes |
+| Nova Pro | 5.8× | No, because of cost |
+| Claude Sonnet 4.6 | 28× | No, because of cost |
 
 ## In more detail
 - **Why two rounds**: the first, small and cheap, rules out. The second, large, decides between those left. With 40 conversations the difference in quality didn't show; with 700 it did.
@@ -72,6 +102,12 @@ Small tests hide big differences.
 - **What was compared**: cost, response time, whether it follows the format, and how well it catches the assistant's mistakes.
 - **The limit of the test**: the labels for what is correct came from another AI.
 - **What I would do differently**: have a person review those labels, and have access and data before starting.
+- **How a small sample can mislead**: With the first 40 conversations, the cheap models looked as good as the current one or better at finding failures. With 200, the chance that the winner met the agreed limit was 38%. With 700 it dropped to 3%. The gap was there from the start, but few failures appear in 40 conversations.
+- **The rule was agreed before measuring**: A new model could lose at most two points on the critical criteria. The winner lost 0.6 points recognizing what the assistant did well, so it passed there. Recognizing what it did badly, it lost 7.3 points and didn’t pass. The report says the goal was only half met.
+- **Where the gap was**: It wasn’t spread over everything. Most of it came from one criterion: whether the assistant handles repetitions well. The other critical criteria were similar in the three models, and all of them missed many failures. That is why the first recommendation was to write a clearer definition of a repetition.
+- **Checking the copy first**: Before comparing models, the copy scored 40 conversations that the real product had already scored. All 40 were processed, and in 36 the score was within 10 points out of 100. Without that check, a difference could come from the copy and not from the model.
+- **How much to trust the labels**: Eighty conversations were labeled twice, separately, and the labels agreed between 93% and 95% of the time. That shows they are consistent, not that a person would agree. No human review arrived in time, and the report lists it as the main limit of the test.
+- **What was recommended next**: Not changing the model right away. First, run the winner in parallel with the current one, without customers noticing, and compare. Also have a person review part of the labels, and measure other uses separately, because a model that works for one task may not work for another.
 
 ## Tools
 Amazon Bedrock

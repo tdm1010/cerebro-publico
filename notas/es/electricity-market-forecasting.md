@@ -11,6 +11,13 @@ origen: pagina
 ## Qué es
 Las empresas del mercado eléctrico de México deben mantener un indicador de seguridad financiera dentro de su límite. Construí los pronósticos y los modelos econométricos que avisaban a tiempo si se iba a pasar. Lo hice en Bravos Energía.
 
+## Ficha
+- **Mercado**: Energía, mercado mayorista
+- **Empresa**: Bravos Energía, para empresas del mercado eléctrico
+- **Hasta dónde llegó**: Construido entre 2020 y 2021
+- **Mi papel**: Construí los pronósticos y los modelos
+- **A quién le sirve**: Empresas con un límite que no pueden pasar
+
 ## El reto
 En el mercado eléctrico de México, cada empresa debe mantener un indicador de seguridad financiera dentro de su límite. Si se pasa, tiene que actuar rápido.
 
@@ -47,6 +54,26 @@ Termina en un aviso y no en una gráfica, porque el fin era que alguien actuara 
 
 ## Resultado
 Los pronósticos avisaban a tiempo del riesgo financiero.
+
+## De qué se alimenta el pronóstico
+| Dato | Qué aporta |
+|---|---|
+| Energía asignada | Lo que el mercado le dio a cada empresa |
+| Mediciones | Lo que se usó de verdad |
+| Contratos | Lo que ya está pactado |
+| Precios | Lo que mueve la deuda |
+| Estados de cuenta | Lo que ya se debe |
+
+## Solo la historia, o con datos de fuera
+| Forma | Qué ve | Qué se le escapa |
+|---|---|---|
+| Solo la historia | Lo que suele pasar | Un cambio repentino de precio |
+| Con regresores | También lo que lo explica | Lo que nadie ha registrado |
+| Escenarios | Varios futuros posibles | Cuál va a ocurrir |
+
+## Más a fondo
+- **Lo que ya se sabe no se pronostica**: Una parte de lo que una empresa va a deber ya está en sus estados de cuenta. El modelo la toma como dada y solo pronostica lo demás. Es más simple y deja menos lugar al error.
+- **El final era un aviso, no una gráfica**: Un pronóstico con el que nadie hace nada no sirve. Lo importante era avisarle a tiempo a la empresa que se acercaba a su límite, para que pudiera actuar.
 
 ## Herramientas
 Python · SQL · Time Series Forecasting · Econometrics

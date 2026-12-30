@@ -1,0 +1,4 @@
+- **No answer is also an answer**: Not everyone can be scored: it may be a company, or someone with no information. Instead of a zero or an error, the API says why. That stops the other system from confusing “unknown” with “bad”.
+- **The hardest part was the network**: The code was not what took longest. The function had to reach an internal billing server from the cloud, and that meant opening the right path in each environment, with its own rules. It took weeks of coordination.
+- **Ready for another product**: The key of each record includes the product, not only the person. Adding a new score didn’t mean another table or another API, only new records.
+- **Only what counts is billed**: If whoever asks isn’t registered as a client, the query is answered but not billed. That way an automatic health check doesn’t create charges.

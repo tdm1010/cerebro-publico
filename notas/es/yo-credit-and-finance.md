@@ -2,7 +2,7 @@
 id: yo-credit-and-finance
 tipo: sobre-mi
 titulo: Crédito y finanzas
-resumen: ¿Qué has hecho en crédito y finanzas?
+resumen: ¿Qué ha hecho en crédito y finanzas?
 claves: credit credito finance finanzas financial banking banca fintech loans prestamos scoring, proyectos financieros, credit projects
 origen: pagina
 ---

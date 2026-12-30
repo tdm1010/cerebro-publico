@@ -1,0 +1,4 @@
+- **Hay una persona esperando**: Se pedía que la calificación saliera durante la reunión con un ejecutivo, en 10 minutos como máximo. Era el requisito, no una medición. Eso explica el diseño: los datos entran en flujo continuo y el cómputo crece solo.
+- **De «qué apps tiene» a «qué tipo de apps»**: Una lista de apps dice poco por sí sola. El proceso traduce cada una a su categoría con un catálogo de referencia, y eso usa el modelo. Tener guardadas las categorías evita pedirlas en cada solicitud.
+- **Cobrar nunca retrasa la respuesta**: Cada consulta se factura, pero por su propia fila. Si el sistema de cobro está lento o caído, la calificación sale igual y el cobro espera su turno.
+- **También se guarda el dato original**: Se guarda el dato como llegó y también el procesado. Si cambia el modelo, se puede recalcular el pasado y ver si el nuevo habría acertado más.

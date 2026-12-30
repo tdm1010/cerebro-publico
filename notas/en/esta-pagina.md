@@ -9,7 +9,7 @@ origen: a mano
 
 # How this page works
 
-The chat is a digital version of Tomás, not a person. It answers with Claude, and only from the notes in this public brain.
+Tomás’s AI agent answers, not a person. It answers with Claude, and only from the notes in this public brain.
 
 ## How it answers
 1. Your question reaches a function on Vercel.
@@ -21,7 +21,7 @@ The chat is a digital version of Tomás, not a person. It answers with Claude, a
 Text notes joined by links: projects, architectures, lessons, skills and demos, in Spanish and English. It is separate from the one I use for work: that one is private and is never connected here. The world on the cover comes from it: 734 notes joined by 2,133 links.
 
 ## Privacy
-The page doesn’t store what you write. Your message is sent to the AI so it can answer, so please don’t write personal data. There are no client names or internal documents here.
+Your message is sent to the AI so it can answer. The question and the answer are kept for 90 days in a private store, without name or address, to check the agent and improve it. In the Dra. Alba and Moré AI demos the text is never kept. Even so, please don’t write personal data. There are no client names or internal documents here.
 
 ## The demos
 [[demo-lakehouse-analyst|Lakehouse Analyst]], [[demo-dra-alba|Dr. Alba]] and [[demo-more-ai|Moré AI]]. Every company and person in the demos is invented.

@@ -12,6 +12,14 @@ origen: pagina
 ## What it is
 I built the prototype of a sensor for people with diabetes: the circuit, its microcontroller and the algorithms for steps, heart rate, temperature and sleep. I did it at Ibero.
 
+## Project facts
+- **Market**: Health research
+- **Company**: The applied research institute of Universidad Iberoamericana
+- **Stage**: Research prototype, 2019
+- **My role**: Research intern: circuit, prototype and algorithms
+- **Size**: 4 measurements in one device
+- **Who it helps**: Anyone who wants to know where I come from: physics and signals
+
 ## The challenge
 To study people with diabetes, the researchers needed to measure their activity and some signals of the body.
 
@@ -26,7 +34,7 @@ To study people with diabetes, the researchers needed to measure their activity 
    - Heartbeat (Heart rate): Beats per minute. Next: Reads the three signals.
    - Temperature: Of the skin, throughout the day. Next: Reads the three signals.
 2. **The circuit**
-   - Reads the three signals (Microcontroller): It decides when to read each sensor. I designed the circuit and its physical shape. Next: Counts steps, Quality of sleep.
+   - Reads the three signals (Microcontroller): It decides when to read each sensor. Tomás designed the circuit and its physical shape. Next: Counts steps, Quality of sleep.
 3. **The algorithms**
    - Counts steps: It looks for the pattern of a step within the movement. Next: A study on diabetes.
    - Quality of sleep: It joins stillness, heartbeat and temperature. Next: A study on diabetes.
@@ -38,6 +46,14 @@ A single device joins several measurements, so the signals are from the same mom
 
 ## Result
 It ended in a working prototype for research. It didn’t measure glucose and it isn’t a medical device.
+
+## What it measured, and with what
+| Measurement | Where it comes from |
+|---|---|
+| Steps | A motion sensor (IMU) |
+| Heart rate | Its own sensor |
+| Temperature | Its own sensor |
+| Sleep quality | An algorithm, from the readings |
 
 ## In more detail
 - **What it measured**: steps, heart rate, temperature and sleep quality.

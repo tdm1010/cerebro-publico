@@ -1,0 +1,1 @@
+- **Donde empezó mi trabajo en energía**: Fue mi primer trabajo con datos de un mercado. Ahí aprendí que un buen reporte empieza mucho antes del reporte: cuando el dato llega solo, a tiempo y a un solo lugar.

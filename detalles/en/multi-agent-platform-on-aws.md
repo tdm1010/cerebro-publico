@@ -1,0 +1,2 @@
+- **Why several agents and not one**: One agent that knows everything needs very long instructions, and each new rule can break an older one. With specialists, each one has few instructions and its own tests. You can improve one without touching the rest.
+- **Why the math is in code**: A model can write a very convincing number that is wrong. When the calculation is code, it can be repeated, reviewed and explained line by line. The AI decides what to calculate; it never writes the result.

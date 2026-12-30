@@ -17,3 +17,4 @@ Proyectos en esta área:
 - [[children-s-health-assistant|Asistente de salud infantil]]: Orienta a los papás, no diagnostica
 - [[ai-search-review-for-education|Revisión de búsqueda con IA para educación]]: Parecido no es lo mismo que relevante
 - [[air-waybills-to-customs|De guías aéreas a la aduana]]: Un diseño: del PDF al Excel que ya usan
+- [[tender-reader|Lector de licitaciones]]: Una propuesta: de horas de lectura a un resumen diario

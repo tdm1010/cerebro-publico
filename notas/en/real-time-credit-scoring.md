@@ -11,6 +11,14 @@ origen: pagina
 ## What it is
 People with no credit history are hard to evaluate. We built a credit score that is calculated in real time from mobile phone data. I did it at DataKnow.
 
+## Project facts
+- **Market**: Credit
+- **Company**: A credit information company
+- **Stage**: Designed and developed
+- **My role**: Part of the team that built it
+- **Size**: Designed for hundreds of requests per second
+- **Who it helps**: Lenders that serve people with no credit history
+
 ## The challenge
 People with no credit history are hard to evaluate for a loan, because there is nothing to look at in the credit bureau.
 
@@ -65,6 +73,28 @@ The person is sitting in front of an advisor: the limit was 10 minutes. That is 
 
 ## Result
 A score calculated in real time for people with no credit history.
+
+## Two ways to ask for a score
+|   | One person | A whole list |
+|---|---|---|
+| How it arrives | From the app, in the meeting | As a file, from a portal |
+| What moves it | Kinesis, as a stream | Step Functions, step by step |
+| What matters most | Answering soon | Not losing any |
+| How it is delivered | An API | A file with the results |
+
+## How phone data is protected
+| Moment | What protects it |
+|---|---|
+| Before leaving the phone | The person gives permission and it is encrypted |
+| When it arrives | The caller’s identity is checked |
+| When it is stored | Encrypted, with managed keys |
+| For later analysis | A separate account |
+
+## In more detail
+- **A person is waiting**: The request was for the score to come out during a meeting with an advisor, in 10 minutes at most. That was the requirement, not a measurement. It explains the design: data comes in as a stream and the computing power grows by itself.
+- **From “which apps” to “what kind of apps”**: A list of apps says little by itself. The process translates each one into its category with a reference catalog, and that is what the model uses. Keeping the categories saved avoids asking for them in every request.
+- **Billing never delays the answer**: Each query is billed, but through its own queue. If the billing system is slow or down, the score still goes out and the charge waits its turn.
+- **The raw data is also kept**: Both the data as it arrived and the processed version are kept. If the model changes, the past can be calculated again and you can see whether the new one would have done better.
 
 ## Tools
 Amazon Kinesis · AWS Lambda · Amazon SageMaker · AWS Glue

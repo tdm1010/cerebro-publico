@@ -16,3 +16,4 @@ Projects in this area:
 - [[data-governance-for-a-fintech|Data Governance for a Fintech]]: Loan data that checks its own quality
 - [[agents-for-a-cybersecurity-company|Agents for a Cybersecurity Company]]: Many clients, without mixing their data
 - [[complaints-agent-for-a-regulated-fintech|Complaints Agent for a Regulated Fintech]]: A design: security came first
+- [[investor-funnel-by-stages|Investor Funnel by Stages]]: Mostly a design: it spends only when the interest is serious

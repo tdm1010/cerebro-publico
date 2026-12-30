@@ -11,6 +11,14 @@ origen: pagina
 ## Qué es
 Una empresa de software todavía no tenía agentes de IA. Diseñé la plataforma desde cero: un agente principal habla con el usuario y le pasa cada tarea a un especialista. La IA interpreta, el código hace las cuentas y una persona aprueba. Está en producción. Fechas: 2026.
 
+## Ficha
+- **Mercado**: Software para empresas
+- **Empresa**: Una empresa de software que aún no tenía agentes de IA
+- **Hasta dónde llegó**: En producción
+- **Mi papel**: Arquitecto líder y desarrollador principal
+- **Tamaño**: Un agente principal y varios especialistas
+- **A quién le sirve**: Equipos que revisan muchos documentos y números a mano
+
 ## El reto
 Una empresa de software quería que la IA ayudara a profesionales con trabajo detallado de documentos y números. Todavía no tenía agentes de IA.
 
@@ -55,6 +63,26 @@ Está en producción. Si algo falla, la tarea espera en la fila y no se pierde.
 ## Lo que aprendí
 Protege lo que ya funciona antes de agregar algo nuevo.
 
+## Quién hace cada parte del trabajo
+| Parte | Quién la hace | Por qué |
+|---|---|---|
+| Entender lo que se pide | El agente principal | Una sola puerta para la persona |
+| Leer y clasificar | Un agente especialista | Conoce bien un tipo de tarea |
+| Hacer las cuentas | El código | La misma entrada da el mismo resultado |
+| Aprobar | Una persona | Alguien debe responder por ello |
+
+## Si algo falla, qué pasa
+| Qué falla | Qué hace la plataforma |
+|---|---|
+| Una tarea se corta a la mitad | Se queda en la fila y se reintenta |
+| Llega demasiado trabajo | Kubernetes agrega más agentes |
+| Un cambio rompe algo | Las pruebas lo frenan antes de salir |
+| La IA interpreta mal | Una persona lo ve antes de aprobar |
+
+## Más a fondo
+- **Por qué varios agentes y no uno**: Un solo agente que sabe todo necesita instrucciones larguísimas, y cada regla nueva puede romper una anterior. Con especialistas, cada uno tiene pocas instrucciones y sus propias pruebas. Se mejora uno sin tocar a los demás.
+- **Por qué las cuentas van en código**: Un modelo puede escribir un número muy convincente y equivocado. Si la cuenta es código, se puede repetir, revisar y explicar paso a paso. La IA decide qué calcular, pero nunca escribe el resultado.
+
 ## Herramientas
 Amazon Bedrock · Kubernetes
 
@@ -65,3 +93,5 @@ Amazon Bedrock · Kubernetes
 - [[daily-cloud-cost-agent|Agente de costos diarios de la nube]]
 - [[agent-for-soil-diagnosis|Agente para diagnóstico de suelos]]
 - [[lost-order-alerts|Avisos de pedidos perdidos]]
+- [[proposal-factory-with-ai-agents|Fábrica de propuestas con agentes]]
+- [[homeowners-assembly-assistant|Asistente para asambleas de vecinos]]

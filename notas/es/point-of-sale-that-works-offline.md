@@ -12,6 +12,14 @@ origen: pagina
 ## Qué es
 Una cadena de farmacias quería un sistema propio para sus tiendas, con control central. Diseñé la arquitectura para que cada tienda venda aunque no haya internet y la nube coordine. Es un diseño: no se construyó. Fechas: 2026.
 
+## Ficha
+- **Mercado**: Farmacias
+- **Empresa**: Una cadena de farmacias que quería un sistema propio en sus tiendas
+- **Hasta dónde llegó**: Diseño, no construido
+- **Mi papel**: Diseñé la arquitectura
+- **Tamaño**: 7 sesiones con quienes operan el sistema actual y un plan de 244 tareas en 15 hitos
+- **A quién le sirve**: Cualquier cadena de tiendas que no puede dejar de cobrar si se cae internet
+
 ## El reto
 Cambiar algo significaba ir tienda por tienda. Y una farmacia no puede dejar de vender porque se cayó internet.
 
@@ -46,8 +54,39 @@ La nube coordina, pero no autoriza cada venta. Una tienda no puede parar porque 
 ## Resultado
 Terminó en una arquitectura, un plan y una estimación. Siete sesiones con quienes operan el sistema actual tumbaron varios de mis supuestos antes de escribir código.
 
+## Números
+- **7** sesiones con quienes operan el sistema
+- **244** tareas en el plan, 37 sin estimar
+- **7.5 GB** la base central, más chica de lo esperado
+
 ## Lo que aprendí
 Una sincronización que falla en silencio es peor que una que se detiene.
+
+## Lo que creíamos y lo que encontramos
+| Lo que suponía el diseño | Lo que encontramos | Qué cambió |
+|---|---|---|
+| La factura sale con la venta | El cliente la pide después | Un portal de facturación aparte |
+| El administrador de equipos ya estaba pagado | No lo estaba | Revisar la herramienta y su costo |
+| Había una terminal bancaria conectada | No había | Integrarla pasó a ser trabajo nuevo |
+| Había que limpiar los datos de clientes | No se identificaba a quien compra | Primero capturarlos, con permiso |
+| Mover inventario era una sola tarea | Era un módulo completo | Cinco funciones prioritarias |
+
+## Las dos arquitecturas en la mesa
+| Pregunta | Programa instalado | Aplicación web |
+|---|---|---|
+| ¿Dónde guarda la venta? | En el servidor de la tienda | En el navegador o en un servidor local |
+| ¿Cómo se actualiza? | Equipo por equipo, por grupos | Desde un servidor central |
+| ¿En qué corre? | Windows | Windows, Linux o tabletas |
+| ¿Y la impresora y el lector? | Acceso directo | Se puede, pero había que probarlo |
+| ¿Dos cajas comparten inventario? | Sí, por el servidor local | Sin resolver si no hay servidor local |
+
+## Más a fondo
+- **Una venta sin internet, paso a paso**: La caja cobra y el servidor de la tienda guarda la venta ahí mismo. También la anota en una lista de pendientes. El cliente se va con su ticket. Cuando vuelve la conexión, la lista se envía en orden, y cada venta lleva una clave para que un reintento no la cuente doble.
+- **Sin internet y sin luz no es lo mismo**: Para la falta de internet basta con guardar local: la meta era aguantar hasta un mes, aunque nadie validó esa cifra. Contra un apagón, el programa no puede solo. Hace falta una batería y una base que no se dañe si se apaga a media venta.
+- **El cambio, en cuatro etapas**: Primero, copiar los datos actuales sin tocar nada. Segundo, ordenarlos en un modelo propio. Tercero, mantener esa copia siempre al día. Cuarto, tienda por tienda, usar los dos sistemas a la vez y compararlos. Solo la última etapa toca la operación, y se podía deshacer.
+- **Lo que quedó sin número, a propósito**: De las 244 tareas, 37 quedaron sin estimar. Salieron en las sesiones y todavía no había información para ponerles un número. Solo compras pasó de 9 a 23 tareas cuando vimos cómo funcionaba de verdad.
+- **La nube era la parte fácil**: La base central era pequeña: 7.5 GB, y unos 5 útiles. Lo difícil estaba en las tiendas: saber qué versión tiene cada equipo, actualizarlo sin parar la venta y recuperar sus datos si se quema un disco.
+- **En qué terminó**: En la última sesión el grupo se inclinó por la versión web, que propuso la gente que opera el sistema actual. No se decidió formalmente. La duda principal era cómo comparten la última pieza dos cajas de la misma tienda si cada una guarda en su propio navegador.
 
 ## Herramientas
 .NET · SQLite · Litestream · Aurora PostgreSQL · Amazon EventBridge · Apache Iceberg
@@ -57,3 +96,5 @@ Una sincronización que falla en silencio es peor que una que se detiene.
 - [[data-lake-assessment-for-energy|Assessment de data lake para energía]]
 - [[ml-platform-for-virus-images|Plataforma de ML para imágenes de virus]]
 - [[orderly-platform-shutdown|Cierre ordenado de una plataforma]]
+- [[stock-referee|Árbitro del inventario]]
+- [[every-channel-one-case|Todos los canales, un solo expediente]]

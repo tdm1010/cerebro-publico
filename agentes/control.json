@@ -1,0 +1,8 @@
+{
+  "_": "El tablero de los cuatro agentes. Se cambia aquí y se sube con herramientas/subir.sh. «persona» es cada visitante (por su conexión); los tokens leídos de la memoria guardada cuentan la décima parte, que es lo que cuestan.",
+  "portafolio": { "modelo": "claude-haiku-5-5", "esfuerzo": "low", "respuesta": 5000, "vueltas": 3, "persona": { "por_minuto": 8, "por_dia": 50, "tokens_por_dia": 400000 } },
+  "analista": { "modelo": "claude-haiku-5-5", "esfuerzo": "medium", "respuesta": 8000, "vueltas": 8, "persona": { "por_minuto": 8, "por_dia": 40, "tokens_por_dia": 600000 } },
+  "alba": { "modelo": "claude-haiku-5-5", "esfuerzo": "medium", "respuesta": 6000, "vueltas": 7, "persona": { "por_minuto": 10, "por_dia": 50, "tokens_por_dia": 600000 } },
+  "more": { "modelo": "claude-haiku-5-5", "esfuerzo": "medium", "respuesta": 6000, "vueltas": 1, "persona": { "por_minuto": 6, "por_dia": 30, "tokens_por_dia": 300000 } },
+  "todos": { "por_hora": 160, "por_dia": 600, "modelo_de_respaldo": "claude-haiku-5-5" }
+}
