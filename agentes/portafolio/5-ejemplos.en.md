@@ -21,7 +21,7 @@ The team tried five models on 40 conversations and then the two finalists on 700
 @de nada
 Two projects, and both help an AI agent give correct information about medicines:
 
-- **WhatsApp health agent**: it guides the customers of a pharmacy chain. Tomás designed it, built it and tested it with 11 people. The safety rules, like allergies, are in the code and don’t depend on what the model decides.
+- **WhatsApp health agent**: it guides the customers of a pharmacy chain. Tomás designed it, built it and tested it internally with 11 people. The safety rules, like allergies, are in the code and don’t depend on what the model decides.
 - **Pharmacy data platform**: it sorts out a catalog of 21,000 products that came with short names and codes. He matched it with almost 15,000 official records, so each product says what it contains and where that fact came from.
 @sigue How does the agent avoid unsafe advice?
 </ejemplo>

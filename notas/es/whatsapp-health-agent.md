@@ -9,14 +9,14 @@ origen: pagina
 # Agente de salud en WhatsApp
 
 ## Qué es
-Una cadena de farmacias quería orientar a sus clientes sin el riesgo de dar un mal consejo. El agente toma en cuenta las alergias y sus reglas de seguridad están en código. Lo diseñé, lo construí y lo probé con 11 personas. Fechas: 2026.
+Una cadena de farmacias quería orientar a sus clientes sin el riesgo de dar un mal consejo. El agente toma en cuenta las alergias y sus reglas de seguridad están en código. Lo diseñé, lo construí y lo probé internamente con 11 personas. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Farmacias
 - **Empresa**: Una cadena de farmacias que recibe dudas de salud por WhatsApp
 - **Tipo de trabajo**: Construido y probado con 11 personas
 - **Mi papel**: Lo diseñé, lo construí y lo probé
-- **Tamaño**: 1,078 documentos médicos, un catálogo de 21,000 productos y una prueba con 11 personas
+- **Tamaño**: 1,078 documentos médicos, un catálogo de 21,000 productos y una prueba interna con 11 personas
 - **A quién le sirve**: Cualquier servicio que contesta dudas delicadas por chat y no puede inventar
 
 ## El reto
@@ -76,7 +76,7 @@ Las reglas de seguridad están en código porque el modelo se las saltó dos vec
 - **Sucursales y mapa**: Mandan las más cercanas, con un enlace para llegar.
 
 ## Resultado
-Quedó construido y probado con 11 personas. En las pruebas, las respuestas con alguna frase sin respaldo bajaron de 30 % a 11 %.
+Quedó construido y probado en una prueba interna con 11 personas. En las pruebas, las respuestas con alguna frase sin respaldo bajaron de 30 % a 11 %.
 
 ## Números
 - **102** casos de prueba

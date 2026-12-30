@@ -21,7 +21,7 @@ El equipo probó cinco modelos con 40 conversaciones y después los dos finalist
 @de nada
 Dos proyectos, y los dos ayudan a que un agente de IA dé información correcta de medicinas:
 
-- **Agente de salud en WhatsApp**: orienta a los clientes de una cadena de farmacias. Tomás lo diseñó, lo construyó y lo probó con 11 personas. Las reglas de seguridad, como las alergias, están en el código y no dependen de lo que decida el modelo.
+- **Agente de salud en WhatsApp**: orienta a los clientes de una cadena de farmacias. Tomás lo diseñó, lo construyó y lo probó en una prueba interna con 11 personas. Las reglas de seguridad, como las alergias, están en el código y no dependen de lo que decida el modelo.
 - **Plataforma de datos para farmacias**: ordena un catálogo de 21,000 productos que venía con nombres cortos y claves. Lo cruzó con casi 15,000 registros oficiales, así cada producto dice qué contiene y de dónde salió ese dato.
 @sigue ¿Cómo evita el agente un mal consejo?
 </ejemplo>

@@ -9,14 +9,14 @@ origen: pagina
 # WhatsApp Health Agent
 
 ## What it is
-A pharmacy chain wanted to guide its customers without the risk of unsafe advice. The agent takes allergies into account, and its safety rules are written in code. I designed it, built it and tested it with 11 people. Dates: 2026.
+A pharmacy chain wanted to guide its customers without the risk of unsafe advice. The agent takes allergies into account, and its safety rules are written in code. I designed it, built it and tested it internally with 11 people. Dates: 2026.
 
 ## Project facts
 - **Market**: Pharmacy retail
 - **Company**: A pharmacy chain that gets health questions on WhatsApp
 - **Type of work**: Built and tested with 11 people
 - **My role**: I designed it, built it and tested it
-- **Size**: 1,078 medical documents, a catalog of 21,000 products and a test with 11 people
+- **Size**: 1,078 medical documents, a catalog of 21,000 products and an internal test with 11 people
 - **Who it helps**: Any service that answers delicate questions by chat and can’t make things up
 
 ## The challenge
@@ -76,7 +76,7 @@ The safety rules are in code because the model skipped them twice when they were
 - **Branches and map**: Send the nearest ones, with a link to get there.
 
 ## Result
-Built and tested with 11 people. In the tests, the answers with some unsupported claim went from 30% to 11%.
+Built and tested internally with 11 people. In the tests, the answers with some unsupported claim went from 30% to 11%.
 
 ## Numbers
 - **102** test cases
