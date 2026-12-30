@@ -57,3 +57,12 @@ test('analista: «en total» es la suma completa, no la de unos renglones', asyn
   assert.deepEqual(cifrasMal('**Hay 168 empleados en total**, repartidos en seis áreas.', C), ['168']); assert.deepEqual(cifrasMal('En total son 168 empleados.', C), ['168']); assert.deepEqual(cifrasMal('There are 168 people in total.', C), ['168']);
   assert.deepEqual(cifrasMal('**Hay 200 empleados en total**, en seis áreas. En total son 200 empleados.', C), []); assert.deepEqual(cifrasMal('Las tres primeras áreas suman 104 empleados en total. Marketing tiene 36.', C), []);
 });
+test('analista: una suma que el filtro no alcanza se rechaza antes de correrla', async () => {
+  const {sinFiltrar} = await import('../lib/analista.js');
+  assert.deepEqual(sinFiltrar(`SELECT p.name, COALESCE(SUM(oi.quantity),0) FROM products p LEFT JOIN order_items oi ON oi.product_id = p.product_id LEFT JOIN orders o ON o.order_id = oi.order_id AND o.status = 'completed' AND o.order_date >= '2026-09-01' GROUP BY p.product_id`), {suma:'order_items', filtro:'orders'});
+  for (const bien of [`SELECT p.name, SUM(CASE WHEN o.order_id IS NOT NULL THEN oi.quantity ELSE 0 END) FROM products p LEFT JOIN order_items oi ON oi.product_id = p.product_id LEFT JOIN orders o ON o.order_id = oi.order_id AND o.status = 'completed' GROUP BY 1`,
+    `SELECT p.name, SUM(oi.quantity) FROM products p JOIN order_items oi ON oi.product_id = p.product_id JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY p.product_id`,
+    `SELECT p.name, s.u FROM products p LEFT JOIN (SELECT oi.product_id, SUM(oi.quantity) u FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY 1) s ON s.product_id = p.product_id`,
+    `SELECT s.nombre, COUNT(d.id) FROM sucursales s LEFT JOIN dispensaciones d ON d.sucursal_id = s.id AND d.fecha >= '2026-11-01' GROUP BY s.id`]) assert.equal(sinFiltrar(bien), null, bien);
+});
+test('analista: en español el decimal va con punto', () => { const p = arma({modo:'analyst', idioma:1, empresa:'clinica', puesto:'analista', historia:[{de:'yo', t:'hola'}]}); assert.equal(p.limpia('@ Lideran con 3,9%\n- Son 1,526 citas.'), '@ Lideran con 3.9%\n- Son 1,526 citas.'); });
