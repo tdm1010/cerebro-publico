@@ -109,3 +109,7 @@ test('un diseño nunca sale como si estuviera en producción, tampoco dentro de 
   assert.deepEqual(P.at(-1).p.map(x => /producción/.test(x[1])), [false, true]);
   assert.equal(corre('@de nada\nEstos se comparan bien. Los tres están en producción.\n').de('parte').t[0], 'Estos se comparan bien.');
 });
+test('si preguntan por producción no empieza con «No.» ni sugiere hablar de lo que falta', () => {
+  const {P} = corre('@de pipeline-observability-agent\nNo. Tomás diseñó y dirigió la prueba de concepto.\n@sigue ¿Qué falta para llevarlo a producción? | ¿Cómo encuentra la causa?\n', pide('¿Y ya está en producción?'));
+  assert.deepEqual(P.find(p => p.k === 'parte').t, ['Tomás diseñó y dirigió la prueba de concepto.']); assert.deepEqual(P.find(p => p.k === 'sigue').q, ['¿Cómo encuentra la causa?']);
+});

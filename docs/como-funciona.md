@@ -137,7 +137,7 @@ Las instrucciones del agente están en [`agentes/portafolio`](../agentes/portafo
 
 El revisor es código, no otra IA. No cuesta y no se le puede convencer.
 
-<!-- diagrama: lib/verifica.js, lib/contrato.js | 893b0936cb -->
+<!-- diagrama: lib/verifica.js, lib/contrato.js | 18f9bd78ce -->
 ```mermaid
 flowchart TB
   accTitle: Qué se revisa antes de que salga
@@ -157,7 +157,7 @@ flowchart TB
   forma --> sale["Sale a la página"]
 ```
 
-Lo que faltó es, por ejemplo, «no se construyó» o «no hay resultados». Si la frase dice algo más, se quita solo ese pedazo. Si alguien pregunta directo si algo está en producción, el agente contesta la verdad y en corto. Un diseño nunca sale como si estuviera en producción.
+Lo que faltó es, por ejemplo, «no se construyó» o «no hay resultados». Si la frase dice algo más, se quita solo ese pedazo. Si alguien pregunta directo si algo está en producción, el agente contesta la verdad y en corto. Un diseño nunca sale como si estuviera en producción. Si la respuesta empieza con un «No.» a secas, se quita, porque la nota casi nunca lo dice. Las preguntas sugeridas que invitan a hablar de lo que falta tampoco salen.
 
 Tampoco pasa una cuenta de cuántos proyectos están en uso, porque ninguna nota la trae.
 
