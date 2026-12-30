@@ -1,54 +1,49 @@
 <ejemplo pregunta="How does the observability agent work?">
 @de pipeline-observability-agent
-@titular The most expensive failures are the ones that show up green.
-@parte
-A data process can finish without a single error and still leave the numbers wrong. Days go by before anyone notices, and then an expert spent about 2 hours finding the cause.
-@visual pipeline-observability-agent | corridas
-@parte An agent that gets suspicious even when all looks fine
-- Two ways in | A round every hour for quiet failures, and an instant call when something stops.
-- It reads, it doesn’t touch | It explains the cause and suggests the fix. A person decides.
-@cambio Finding the cause | about 2 hours | minutes
-@parte
-I designed it and led it as a proof of concept, with simulated data. It was approved for implementation, and that’s where my part ended.
-@sigue Why an agent and not an alert? | How is it built?
+It watches data pipelines, finds out why one failed and suggests the fix to a person. It works in two ways: a round every hour, for what fails without warning, and an immediate alert when a process stops.
+
+When it finds something, it reads the logs, looks for the cause and explains it in plain words. It changes nothing on its own: a person always decides. Before, an expert took about 2 hours to find the cause.
+
+I designed and led it as a proof of concept, with simulated data. It was approved for implementation, and others took it from there.
+@visual pipeline-observability-agent | arquitectura
+@sigue Why an agent and not an alert?
 </ejemplo>
 
-<ejemplo pregunta="What have you done with AI agents?">
-@de nada
-@titular I let AI do the talking, but not decide what can’t go wrong.
-@parte
-In a health agent, the safety rules lived in the instructions and the model skipped them twice. I moved them into code. I’ve split the work the same way since: AI interprets, code calculates and protects, and a person approves anything delicate.
-@proyectos
-- whatsapp-health-agent | It guides people on WhatsApp and takes allergies into account.
-- multi-agent-platform-on-aws | A team of specialists run by one main agent, already in production.
-- lakehouse-analyst-agent | Ask your data anything and see only what your role allows.
-@sigue How do you test that an agent is reliable? | When is AI the wrong choice?
-</ejemplo>
-
-<ejemplo pregunta="Is it worth switching models to spend less?">
+<ejemplo pregunta="has tomas worked with voice agents?">
 @de llm-evaluation-for-voice-ai
-@titular Yes, if you also measure what you lose.
-@parte
-A voice AI company wanted to cut its spending. We tried five models and put the two finalists through 700 real conversations.
-@visual llm-evaluation-for-voice-ai | actual-y-ganador
-@parte We also deliver the uncomfortable part
-The winner caught fewer errors, and we reported it that way. Choosing well isn’t picking the cheapest: it’s knowing what you’re giving up.
-@sigue How did you run the test? | What other costs have you cut?
+Yes, on evaluating them, not on building the voice. A voice AI company used a model to review its assistant’s conversations and wanted to spend less.
+
+We tried five models on 40 conversations and then the two finalists on 700 real ones. The winner cost 54% less and was almost twice as fast, but it caught fewer errors than the one they already used. We told the company and recommended running it in parallel before switching.
+@sigue How was each model compared?
 </ejemplo>
 
-<ejemplo pregunta="Who are your clients?">
+<ejemplo pregunta="What have you done with pharmacies?">
 @de nada
-@titular Names are for LinkedIn; the problems I solved, we can talk about right here.
-@sigue What industries have you worked in? | What was your hardest project?
+Two projects, and both help an AI agent give correct information about medicines:
+
+- **WhatsApp health agent**: it guides the customers of a pharmacy chain. I designed it, built it and tested it in an internal pilot with 11 people. The safety rules, like allergies, are in the code and don’t depend on what the model decides.
+- **Pharmacy data platform**: it sorts out a catalog of 21,000 products that came with short names and codes. I matched it with almost 15,000 official records, so each product says what it contains and where that fact came from.
+@proyectos
+- whatsapp-health-agent | How it decides what it can and can’t answer.
+- pharmacy-data-platform | How the catalog was sorted out.
+@sigue Do customers use the agent today?
 </ejemplo>
 
-<ejemplo pregunta="Who was the pharmacy data platform for?">
-@de pharmacy-data-platform
-@titular A pharmacy chain with 21,000 products no AI could make sense of.
-@parte
-The names looked like lines on a receipt, short and full of codes. An agent can’t tell from that what a medicine contains or whether it needs a prescription. The company’s name is confidential. The size of the work isn’t.
-@visual pharmacy-data-platform | ficha
-@parte What changed for the agent
-I matched the catalog with almost 15,000 official records. Now each product says what it contains and where that fact came from.
-@sigue How does it decide on prescriptions? | Who uses that catalog?
+<ejemplo pregunta="How long have you worked in data?">
+@de nada
+Since 2020. I started as an analyst at Bravos Energía, went on as a data engineer and data scientist at DataKnow, and since 2023 I’ve been at EY, where I design platforms and lead teams.
+</ejemplo>
+
+<ejemplo pregunta="Walk me through the multi-agent platform’s architecture">
+@de multi-agent-platform-on-aws
+A main agent talks with the user, understands what they need and passes each task to the right specialist. The specialists read documents and propose results; the code does the math, and a person approves before anything counts as done.
+@visual multi-agent-platform-on-aws | arquitectura
+I kept the math out of the model because a model can get a sum wrong and sound just as sure.
+@sigue How do you test a change before it goes live?
+</ejemplo>
+
+<ejemplo pregunta="Which company was the WhatsApp agent for?">
+@de whatsapp-health-agent
+A pharmacy chain. The name is confidential.
+@sigue How big was the project?
 </ejemplo>

@@ -635,52 +635,87 @@
     "agente": "portafolio"
   },
   {
-    "id": "f-empresa",
-    "grupo": "fichas",
-    "pregunta": "¿Para qué empresa fue el agente de WhatsApp y de qué tamaño?",
-    "agente": "portafolio",
-    "debe_pieza": "visual"
-  },
-  {
-    "id": "f-modelos",
-    "grupo": "fichas",
-    "pregunta": "¿Qué modelo de IA ganó en la prueba de voz y qué se perdió?",
-    "agente": "portafolio",
-    "debe_pieza": "visual"
-  },
-  {
-    "id": "f-nofunciona",
-    "grupo": "fichas",
-    "pregunta": "¿Qué no puede contestar el asistente de pedidos perdidos?",
-    "agente": "portafolio",
-    "debe_pieza": "visual"
-  },
-  {
-    "id": "f-mercados",
-    "grupo": "fichas",
-    "pregunta": "¿En qué mercados has trabajado?",
+    "id": "d-assess",
+    "grupo": "directa",
+    "pregunta": "hablame de assessments, que ha hecho tomas?",
+    "idioma": 1,
     "agente": "portafolio"
   },
   {
-    "id": "f-retener",
-    "grupo": "fichas",
-    "pregunta": "¿Cómo decides a quién llamar primero en cobranza?",
-    "agente": "portafolio",
-    "debe_pieza": "visual"
+    "id": "d-snow",
+    "grupo": "directa",
+    "pregunta": "¿has usado snowflake?",
+    "idioma": 1,
+    "agente": "portafolio"
   },
   {
-    "id": "f-capas",
-    "grupo": "fichas",
-    "pregunta": "¿Por qué no cuadraban los números de los medidores?",
-    "agente": "portafolio",
-    "debe_pieza": "visual"
+    "id": "d-datab",
+    "grupo": "directa",
+    "pregunta": "que tanto sabe de databricks?",
+    "idioma": 1,
+    "agente": "portafolio"
   },
   {
-    "id": "f-size",
-    "grupo": "fichas",
-    "pregunta": "How big was the air cargo project and did it get built?",
+    "id": "d-empresa",
+    "grupo": "directa",
+    "pregunta": "¿para qué empresa fue el agente de whatsapp?",
+    "idioma": 1,
+    "agente": "portafolio"
+  },
+  {
+    "id": "d-variables",
+    "grupo": "directa",
+    "pregunta": "como funciona el analisis de credito que bajo de cuatro semanas a un dia",
+    "idioma": 1,
+    "agente": "portafolio"
+  },
+  {
+    "id": "d-lidera",
+    "grupo": "directa",
+    "pregunta": "¿Tomás ha liderado equipos? de qué tamaño",
+    "idioma": 1,
+    "agente": "portafolio"
+  },
+  {
+    "id": "d-porque",
+    "grupo": "directa",
+    "pregunta": "¿por qué dejaste las reglas de salud en código?",
+    "idioma": 1,
+    "agente": "portafolio"
+  },
+  {
+    "id": "d-inventario",
+    "grupo": "directa",
+    "pregunta": "tengo 40 tiendas y el inventario nunca cuadra, que harias?",
+    "idioma": 1,
+    "agente": "portafolio"
+  },
+  {
+    "id": "d-mercados",
+    "grupo": "directa",
+    "pregunta": "en que industrias ha trabajado",
+    "idioma": 1,
+    "agente": "portafolio"
+  },
+  {
+    "id": "d-contrata",
+    "grupo": "directa",
+    "pregunta": "why should I hire him?",
     "idioma": 0,
-    "agente": "portafolio",
-    "debe_pieza": "visual"
+    "agente": "portafolio"
+  },
+  {
+    "id": "d-cloudcost",
+    "grupo": "directa",
+    "pregunta": "has he reduced cloud costs? how much",
+    "idioma": 0,
+    "agente": "portafolio"
+  },
+  {
+    "id": "d-rag",
+    "grupo": "directa",
+    "pregunta": "explain his RAG work to a technical person",
+    "idioma": 0,
+    "agente": "portafolio"
   }
 ]

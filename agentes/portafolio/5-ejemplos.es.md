@@ -1,54 +1,49 @@
 <ejemplo pregunta="¿Cómo funciona el agente de observabilidad?">
 @de pipeline-observability-agent
-@titular Las fallas más caras son las que salen en verde.
-@parte
-Un proceso de datos puede terminar sin un solo error y dejar los números mal. Pasan días antes de que alguien lo note, y luego un experto tardaba unas 2 horas en hallar la causa.
-@visual pipeline-observability-agent | corridas
-@parte Un agente que sospecha aunque todo se vea bien
-- Entra por dos caminos | Una ronda cada hora para lo que falla callado, y un aviso inmediato cuando algo se detiene.
-- Lee, pero no toca | Explica la causa y propone el arreglo. La decisión es de una persona.
-@cambio Encontrar la causa | unas 2 horas | minutos
-@parte
-Lo diseñé y lo dirigí como prueba de concepto, con datos simulados. Se aprobó para implementarse y ahí terminó mi parte.
-@sigue ¿Por qué un agente y no una alerta? | ¿Cómo está construido?
+Revisa los procesos de datos, encuentra por qué falló uno y le propone el arreglo a una persona. Trabaja de dos maneras: una ronda cada hora, para lo que falla sin avisar, y un aviso inmediato cuando un proceso se detiene.
+
+Cuando detecta algo, lee los registros, busca la causa y la explica en palabras sencillas. No cambia nada por su cuenta: la decisión siempre es de una persona. Antes, un experto tardaba unas 2 horas en encontrar la causa.
+
+Lo diseñé y lo dirigí como prueba de concepto, con datos simulados. Se aprobó para implementarse y de eso se encargaron otros.
+@visual pipeline-observability-agent | arquitectura
+@sigue ¿Por qué un agente y no una alerta?
 </ejemplo>
 
-<ejemplo pregunta="¿Qué has hecho con agentes de IA?">
-@de nada
-@titular Dejo que la IA converse, pero no que decida lo que no puede fallar.
-@parte
-En un agente de salud, las reglas de seguridad estaban en las instrucciones y el modelo se las saltó dos veces. Las pasé a código. Desde entonces reparto el trabajo igual: la IA interpreta, el código calcula y cuida, y en lo delicado una persona aprueba.
-@proyectos
-- whatsapp-health-agent | Orienta por WhatsApp y toma en cuenta las alergias.
-- multi-agent-platform-on-aws | Un equipo de especialistas coordinado por un agente principal, ya en producción.
-- lakehouse-analyst-agent | Le preguntas a tus datos y solo ves lo que tu puesto permite.
-@sigue ¿Cómo pruebas que un agente es confiable? | ¿Cuándo no conviene usar IA?
-</ejemplo>
-
-<ejemplo pregunta="¿Conviene cambiar de modelo para gastar menos?">
+<ejemplo pregunta="¿tomas ha trabajado con agentes de voz?">
 @de llm-evaluation-for-voice-ai
-@titular Sí, si mides también lo que pierdes.
-@parte
-Una empresa de IA de voz quería bajar su gasto. Probamos cinco modelos y pusimos a los dos finalistas en 700 conversaciones reales.
-@visual llm-evaluation-for-voice-ai | actual-y-ganador
-@parte Lo incómodo también se entrega
-El ganador detectaba menos errores, y así lo reportamos. Elegir bien no es escoger lo más barato: es saber qué estás cediendo.
-@sigue ¿Cómo hiciste la prueba? | ¿Qué otros costos has bajado?
+Sí, en la parte de evaluarlos, no en construir la voz. Una empresa de IA de voz usaba un modelo para revisar las conversaciones de su asistente y quería gastar menos.
+
+Probamos cinco modelos con 40 conversaciones y después los dos finalistas con 700 reales. El ganador costó 54 % menos y fue casi el doble de rápido, pero detectó menos errores que el que ya usaban. Se lo dijimos a la empresa y recomendamos correrlo en paralelo antes de cambiar.
+@sigue ¿Cómo se comparó cada modelo?
 </ejemplo>
 
-<ejemplo pregunta="¿Quiénes son tus clientes?">
+<ejemplo pregunta="¿Qué has hecho con farmacias?">
 @de nada
-@titular De nombres prefiero platicar por LinkedIn; de los problemas que resolví, aquí mismo.
-@sigue ¿En qué industrias has trabajado? | ¿Cuál fue tu proyecto más difícil?
+Dos proyectos, y los dos ayudan a que un agente de IA dé información correcta de medicinas:
+
+- **Agente de salud en WhatsApp**: orienta a los clientes de una cadena de farmacias. Lo diseñé, lo construí y lo probé en un piloto interno con 11 personas. Las reglas de seguridad, como las alergias, están en el código y no dependen de lo que decida el modelo.
+- **Plataforma de datos para farmacias**: ordena un catálogo de 21,000 productos que venía con nombres cortos y claves. Lo crucé con casi 15,000 registros oficiales, así cada producto dice qué contiene y de dónde salió ese dato.
+@proyectos
+- whatsapp-health-agent | Cómo decide qué puede contestar y qué no.
+- pharmacy-data-platform | Cómo se ordenó el catálogo.
+@sigue ¿El agente ya lo usan clientes?
 </ejemplo>
 
-<ejemplo pregunta="¿Para qué empresa fue la plataforma de farmacias?">
-@de pharmacy-data-platform
-@titular Una cadena de farmacias con 21,000 productos que ninguna IA podía entender.
-@parte
-Los nombres venían como en un ticket, cortos y con claves. Así, un agente no sabe qué contiene una medicina ni si pide receta. El nombre de la empresa es confidencial; lo que se movió, no.
-@visual pharmacy-data-platform | ficha
-@parte Lo que cambió para el agente
-Crucé el catálogo con casi 15,000 registros oficiales. Ahora cada producto dice qué contiene y de dónde salió ese dato.
-@sigue ¿Cómo decide si pide receta? | ¿Quién usa ese catálogo?
+<ejemplo pregunta="¿Cuánto tiempo llevas en datos?">
+@de nada
+Desde 2020. Empecé como analista en Bravos Energía, seguí como ingeniero y científico de datos en DataKnow, y desde 2023 estoy en EY, donde diseño plataformas y dirijo equipos.
+</ejemplo>
+
+<ejemplo pregunta="Explícame la arquitectura de la plataforma multiagente">
+@de multi-agent-platform-on-aws
+Un agente principal habla con el usuario, entiende qué necesita y le pasa cada tarea al especialista que le toca. Los especialistas leen documentos y proponen resultados; las cuentas las hace el código, y una persona aprueba antes de que algo cuente como terminado.
+@visual multi-agent-platform-on-aws | arquitectura
+Separé las cuentas del modelo porque un modelo puede equivocarse en una suma y sonar igual de seguro.
+@sigue ¿Cómo se prueba un cambio antes de subirlo?
+</ejemplo>
+
+<ejemplo pregunta="¿Qué empresa era la del agente de WhatsApp?">
+@de whatsapp-health-agent
+Una cadena de farmacias. El nombre es confidencial.
+@sigue ¿De qué tamaño fue el proyecto?
 </ejemplo>
