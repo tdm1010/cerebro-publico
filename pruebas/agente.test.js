@@ -113,3 +113,10 @@ test('si preguntan por producción no empieza con «No.» ni sugiere hablar de l
   const {P} = corre('@de pipeline-observability-agent\nNo. Tomás diseñó y dirigió la prueba de concepto.\n@sigue ¿Qué falta para llevarlo a producción? | ¿Cómo encuentra la causa?\n', pide('¿Y ya está en producción?'));
   assert.deepEqual(P.find(p => p.k === 'parte').t, ['Tomás diseñó y dirigió la prueba de concepto.']); assert.deepEqual(P.find(p => p.k === 'sigue').q, ['¿Cómo encuentra la causa?']);
 });
+test('no habla de sus notas, no sugiere lo ya preguntado y una lista no lleva el dibujo de uno solo', () => {
+  const platica = [{q:'¿Cómo evaluó los modelos para la IA de voz?'}];
+  const {P} = corre('@de llm-evaluation-for-voice-ai\nLa primera ronda descarta y la segunda decide. Las notas no ordenan esto por dificultad.\n@sigue ¿Cómo se comparó cada modelo?\n| ¿Qué recomendó al final?\n', pide('¿Por qué primero 40 conversaciones y luego 700?', {platica}));
+  assert.deepEqual(P.find(p => p.k === 'parte').t, ['La primera ronda descarta y la segunda decide.']); assert.deepEqual(P.find(p => p.k === 'sigue').q, ['¿Qué recomendó al final?']);
+  const L = corre('@de nada\nSon tres.\n\n- **Agente de salud en WhatsApp**: orienta a clientes.\n- **Agente Lakehouse Analyst**: consulta datos.\n- **Agente de observabilidad de pipelines**: encuentra fallas.\n@visual whatsapp-health-agent | arquitectura\n', pide('que tipos de agente has hecho?')).P;
+  assert.ok(!L.some(p => p.k === 'visual')); assert.equal(tema('que tipos de agente has hecho?', 1).proyectos.length, 15); assert.equal(tema('¿Cómo funciona el agente de salud?', 1), null);
+});

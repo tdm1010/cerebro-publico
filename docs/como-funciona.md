@@ -20,7 +20,7 @@ La idea de fondo es una: **la IA redacta y el código decide**. Las cifras, los 
 
 La página no sabe nada de IA: manda la pregunta y dibuja lo que regresa. El servidor junta lo que hace falta, habla con Claude, revisa la respuesta y la manda por partes.
 
-<!-- diagrama: api/chat.js, api/estado.js, lib/modos.js, lib/agente.js, vercel.json | c6b2f741d5 -->
+<!-- diagrama: api/chat.js, api/estado.js, lib/modos.js, lib/agente.js, vercel.json | bc59054114 -->
 ```mermaid
 flowchart TB
   accTitle: El panorama
@@ -64,7 +64,7 @@ El cerebro tiene hoy esto:
 
 El modelo piensa, pide lo que le falta y contesta. Cada parte de la respuesta sale en cuanto pasa la revisión, por eso el primer párrafo aparece antes de que termine el resto.
 
-<!-- diagrama: api/chat.js, lib/agente.js, lib/motor.js, lib/contrato.js, lib/control.js | 874b4e683c -->
+<!-- diagrama: api/chat.js, lib/agente.js, lib/motor.js, lib/contrato.js, lib/control.js | d795cc3bb2 -->
 ```mermaid
 sequenceDiagram
   accTitle: Una pregunta al agente del portafolio
@@ -103,7 +103,7 @@ Una pestaña abierta desde antes del 30 de diciembre de 2026 pregunta de una for
 
 Esto es un RAG (primero busca en mis notas y luego escribe con lo que encontró), pero sin base vectorial. Con este número de notas cabe algo mejor: el modelo siempre tiene a la vista un resumen de **todos** los proyectos, y aparte se le dan completas las notas que más vienen al caso.
 
-<!-- diagrama: lib/agente.js, lib/buscar.js, agentes/portafolio/temas.json | 93e9046c91 -->
+<!-- diagrama: lib/agente.js, lib/buscar.js, agentes/portafolio/temas.json | 724eda4182 -->
 ```mermaid
 flowchart TB
   accTitle: Cómo encuentra la información
@@ -137,7 +137,7 @@ Las instrucciones del agente están en [`agentes/portafolio`](../agentes/portafo
 
 El revisor es código, no otra IA. No cuesta y no se le puede convencer.
 
-<!-- diagrama: lib/verifica.js, lib/contrato.js | 18f9bd78ce -->
+<!-- diagrama: lib/verifica.js, lib/contrato.js | ea5559aae1 -->
 ```mermaid
 flowchart TB
   accTitle: Qué se revisa antes de que salga
@@ -159,7 +159,7 @@ flowchart TB
 
 Lo que faltó es, por ejemplo, «no se construyó» o «no hay resultados». Si la frase dice algo más, se quita solo ese pedazo. Si alguien pregunta directo si algo está en producción, el agente contesta la verdad y en corto. Un diseño nunca sale como si estuviera en producción. Si la respuesta empieza con un «No.» a secas, se quita, porque la nota casi nunca lo dice. Las preguntas sugeridas que invitan a hablar de lo que falta tampoco salen.
 
-Tampoco pasa una cuenta de cuántos proyectos están en uso, porque ninguna nota la trae.
+Tampoco pasa una cuenta de cuántos proyectos están en uso, porque ninguna nota la trae, ni una frase que hable de las notas («las notas no dicen…»). Una lista de proyectos no lleva el dibujo de uno solo, y una pregunta que ya se hizo en la plática no se vuelve a sugerir.
 
 En una lista, las cifras de cada renglón y el «en producción» se comparan con la nota de **su** proyecto. Así no se le pega a uno el resultado de otro.
 

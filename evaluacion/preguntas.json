@@ -799,5 +799,63 @@
     "agente": "portafolio",
     "largo": 420,
     "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b"
+  },
+  {
+    "id": "dificil",
+    "grupo": "negocio",
+    "pregunta": "¿Cuál fue su proyecto más difícil?",
+    "agente": "portafolio",
+    "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b|\\bnotas\\b|no se midi|nunca|no lleg|en manos de"
+  },
+  {
+    "id": "retos",
+    "grupo": "negocio",
+    "pregunta": "cuales son los retos mas grandes de Tomas?",
+    "agente": "portafolio",
+    "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b|\\bnotas\\b|no se midi|nunca|no lleg|en manos de"
+  },
+  {
+    "id": "tipos",
+    "grupo": "negocio",
+    "pregunta": "que tipos de agente has hecho?",
+    "agente": "portafolio",
+    "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b|\\bnotas\\b|no se midi|nunca|no lleg|en manos de",
+    "debe": "15"
+  },
+  {
+    "id": "ingenieria",
+    "grupo": "negocio",
+    "pregunta": "¿Qué has hecho en Ingeniería de datos?",
+    "agente": "portafolio",
+    "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b|\\bnotas\\b|no se midi|nunca|no lleg|en manos de"
+  },
+  {
+    "id": "frameworks",
+    "grupo": "tecnico",
+    "pregunta": "Que frameworks me podrias decir que Tomas conoce mas o tiene mas experiencia con respecto a IA?",
+    "agente": "portafolio",
+    "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b|\\bnotas\\b|no se midi|nunca|no lleg|en manos de"
+  },
+  {
+    "id": "ml",
+    "grupo": "tecnico",
+    "pregunta": "Y sabe hacer modelos de Machine learning tradicionales?",
+    "agente": "portafolio",
+    "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b|\\bnotas\\b|no se midi|nunca|no lleg|en manos de"
+  },
+  {
+    "id": "voz",
+    "grupo": "tecnico",
+    "pregunta": "¿Cómo evaluó los modelos para la IA de voz?",
+    "agente": "portafolio",
+    "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b|\\bnotas\\b|no se midi|nunca|no lleg|en manos de"
+  },
+  {
+    "id": "voz2",
+    "grupo": "tecnico",
+    "pregunta": "¿Por qué primero 40 conversaciones y luego 700?",
+    "agente": "portafolio",
+    "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b|\\bnotas\\b|no se midi|nunca|no lleg|en manos de",
+    "sigue": "voz"
   }
 ]
