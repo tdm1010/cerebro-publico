@@ -29,6 +29,12 @@ El tope de dinero del mes se pone en la consola de Anthropic. Es el último fren
 - **Portafolio**: cada cifra y cada proyecto se comparan con las notas antes de salir (`lib/verifica.js`).
 - **Moré AI**: una crisis recibe siempre la misma respuesta, con los teléfonos de ayuda (`lib/modos.js`).
 
+## Lo que se guarda
+
+Con `REGISTRO=1`, `lib/registro.js` guarda cada consulta en un almacén privado, sin decir de quién es, y la borra a los 90 días. Del portafolio guarda la pregunta y un resumen de la respuesta; del analista, solo la pregunta; de la Dra. Alba y de Moré AI, solo que hubo una. La evaluación manda `prueba:true` y no se guarda.
+
+Para leerlas: `vercel env run -e development -- node herramientas/consultas.js 30`. Con `--todo` salen también las respuestas.
+
 ## Cómo se cambia
 
 1. Edita el archivo.
