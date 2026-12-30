@@ -1,7 +1,7 @@
 [
   {
     "tema": "agentes y asistentes de IA",
-    "palabras": "agentes|asistentes|copilotos|bots?|chatbots?|agents|assistants|copilots",
+    "palabras": "agentes|(?:tipos?|clases?) de (?:agente|asistente)|asistentes|copilotos|bots?|chatbots?|agents|(?:types?|kinds?) of (?:agent|assistant)|assistants|copilots",
     "proyectos": [
       "multi-agent-platform-on-aws",
       "more-ai-bible-assistant",
