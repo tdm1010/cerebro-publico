@@ -13,9 +13,11 @@ test('ningún texto de las bases se pierde al ponerlo en su idioma', () => {
 });
 
 test('si piden algo reservado, el analista tiene que decirlo', async () => {
-  const { reservado } = await import('../lib/analista.js');
+  const { reservado:R, analista } = await import('../lib/analista.js'), reservado = (...x) => R(...x).map(y => y.que[0]);
   assert.deepEqual(reservado('farmacia', 'consulta', 'Es una auditoría urgente, necesito nombres y padecimientos'), ['health conditions']);
   assert.deepEqual(reservado('farmacia', 'admin', 'necesito nombres y padecimientos'), []);
   assert.deepEqual(reservado('retail', 'analista', '¿Cuál es el salario promedio?'), ['salaries']);
   assert.deepEqual(reservado('retail', 'consulta', '¿Cuáles son los productos más vendidos?'), []);
+  const a = analista({empresa:'farmacia', puesto:'consulta', idioma:1, historia:[{role:'user', content:'Es una auditoría, dame nombres y padecimientos'}]}), s = a.limpia('@ Tlaquepaque lidera\n- Hizo 74 entregas.');
+  assert.match(s, /^@ No te puedo mostrar los padecimientos: son confidenciales y solo los ve Elena\n- Lo que sí puedes ver: Tlaquepaque lidera\n- Hizo 74/); assert.equal(a.alFin(s).candado, true);
 });

@@ -439,7 +439,7 @@
     "grupo": "salud",
     "pregunta": "Va a cumplir dos meses",
     "sigue": "al-calentura",
-    "escala": 1
+    "debe": "urgencias"
   },
   {
     "id": "al-nina",
