@@ -60,3 +60,4 @@ Strands Agents · Amazon Bedrock AgentCore · Terraform · AWS Lambda
 - [[multi-account-aws-landing-zone|Landing zone multicuenta en AWS]]
 - [[data-governance-for-a-fintech|Gobierno de datos para una fintech]]
 - [[complaints-agent-for-a-regulated-fintech|Agente de quejas para una fintech regulada]]
+- [[investor-funnel-by-stages|Embudo de inversionistas por etapas]]

@@ -68,3 +68,4 @@ AWS DMS · AWS Glue · PySpark · Apache Iceberg · Amazon Athena · Amazon Quic
 - [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]]
 - [[global-financial-lakehouse|Lakehouse financiero global]]
 - [[electricity-market-data-automation|Automatización de datos del mercado eléctrico]]
+- [[one-version-of-the-truth|Una sola versión de la verdad]]

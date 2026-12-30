@@ -48,7 +48,7 @@ Empty is better than guessed: at customs, a made-up figure costs more than a mis
 - **Empty rather than guessed**: At customs, a made-up figure costs more than a missing one.
 - **No new screen**: The team already works with email and Excel.
 
-## What went wrong and how it was solved
+## What could fail and how the design handles it
 - **The volume was misunderstood**: When we clarified it, the estimated cost doubled. Now I ask for volumes in writing.
 
 ## Result
@@ -66,3 +66,4 @@ Amazon Textract · Amazon Bedrock · AWS Step Functions · DynamoDB · AWS CDK
 - [[rag-for-complex-documents|RAG for Complex Documents]]
 - [[children-s-health-assistant|Children’s Health Assistant]]
 - [[ai-search-review-for-education|AI Search Review for Education]]
+- [[tender-reader|Tender Reader]]

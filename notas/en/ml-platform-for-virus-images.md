@@ -51,3 +51,5 @@ AWS · Databricks
 - [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]]
 - [[point-of-sale-that-works-offline|Point of Sale that Works Offline]]
 - [[orderly-platform-shutdown|Orderly Platform Shutdown]]
+- [[stock-referee|Stock Referee]]
+- [[every-channel-one-case|Every Channel, One Case]]

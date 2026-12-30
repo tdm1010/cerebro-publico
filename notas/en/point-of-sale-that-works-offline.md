@@ -57,3 +57,5 @@ A sync that fails silently is worse than one that stops.
 - [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]]
 - [[ml-platform-for-virus-images|ML Platform for Virus Images]]
 - [[orderly-platform-shutdown|Orderly Platform Shutdown]]
+- [[stock-referee|Stock Referee]]
+- [[every-channel-one-case|Every Channel, One Case]]

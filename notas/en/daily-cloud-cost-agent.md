@@ -65,3 +65,5 @@ OpenClaw · Docker · Node.js · AWS Cost Explorer · Amazon SES
 - [[app-testing-agent|App Testing Agent]]
 - [[agent-for-soil-diagnosis|Agent for Soil Diagnosis]]
 - [[lost-order-alerts|Lost Order Alerts]]
+- [[proposal-factory-with-ai-agents|Proposal Factory with AI Agents]]
+- [[homeowners-assembly-assistant|Homeowners’ Assembly Assistant]]

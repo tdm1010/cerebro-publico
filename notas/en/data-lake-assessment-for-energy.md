@@ -89,3 +89,5 @@ AWS · Apache Iceberg · dbt · AWS Lake Formation
 - [[ml-platform-for-virus-images|ML Platform for Virus Images]]
 - [[point-of-sale-that-works-offline|Point of Sale that Works Offline]]
 - [[orderly-platform-shutdown|Orderly Platform Shutdown]]
+- [[stock-referee|Stock Referee]]
+- [[every-channel-one-case|Every Channel, One Case]]

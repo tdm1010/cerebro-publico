@@ -71,3 +71,4 @@ AWS Glue · Data Quality · Pulumi
 - [[multi-account-aws-landing-zone|Multi-Account AWS Landing Zone]]
 - [[agents-for-a-cybersecurity-company|Agents for a Cybersecurity Company]]
 - [[complaints-agent-for-a-regulated-fintech|Complaints Agent for a Regulated Fintech]]
+- [[investor-funnel-by-stages|Investor Funnel by Stages]]

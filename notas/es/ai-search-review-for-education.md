@@ -59,3 +59,4 @@ Amazon Bedrock · Aurora PostgreSQL · pgvector · AWS Lambda
 - [[rag-for-complex-documents|RAG para documentos complejos]]
 - [[children-s-health-assistant|Asistente de salud infantil]]
 - [[air-waybills-to-customs|De guías aéreas a la aduana]]
+- [[tender-reader|Lector de licitaciones]]

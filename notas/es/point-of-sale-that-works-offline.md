@@ -57,3 +57,5 @@ Una sincronización que falla en silencio es peor que una que se detiene.
 - [[data-lake-assessment-for-energy|Assessment de data lake para energía]]
 - [[ml-platform-for-virus-images|Plataforma de ML para imágenes de virus]]
 - [[orderly-platform-shutdown|Cierre ordenado de una plataforma]]
+- [[stock-referee|Árbitro del inventario]]
+- [[every-channel-one-case|Todos los canales, un solo expediente]]

@@ -57,3 +57,5 @@ Amazon Redshift · AWS Step Functions · AWS Lambda · Amazon SQS · Amazon S3 �
 - [[finops-dashboards-on-aws|Tableros de FinOps en AWS]]
 - [[e-commerce-data-lake|Data lake de e-commerce]]
 - [[pharmacy-data-platform|Plataforma de datos para farmacias]]
+- [[ask-your-dashboard|Pregúntale a tu tablero]]
+- [[sales-counter-copilot|Copiloto del mostrador]]

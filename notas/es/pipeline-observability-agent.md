@@ -110,3 +110,5 @@ Amazon Bedrock AgentCore · Strands Agents · AWS Lambda · API Gateway · SNS �
 - [[daily-cloud-cost-agent|Agente de costos diarios de la nube]]
 - [[agent-for-soil-diagnosis|Agente para diagnóstico de suelos]]
 - [[lost-order-alerts|Avisos de pedidos perdidos]]
+- [[proposal-factory-with-ai-agents|Fábrica de propuestas con agentes]]
+- [[homeowners-assembly-assistant|Asistente para asambleas de vecinos]]

@@ -63,3 +63,5 @@ Terraform · Amazon RDS · Amazon S3 · AWS Glue · Amazon Athena
 - [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]]
 - [[ml-platform-for-virus-images|ML Platform for Virus Images]]
 - [[point-of-sale-that-works-offline|Point of Sale that Works Offline]]
+- [[stock-referee|Stock Referee]]
+- [[every-channel-one-case|Every Channel, One Case]]

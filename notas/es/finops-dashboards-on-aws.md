@@ -76,3 +76,5 @@ FinOps · AWS Glue · Amazon Athena · Amazon QuickSight
 - [[e-commerce-data-lake|Data lake de e-commerce]]
 - [[pharmacy-data-platform|Plataforma de datos para farmacias]]
 - [[sales-data-warehouse|Data warehouse de ventas]]
+- [[ask-your-dashboard|Pregúntale a tu tablero]]
+- [[sales-counter-copilot|Copiloto del mostrador]]

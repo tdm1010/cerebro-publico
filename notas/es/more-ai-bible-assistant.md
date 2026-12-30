@@ -74,4 +74,5 @@ El error caro no es el modelo de IA, es partir mal el texto.
 - [[children-s-health-assistant|Asistente de salud infantil]]
 - [[ai-search-review-for-education|Revisión de búsqueda con IA para educación]]
 - [[air-waybills-to-customs|De guías aéreas a la aduana]]
+- [[tender-reader|Lector de licitaciones]]
 - [[demo-more-ai|Demo de Moré AI]]

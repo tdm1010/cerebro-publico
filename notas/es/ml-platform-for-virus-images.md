@@ -51,3 +51,5 @@ AWS · Databricks
 - [[data-lake-assessment-for-energy|Assessment de data lake para energía]]
 - [[point-of-sale-that-works-offline|Punto de venta que funciona sin internet]]
 - [[orderly-platform-shutdown|Cierre ordenado de una plataforma]]
+- [[stock-referee|Árbitro del inventario]]
+- [[every-channel-one-case|Todos los canales, un solo expediente]]

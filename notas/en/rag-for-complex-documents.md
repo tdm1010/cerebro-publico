@@ -55,3 +55,4 @@ RAG · Databricks · LangChain
 - [[children-s-health-assistant|Children’s Health Assistant]]
 - [[ai-search-review-for-education|AI Search Review for Education]]
 - [[air-waybills-to-customs|Air Waybills to Customs]]
+- [[tender-reader|Tender Reader]]

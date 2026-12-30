@@ -61,3 +61,4 @@ Amazon Bedrock · AgentCore · LangGraph · Aurora PostgreSQL · DynamoDB · Ter
 - [[rag-for-complex-documents|RAG for Complex Documents]]
 - [[ai-search-review-for-education|AI Search Review for Education]]
 - [[air-waybills-to-customs|Air Waybills to Customs]]
+- [[tender-reader|Tender Reader]]

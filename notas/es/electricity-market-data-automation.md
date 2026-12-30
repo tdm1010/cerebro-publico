@@ -50,3 +50,4 @@ Python · SQL
 - [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]]
 - [[global-financial-lakehouse|Lakehouse financiero global]]
 - [[contact-center-data-platform|Plataforma de datos para contact center]]
+- [[one-version-of-the-truth|Una sola versión de la verdad]]

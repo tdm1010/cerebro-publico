@@ -66,3 +66,4 @@ Amazon Bedrock AgentCore · Bedrock Guardrails · Amazon Comprehend · MCP · Te
 - [[multi-account-aws-landing-zone|Landing zone multicuenta en AWS]]
 - [[data-governance-for-a-fintech|Gobierno de datos para una fintech]]
 - [[agents-for-a-cybersecurity-company|Agentes para una empresa de ciberseguridad]]
+- [[investor-funnel-by-stages|Embudo de inversionistas por etapas]]

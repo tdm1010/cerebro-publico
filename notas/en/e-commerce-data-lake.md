@@ -72,3 +72,5 @@ Amazon S3 · AWS Glue · Athena · Metabase
 - [[finops-dashboards-on-aws|FinOps Dashboards on AWS]]
 - [[pharmacy-data-platform|Pharmacy Data Platform]]
 - [[sales-data-warehouse|Sales Data Warehouse]]
+- [[ask-your-dashboard|Ask Your Dashboard]]
+- [[sales-counter-copilot|Sales Counter Copilot]]

@@ -16,3 +16,5 @@ Proyectos en esta área:
 - [[ml-platform-for-virus-images|Plataforma de ML para imágenes de virus]]: Una farmacéutica global
 - [[point-of-sale-that-works-offline|Punto de venta que funciona sin internet]]: Un diseño: la venta nunca espera a la nube
 - [[orderly-platform-shutdown|Cierre ordenado de una plataforma]]: Respaldar, verificar, apagar y al final borrar
+- [[stock-referee|Árbitro del inventario]]: Un diseño: no vender dos veces la misma última caja
+- [[every-channel-one-case|Todos los canales, un solo expediente]]: Una propuesta: que el cliente no repita su historia

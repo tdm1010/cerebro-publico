@@ -47,7 +47,7 @@ Alerts first and the chat later. If you have to ask, the order is already lost.
 - **Read the changes, without touching the systems**: So as not to slow down the ones that sell.
 - **Watch the watcher**: The most important alarm is the one that says the copy stopped.
 
-## What went wrong and how it was solved
+## What could fail and how the design handles it
 - **The first design revolved around the chat**: In the third version I turned it around: first the alert.
 
 ## Result
@@ -66,3 +66,5 @@ AWS DMS · Apache Iceberg · Amazon Athena · AWS Lambda · Amazon Bedrock · MC
 - [[app-testing-agent|App Testing Agent]]
 - [[daily-cloud-cost-agent|Daily Cloud Cost Agent]]
 - [[agent-for-soil-diagnosis|Agent for Soil Diagnosis]]
+- [[proposal-factory-with-ai-agents|Proposal Factory with AI Agents]]
+- [[homeowners-assembly-assistant|Homeowners’ Assembly Assistant]]

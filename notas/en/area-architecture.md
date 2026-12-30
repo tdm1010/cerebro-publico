@@ -16,3 +16,5 @@ Projects in this area:
 - [[ml-platform-for-virus-images|ML Platform for Virus Images]]: A global pharmaceutical company
 - [[point-of-sale-that-works-offline|Point of Sale that Works Offline]]: A design: the sale never waits for the cloud
 - [[orderly-platform-shutdown|Orderly Platform Shutdown]]: Back up, verify, turn off and then delete
+- [[stock-referee|Stock Referee]]: A design: don’t sell the same last box twice
+- [[every-channel-one-case|Every Channel, One Case]]: A proposal: the customer doesn’t repeat their story

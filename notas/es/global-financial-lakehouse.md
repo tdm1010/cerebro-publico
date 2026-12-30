@@ -60,3 +60,4 @@ Azure Databricks · PySpark · Unity Catalog · Azure Data Factory
 - [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]]
 - [[contact-center-data-platform|Plataforma de datos para contact center]]
 - [[electricity-market-data-automation|Automatización de datos del mercado eléctrico]]
+- [[one-version-of-the-truth|Una sola versión de la verdad]]

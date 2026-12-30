@@ -48,7 +48,7 @@ Mejor vacío que adivinado: en la aduana, un dato inventado cuesta más que uno 
 - **Vacío antes que adivinado**: En la aduana, un dato inventado cuesta más que uno que falta.
 - **Sin pantalla nueva**: El equipo ya trabaja con correo y Excel.
 
-## Qué salió mal y cómo se resolvió
+## Qué podía fallar y cómo lo resuelve el diseño
 - **El volumen estaba mal entendido**: Al aclararlo, el costo estimado se duplicó. Desde entonces pido los volúmenes por escrito.
 
 ## Resultado
@@ -66,3 +66,4 @@ Amazon Textract · Amazon Bedrock · AWS Step Functions · DynamoDB · AWS CDK
 - [[rag-for-complex-documents|RAG para documentos complejos]]
 - [[children-s-health-assistant|Asistente de salud infantil]]
 - [[ai-search-review-for-education|Revisión de búsqueda con IA para educación]]
+- [[tender-reader|Lector de licitaciones]]

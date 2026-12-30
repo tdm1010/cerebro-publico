@@ -17,3 +17,4 @@ Projects in this area:
 - [[children-s-health-assistant|Children’s Health Assistant]]: It guides parents, it doesn’t diagnose
 - [[ai-search-review-for-education|AI Search Review for Education]]: Similar isn’t the same as relevant
 - [[air-waybills-to-customs|Air Waybills to Customs]]: A design: from PDF to the Excel they already use
+- [[tender-reader|Tender Reader]]: A proposal: from hours of reading to a daily summary

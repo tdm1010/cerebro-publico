@@ -59,3 +59,5 @@ Strands Agents · Amazon Bedrock AgentCore · Aurora PostgreSQL · MongoDB · Dy
 - [[app-testing-agent|Agente que prueba una app]]
 - [[daily-cloud-cost-agent|Agente de costos diarios de la nube]]
 - [[lost-order-alerts|Avisos de pedidos perdidos]]
+- [[proposal-factory-with-ai-agents|Fábrica de propuestas con agentes]]
+- [[homeowners-assembly-assistant|Asistente para asambleas de vecinos]]

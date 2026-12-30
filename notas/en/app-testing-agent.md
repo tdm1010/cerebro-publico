@@ -61,3 +61,5 @@ Strands Agents · Amazon Bedrock · Amazon Nova Act · Playwright
 - [[daily-cloud-cost-agent|Daily Cloud Cost Agent]]
 - [[agent-for-soil-diagnosis|Agent for Soil Diagnosis]]
 - [[lost-order-alerts|Lost Order Alerts]]
+- [[proposal-factory-with-ai-agents|Proposal Factory with AI Agents]]
+- [[homeowners-assembly-assistant|Homeowners’ Assembly Assistant]]

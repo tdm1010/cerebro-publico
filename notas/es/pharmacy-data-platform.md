@@ -80,3 +80,5 @@ Amazon S3 · AWS Glue · Amazon Athena · dbt · Apache Iceberg · Terraform
 - [[finops-dashboards-on-aws|Tableros de FinOps en AWS]]
 - [[e-commerce-data-lake|Data lake de e-commerce]]
 - [[sales-data-warehouse|Data warehouse de ventas]]
+- [[ask-your-dashboard|Pregúntale a tu tablero]]
+- [[sales-counter-copilot|Copiloto del mostrador]]

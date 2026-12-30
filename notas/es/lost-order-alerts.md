@@ -47,7 +47,7 @@ Primero los avisos y después el chat. Si hay que preguntar, el pedido ya se per
 - **Leer los cambios, sin tocar los sistemas**: Para no frenar a los que venden.
 - **Vigilar al vigilante**: La alarma más importante es la que dice que la copia se detuvo.
 
-## Qué salió mal y cómo se resolvió
+## Qué podía fallar y cómo lo resuelve el diseño
 - **El primer diseño giraba alrededor del chat**: En la tercera versión lo volteé: primero el aviso.
 
 ## Resultado
@@ -66,3 +66,5 @@ AWS DMS · Apache Iceberg · Amazon Athena · AWS Lambda · Amazon Bedrock · MC
 - [[app-testing-agent|Agente que prueba una app]]
 - [[daily-cloud-cost-agent|Agente de costos diarios de la nube]]
 - [[agent-for-soil-diagnosis|Agente para diagnóstico de suelos]]
+- [[proposal-factory-with-ai-agents|Fábrica de propuestas con agentes]]
+- [[homeowners-assembly-assistant|Asistente para asambleas de vecinos]]

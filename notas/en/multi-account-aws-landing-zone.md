@@ -80,3 +80,4 @@ AWS Organizations · Terraform · Amazon EventBridge · AWS Lambda
 - [[data-governance-for-a-fintech|Data Governance for a Fintech]]
 - [[agents-for-a-cybersecurity-company|Agents for a Cybersecurity Company]]
 - [[complaints-agent-for-a-regulated-fintech|Complaints Agent for a Regulated Fintech]]
+- [[investor-funnel-by-stages|Investor Funnel by Stages]]
