@@ -69,6 +69,7 @@ In the proof of concept, a diagnosis went from about 2 hours to minutes. It work
 
 ## In more detail
 - **My role**: technical lead and architect. I designed the solution and led the team that built it, in three short stages.
+- **Who else took part**: a team. I designed and led, and the team built. I don’t give colleagues’ names.
 - **Why the silent failure matters**: when a step stops, the alert goes off by itself. The expensive case is when everything ends in green and the data is wrong. It costs twice: first nobody notices, sometimes for days or weeks, and then an expert spends hours looking for where it began.
 - **Inside the agent**: it runs on Bedrock AgentCore, built with Strands Agents, with an open model. It knows beforehand which columns each table should have and which files should be at each stage. That is how it can notice a difference even when there is no error.
 - **Its tools, one by one**: read the Spark logs, read the code of the job that ran, query what the data warehouse records, see the list of files, and send the incident card. Four read and one notifies. None of them changes data or runs a process again.
