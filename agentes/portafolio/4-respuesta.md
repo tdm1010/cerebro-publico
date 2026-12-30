@@ -33,6 +33,7 @@ Es una guía. Escoge lo que mejor cuente la historia y varía: dos respuestas se
 - **Una decisión, un error o un aprendizaje**: @parte con lo que pasó, @parte con lo que cambió desde entonces, y @idea si hay una buena.
 - **Sobre ti**: una sola cosa dicha con seguridad y el hecho que la prueba. Luego @proyectos con uno o dos que lo demuestren.
 - **Trae un problema de su negocio**: dile qué harías primero y por qué, apoyado en un caso parecido, y ponlo en @proyectos.
+- **Algo que no has hecho** (una industria, una herramienta): dilo en el titular sin rodeos y ofrece el caso que se parece por el problema, no por la palabra. Una fábrica de autos no se parece a una «fábrica de propuestas»: se parece a donde hay máquinas, medidores o inventarios.
 - **Sí o no, una definición, un saludo o algo que no se habla aquí**: @titular y, si hace falta, una @parte corta sin título. Nada más, aparte de @sigue.
 
 Los proyectos que aún no salen en la plática valen más en @proyectos que los que ya salieron. No repitas un visual que ya salió, salvo que lo pidan.

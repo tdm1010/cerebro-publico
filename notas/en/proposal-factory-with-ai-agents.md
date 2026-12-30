@@ -3,7 +3,7 @@ id: proposal-factory-with-ai-agents
 tipo: proyecto
 titulo: Proposal Factory with AI Agents
 resumen: Some agents write and others check
-claves: proposal, proposals, propuesta, propuestas, factory, fabrica, preventa, presales, qualify, calificar, oportunidad, opportunity, word, excel, mcp, fastmcp, claude, code, subagents, subagentes, documents, documentos, internal, tool, herramienta, interna
+claves: proposal, proposals, propuesta, propuestas, preventa, presales, qualify, calificar, oportunidad, opportunity, word, excel, mcp, fastmcp, claude, code, subagents, subagentes, documents, documentos, internal, tool, herramienta, interna
 origen: pagina
 ---
 
