@@ -73,7 +73,7 @@ Lo más difícil es siempre conectar los sistemas en producción de forma segura
 - **Amazon SNS**: Manda la tarjeta de incidente por correo.
 
 ## Resultado
-En la prueba de concepto, un diagnóstico pasó de unas 2 horas a minutos. Funcionó de principio a fin con datos simulados, y se mostró atrapando un cambio en los archivos de las dos formas: la silenciosa y la que detiene el proceso. Se presentó y se aprobó para pasar a implementación, que no hizo mi equipo.
+En la prueba de concepto, un diagnóstico pasó de unas 2 horas a minutos. Funcionó de principio a fin con datos simulados, y se mostró atrapando un cambio en los archivos de las dos formas: la silenciosa y la que detiene el proceso. Se presentó y se aprobó para pasar a implementación. Mi parte terminó ahí: implementarla quedó en manos de otros.
 
 ## Más a fondo
 - **Mi papel**: líder técnico y arquitecto. Diseñé la solución y dirigí al equipo que la construyó, en tres etapas cortas. Las decisiones de diseño fueron mías.
@@ -91,7 +91,7 @@ En la prueba de concepto, un diagnóstico pasó de unas 2 horas a minutos. Funci
 - **La tarjeta de incidente**: dice qué trabajo falló, la gravedad, la descripción de lo que pasó y cómo resolverlo. Sale por SNS y llega como correo a quien esté suscrito. Si hay varios problemas, vienen en la misma tarjeta.
 - **Un ejemplo inventado**: el archivo de pedidos trae la columna «dia_entrega» en lugar de «fecha_entrega». El proceso no se detiene y deja la fecha vacía. En la ronda, el agente compara las columnas, ve el cambio de nombre, y sugiere aceptar los dos nombres y volver a cargar ese archivo.
 - **Cómo se probó**: con tres corridas sobre datos simulados. Una sana, una con un cambio silencioso en las columnas y otra con un cambio que detenía el proceso. No se midió con todo tipo de fallas.
-- **Cómo terminó**: la prueba de concepto funcionó de principio a fin, se presentó bien y se aprobó para pasar a implementación. Esa implementación no la hizo mi equipo, así que no cuento cómo quedó ni digo que esté en producción. Tampoco hablo de contratos ni de montos.
+- **Cómo terminó**: la prueba de concepto funcionó de principio a fin, se presentó bien y se aprobó para pasar a implementación. Mi parte y la de mi equipo terminaron ahí. Implementarla quedó en manos de otros, así que no cuento cómo quedó ni digo que esté en producción. Tampoco hablo de contratos ni de montos.
 - **Lo más difícil**: siempre es conectar los sistemas en producción de forma segura y eficiente, porque llegar a las fuentes para poder vigilarlas no es sencillo. En esta prueba los datos eran simulados, así que esa conexión le toca a la implementación.
 - **Qué le faltaría para llegar a producción (propuesto, no hecho)**: comprobar que acierta la causa en una lista de fallas conocidas; revisar que use bien sus herramientas y se recupere si una falla; calificar si su razonamiento es fiel a los registros; provocar datos mal formados y caídas; poner permisos, un registro de lo que hace y límites; medir cuánto tiempo ahorra; y al final un piloto con un equipo.
 - **Cómo crecería (propuesto, no hecho)**: un equipo central construye una vez la base común: el disparador, el agente, su memoria, su identidad y las herramientas básicas. Cada equipo la adapta a su proceso y a sus fallas de siempre, porque nadie conoce un proceso mejor que quien lo cuida. Un agente puede cuidar varios procesos pequeños, y uno con mucho volumen tiene el suyo.
