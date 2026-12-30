@@ -14,7 +14,7 @@ Llevo la arquitectura de datos de una biofarmacéutica de Estados Unidos. Diseñ
 ## Ficha
 - **Mercado**: Biofarmacéutica
 - **Empresa**: Una biofarmacéutica de Estados Unidos, en EY
-- **Hasta dónde llegó**: En curso: es mi puesto actual
+- **Tipo de trabajo**: En curso: es mi puesto actual
 - **Mi papel**: Arquitecto de datos
 - **Tamaño**: 6 desarrolladores, dos países
 - **A quién le sirve**: Equipos en varios países que construyen lo mismo

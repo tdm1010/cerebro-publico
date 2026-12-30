@@ -14,7 +14,7 @@ Quería respuestas de IA en las que pudiera confiar al estudiar la Biblia, así 
 ## Ficha
 - **Mercado**: IA y estudio de la Biblia
 - **Empresa**: Producto propio, abierto por invitación
-- **Hasta dónde llegó**: Funcionando, por invitación
+- **Tipo de trabajo**: Funcionando, por invitación
 - **Mi papel**: Lo diseñé y lo construí
 - **Tamaño**: Una app para web, iPhone y Android
 - **A quién le sirve**: Cualquier asistente que deba citar sus fuentes con exactitud

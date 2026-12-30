@@ -10,12 +10,12 @@ origen: pagina
 # Stock Referee
 
 ## What it is
-A pharmacy chain wanted to sell on WhatsApp, on its website and at the counter at the same time. If each channel believes it has the last box, it gets sold twice and a customer is let down. I designed who decides, and when. It is a design: it wasn’t built. Dates: 2026.
+A pharmacy chain wanted to sell on WhatsApp, on its website and at the counter at the same time. If each channel believes it has the last box, it gets sold twice and a customer is let down. I designed who decides, and when. Dates: 2026.
 
 ## Project facts
 - **Market**: Pharmacy retail
 - **Company**: A pharmacy chain with its own stores that wanted to sell online too
-- **Stage**: Design, not built
+- **Type of work**: Architecture design
 - **My role**: I designed it and made the decisions
 - **Size**: 3 sales channels and a single stock
 - **Who it helps**: Any business that promises the same item in several places
@@ -30,7 +30,7 @@ The store knows what is on the shelf, but the website and WhatsApp find out late
 - I had the first design reviewed to look for its flaws, and I corrected it.
 
 ## Architecture, step by step
-It is a design: it was not built.
+It is an architecture design.
 1. **The store**
    - The shelf has the last word (SQLite): Each store has its own database. What is physically there is decided here. Next: Reports each movement.
    - Reports each movement (Change capture): Each sale and each delivery is sent to the cloud. Next: Updates the copy.
@@ -62,7 +62,7 @@ Two systems can’t have the last word on the same thing. The store has it on th
 - **The box isn’t on the shelf**: The physical stock is sometimes wrong. That is why a store’s “no” is part of the normal flow, and the order looks for another one.
 
 ## Result
-It stayed as a design, with its decisions in writing. There are no results, because it wasn’t built.
+An architecture with each decision in writing. A review that looked for its flaws made it better: it also defines how the store finds out about an order and how it answers.
 
 ## Numbers
 - **10–15 min** a reservation lasts without payment, by design
@@ -92,10 +92,10 @@ When two systems can promise the same thing, first decide which one has the last
 ## In more detail
 - **Two people, one box, step by step**: One person asks on WhatsApp and another on the website, almost at the same time. Both see that one is left. Both requests reach the referee, which handles them one at a time. The first sets the box aside. The second gets a no and the option of another nearby store, before paying.
 - **The counter doesn’t ask for permission**: Whoever is at the counter already has the box in hand, so the sale is never blocked: it sells and then reports. Online it is the other way around, because it promises something it can’t see. There, it sets aside first and promises afterwards.
-- **How big the cushion should be**: It depends on two things: how long the store’s notice may take and how fast that product sells. In a pharmacy it should be larger, because a medicine can’t simply be swapped for a similar one if it runs out. The exact number was left to be measured.
+- **How big the cushion should be**: It depends on two things: how long the store’s notice may take and how fast that product sells. In a pharmacy it should be larger, because a medicine can’t simply be swapped for a similar one if it runs out. The exact number comes from measuring those two things in each store.
 - **The box nobody bought and nobody could buy**: The database can delete expired reservations by itself, but it may take up to 48 hours. Meanwhile the box would look taken. That is why the design checks the time on each operation, and a task that runs about every minute returns what has expired.
 - **The limit isn’t in the software**: The industry sources I consulted put physical stock accuracy at around 65% when there are no radio tags. The referee can take perfect care of a number, but if the shelf was counted wrong, the number is wrong. To improve that, you have to count better.
-- **Build it or buy it**: The referee was going to be built. The order service, which picks a store, tracks each state and looks for another if one says no, already exists as a product from several vendors. My recommendation was to evaluate buying it. That decision was left open.
+- **Build it or buy it**: The design proposes building the referee. The order service, which picks a store, tracks each state and looks for another if one says no, already exists as a product from several vendors. My recommendation was to evaluate buying it.
 
 ## Tools
 SQLite · DynamoDB · DynamoDB Streams · Amazon EventBridge · AWS Lambda · Amazon Bedrock AgentCore

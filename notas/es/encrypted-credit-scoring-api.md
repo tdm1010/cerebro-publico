@@ -14,7 +14,7 @@ Los datos de crédito son delicados. Ayudé a construir el servicio que entrega 
 ## Ficha
 - **Mercado**: Crédito
 - **Empresa**: Una empresa de información crediticia
-- **Hasta dónde llegó**: Pasó a producción en 2023
+- **Tipo de trabajo**: Pasó a producción en 2023
 - **Mi papel**: Parte del equipo, de las pruebas a producción
 - **Tamaño**: Decenas de millones de calificaciones listas para consultar
 - **A quién le sirve**: Quien entrega datos delicados a otros sistemas

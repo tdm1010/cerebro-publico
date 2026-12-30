@@ -14,7 +14,7 @@ Ayuda a la empresa a identificar virus en imágenes de laboratorio. Construí su
 ## Ficha
 - **Mercado**: Farmacéutica, laboratorio
 - **Empresa**: Una farmacéutica global, en EY
-- **Hasta dónde llegó**: Se construyó la base
+- **Tipo de trabajo**: Base de la plataforma, construida
 - **Mi papel**: Construí la base de la plataforma en AWS
 - **Tamaño**: Tres partes que corren por separado
 - **A quién le sirve**: Cualquier proceso donde alguien revisa imágenes una por una

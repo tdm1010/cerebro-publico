@@ -16,4 +16,4 @@ Proyectos en esta área:
 - [[data-governance-for-a-fintech|Gobierno de datos para una fintech]]: Datos de préstamos que revisan su calidad
 - [[agents-for-a-cybersecurity-company|Agentes para una empresa de ciberseguridad]]: Muchos clientes, sin mezclar sus datos
 - [[complaints-agent-for-a-regulated-fintech|Agente de quejas para una fintech regulada]]: Un diseño: la seguridad fue primero
-- [[investor-funnel-by-stages|Embudo de inversionistas por etapas]]: Casi todo diseño: gasta solo cuando el interés es serio
+- [[investor-funnel-by-stages|Embudo de inversionistas por etapas]]: Un diseño por etapas: gasta solo cuando el interés es serio

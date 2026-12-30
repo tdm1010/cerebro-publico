@@ -14,7 +14,7 @@ Poner a trabajar un modelo de crédito nuevo tomaba de 6 a 9 meses, porque cada 
 ## Ficha
 - **Mercado**: Crédito
 - **Empresa**: Una empresa de información crediticia
-- **Hasta dónde llegó**: Desplegado en producción en octubre de 2023
+- **Tipo de trabajo**: Desplegado en producción en octubre de 2023
 - **Mi papel**: Parte del diseño y del desarrollo
 - **Tamaño**: Dos modelos integrados, tres ambientes
 - **A quién le sirve**: Empresas donde cada modelo nuevo empieza de cero
@@ -91,7 +91,7 @@ La meta: un modelo nuevo trabajando en 2 meses, en lugar de 6 a 9.
 - **Solo lo que cambió**: La tabla tenía decenas de millones de personas. Calificar a todas cada vez era lento y caro, así que el proceso compara lo nuevo con lo que ya tenía y trabaja solo con quienes cambiaron. En una corrida sin cambios terminó en unos 7 minutos.
 - **El vacío que escondía cambios**: Al comparar dos tablas, la forma de siempre no trata dos vacíos como iguales. Escondía unos cambios e inventaba otros. Cambiamos la forma de comparar y dejamos la razón escrita en el código.
 - **El modelo se mueve, no se vuelve a entrenar**: Entre ambientes viaja el mismo modelo. Si se entrenara otra vez en cada uno, lo que llega a producción no sería lo que se probó. Al llegar, se prueba con un ejemplo guardado.
-- **Del diseño a producción**: La plataforma pasó del diseño a producción en unos cinco meses de 2023. Los dos meses por cada modelo nuevo eran la meta; no tengo una medición.
+- **Del diseño a producción**: La plataforma pasó del diseño a producción en unos cinco meses de 2023. La meta era que cada modelo nuevo tomara dos meses.
 
 ## Herramientas
 Databricks · MLOps · MLflow · Delta Lake

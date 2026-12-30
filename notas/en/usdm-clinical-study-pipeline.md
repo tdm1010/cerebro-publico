@@ -14,7 +14,7 @@ The documents of a clinical study had to be typed again before they could be sha
 ## Project facts
 - **Market**: Pharma, clinical research
 - **Company**: A pharmaceutical company, at EY
-- **Stage**: Built
+- **Type of work**: Built
 - **My role**: I built the whole process
 - **Size**: 3 to 6 minutes for each run
 - **Who it helps**: Organizations that copy the same document into several systems

@@ -4,7 +4,7 @@ It watches data pipelines, finds out why one failed and suggests the fix to a pe
 
 When it finds something, it reads the logs, looks for the cause and explains it in plain words. It changes nothing on its own: a person always decides. Before, an expert took about 2 hours to find the cause.
 
-Tomás designed and led it as a proof of concept, with simulated data. It was approved for implementation, and others took it from there.
+Tomás designed and led it as a proof of concept, with simulated data. It was presented and approved for implementation.
 @visual pipeline-observability-agent | arquitectura
 @sigue Why an agent and not an alert?
 </ejemplo>
@@ -21,9 +21,9 @@ The team tried five models on 40 conversations and then the two finalists on 700
 @de nada
 Two projects, and both help an AI agent give correct information about medicines:
 
-- **WhatsApp health agent**: it guides the customers of a pharmacy chain. Tomás designed it, built it and tested it in an internal pilot with 11 people. The safety rules, like allergies, are in the code and don’t depend on what the model decides.
+- **WhatsApp health agent**: it guides the customers of a pharmacy chain. Tomás designed it, built it and tested it internally with 11 people. The safety rules, like allergies, are in the code and don’t depend on what the model decides.
 - **Pharmacy data platform**: it sorts out a catalog of 21,000 products that came with short names and codes. He matched it with almost 15,000 official records, so each product says what it contains and where that fact came from.
-@sigue Do customers use the agent today?
+@sigue How does the agent avoid unsafe advice?
 </ejemplo>
 
 <ejemplo pregunta="How long has he worked in data?">
@@ -43,4 +43,19 @@ Tomás kept the math out of the model because a model can get a sum wrong and so
 @de whatsapp-health-agent
 A pharmacy chain. The name is confidential.
 @sigue How big was the project?
+</ejemplo>
+
+<ejemplo pregunta="Is the stock referee in production?">
+@de stock-referee
+His work there was the architecture design. Tomás defined who decides when the website, WhatsApp and the counter want the same last box: the store says what is there, and the referee says what can be promised online.
+@sigue How does the referee set a box aside?
+</ejemplo>
+
+<ejemplo pregunta="Tell me about the fintech complaints agent">
+@de complaints-agent-for-a-regulated-fintech
+Tomás designed the architecture of an agent to answer complaints and requests at a regulated fintech. The design removes personal data before the AI sees it, and code calculates how reliable each answer is. Anything uncertain goes to a person.
+
+He also delivered the analysis of more than 30 threats and a guide for 12 kinds of incident.
+@visual complaints-agent-for-a-regulated-fintech | arquitectura
+@sigue How is personal data removed?
 </ejemplo>

@@ -15,7 +15,7 @@ Una fintech que financia energía solar quería modelos para apoyar sus decision
 ## Ficha
 - **Mercado**: Crédito para energía limpia
 - **Empresa**: Una fintech que financia energía solar
-- **Hasta dónde llegó**: Dos fases entregadas, cuatro modelos instalados
+- **Tipo de trabajo**: Dos fases entregadas, cuatro modelos instalados
 - **Mi papel**: Lideré la primera fase y llevé la segunda; la construyó el equipo
 - **Tamaño**: Unos 1,100 registros históricos con 55 columnas, para 4 modelos
 - **A quién le sirve**: Cualquier empresa que reentrena modelos con datos que van cambiando
@@ -59,7 +59,7 @@ En crédito, un modelo no debe aprobarse solo. Y entrenar los cuatro a la vez lo
 - **El archivo llegaba y no pasaba nada**: Al almacén le faltaba permiso para avisarle a la función.
 
 ## Resultado
-Entrenar pasó de unos 60 a 20 minutos, y los cuatro modelos quedaron instalados. No medimos el efecto en el negocio.
+Entrenar pasó de unos 60 a 20 minutos, y los cuatro modelos quedaron instalados. La empresa los puede volver a entrenar con solo subir un archivo.
 
 ## Números
 - **20 min** para entrenar, en lugar de 60

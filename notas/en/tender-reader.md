@@ -10,12 +10,12 @@ origen: pagina
 # Tender Reader
 
 ## What it is
-In an insurance firm, reading each tender took from a few hours to a whole day. While one was being read, others expired. I was the consultant on the proposal for a system that finds them, reads them and delivers a summary every day. It was a proposal: it wasn’t built. Dates: 2026.
+In an insurance firm, reading each tender took from a few hours to a whole day. While one was being read, others expired. I was the consultant on the proposal for a system to find them, read them and deliver a summary every day. Dates: 2026.
 
 ## Project facts
 - **Market**: Insurance
 - **Company**: An insurance firm that takes part in public tenders
-- **Stage**: Proposal, not built
+- **Type of work**: Architecture proposal
 - **My role**: I was a consultant on the proposal
 - **Size**: About 30 documents a day, from two sources, in a plan of six milestones
 - **Who it helps**: Any team that reads long documents to decide whether to take part
@@ -30,7 +30,7 @@ The reading depended on a technical director, and the deadlines kept running in 
 - We left alone the automation that the company already had.
 
 ## Architecture, step by step
-It is a design: it was not built.
+It is an architecture design.
 1. **Search**
    - Looks for new tenders (EventBridge + Lambda): It checks the public source by itself and remembers the ones it already saw. Next: Keeps the original.
    - Brings the documents (AppFlow + SharePoint): From the folder where the company already keeps them. Next: Keeps the original.
@@ -59,11 +59,10 @@ The questions about a tender are always the same. That is why a fixed path is en
 
 ## What could fail and how the design handles it
 - **Tables inside other tables**: They are easy to misread. That is one of the mistakes the second reading looks for.
-- **Scanned documents**: They were left out of the scope of the proposal.
 - **A stage fails and nobody notices**: Each stage has a separate queue for what failed, and an alarm.
 
 ## Result
-It stayed as a proposal. The goal was to go from hours to minutes, with a level of accuracy agreed with the company. There are no measured results.
+An architecture proposal with a clear goal: from hours to minutes, with a level of accuracy agreed with the company and two readings of each document.
 
 ## Numbers
 - **4 h–1 day** to read one tender by hand

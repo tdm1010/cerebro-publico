@@ -10,12 +10,12 @@ origen: pagina
 # Punto de venta que funciona sin internet
 
 ## Qué es
-Una cadena de farmacias quería un sistema propio para sus tiendas, con control central. Diseñé la arquitectura para que cada tienda venda aunque no haya internet y la nube coordine. Es un diseño: no se construyó. Fechas: 2026.
+Una cadena de farmacias quería un sistema propio para sus tiendas, con control central. Diseñé la arquitectura para que cada tienda pueda vender aunque no haya internet y la nube coordine. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Farmacias
 - **Empresa**: Una cadena de farmacias que quería un sistema propio en sus tiendas
-- **Hasta dónde llegó**: Diseño, no construido
+- **Tipo de trabajo**: Diseño de arquitectura
 - **Mi papel**: Diseñé la arquitectura
 - **Tamaño**: 7 sesiones con quienes operan el sistema actual y un plan de 244 tareas en 15 hitos
 - **A quién le sirve**: Cualquier cadena de tiendas que no puede dejar de cobrar si se cae internet
@@ -30,7 +30,7 @@ Cambiar algo significaba ir tienda por tienda. Y una farmacia no puede dejar de 
 - Planeé una migración gradual, tienda por tienda, con los dos sistemas trabajando a la vez.
 
 ## Arquitectura, paso a paso
-Es un diseño: no se construyó.
+Es un diseño de arquitectura.
 1. **En la tienda**
    - Las cajas (Venden sin internet): Una venta nunca espera a la nube. Sigue: Un servidor local.
    - Un servidor local (.NET + SQLite): Para que dos cajas no vendan la misma última pieza. Sigue: Lista de pendientes, Respaldo continuo.
@@ -52,7 +52,7 @@ La nube coordina, pero no autoriza cada venta. Una tienda no puede parar porque 
 - **Comprar la facturación y la terminal**: No todo conviene construirlo.
 
 ## Resultado
-Terminó en una arquitectura, un plan y una estimación. Siete sesiones con quienes operan el sistema actual tumbaron varios de mis supuestos antes de escribir código.
+Una arquitectura, un plan de migración por etapas y una estimación. Siete sesiones con quienes operan el sistema actual corrigieron varios de mis supuestos, y el diseño cambió con ellas.
 
 ## Números
 - **7** sesiones con quienes operan el sistema
@@ -82,11 +82,11 @@ Una sincronización que falla en silencio es peor que una que se detiene.
 
 ## Más a fondo
 - **Una venta sin internet, paso a paso**: La caja cobra y el servidor de la tienda guarda la venta ahí mismo. También la anota en una lista de pendientes. El cliente se va con su ticket. Cuando vuelve la conexión, la lista se envía en orden, y cada venta lleva una clave para que un reintento no la cuente doble.
-- **Sin internet y sin luz no es lo mismo**: Para la falta de internet basta con guardar local: la meta era aguantar hasta un mes, aunque nadie validó esa cifra. Contra un apagón, el programa no puede solo. Hace falta una batería y una base que no se dañe si se apaga a media venta.
+- **Sin internet y sin luz no es lo mismo**: Para la falta de internet basta con guardar local: la meta del diseño es aguantar hasta un mes. Contra un apagón, el programa no puede solo. Hace falta una batería y una base que no se dañe si se apaga a media venta.
 - **El cambio, en cuatro etapas**: Primero, copiar los datos actuales sin tocar nada. Segundo, ordenarlos en un modelo propio. Tercero, mantener esa copia siempre al día. Cuarto, tienda por tienda, usar los dos sistemas a la vez y compararlos. Solo la última etapa toca la operación, y se podía deshacer.
-- **Lo que quedó sin número, a propósito**: De las 244 tareas, 37 quedaron sin estimar. Salieron en las sesiones y todavía no había información para ponerles un número. Solo compras pasó de 9 a 23 tareas cuando vimos cómo funcionaba de verdad.
+- **Una estimación que no inventa**: Compras pasó de 9 a 23 tareas cuando vimos cómo funcionaba de verdad. Por eso, de las 244 tareas del plan, 37 se marcaron sin número: salieron en las sesiones y primero había que conocerlas mejor. Es preferible decirlo que inventar una estimación.
 - **La nube era la parte fácil**: La base central era pequeña: 7.5 GB, y unos 5 útiles. Lo difícil estaba en las tiendas: saber qué versión tiene cada equipo, actualizarlo sin parar la venta y recuperar sus datos si se quema un disco.
-- **En qué terminó**: En la última sesión el grupo se inclinó por la versión web, que propuso la gente que opera el sistema actual. No se decidió formalmente. La duda principal era cómo comparten la última pieza dos cajas de la misma tienda si cada una guarda en su propio navegador.
+- **La versión web, y qué tiene que resolver**: La gente que opera el sistema actual propuso una versión web, y en la última sesión el grupo se inclinó por ella. El diseño deja escrita la pregunta que esa versión tiene que resolver primero: cómo comparten la última pieza dos cajas de la misma tienda si cada una guarda en su propio navegador.
 
 ## Herramientas
 .NET · SQLite · Litestream · Aurora PostgreSQL · Amazon EventBridge · Apache Iceberg

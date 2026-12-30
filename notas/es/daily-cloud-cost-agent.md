@@ -15,7 +15,7 @@ La factura de la nube llega tarde y no dice quién gastó. Construí un agente q
 ## Ficha
 - **Mercado**: Gasto en la nube
 - **Empresa**: Un equipo con varias cuentas de AWS
-- **Hasta dónde llegó**: En uso diario
+- **Tipo de trabajo**: En uso diario
 - **Mi papel**: Lo construí y lo opero
 - **Tamaño**: Un reporte al día, en unos 15 segundos
 - **A quién le sirve**: Equipos chicos que quieren notar un cargo antes de que llegue la factura
@@ -91,7 +91,7 @@ Si una tarea siempre es igual, basta un script. La IA aporta cuando alguien preg
 - **Cuentas en reposo**: Las cuentas con poca actividad ocupan un renglón en lugar de una tarjeta completa, y así el correo se queda corto. Se despiertan solas si tienen un aviso o gastan un dólar en un día. Decidir cuáles descansan le toca a una persona, no al agente.
 - **Cómo se estima el cierre del mes**: Parte del pronóstico de la propia AWS. Lo que falta por gastar se reparte entre las cuentas según su promedio de los últimos siete días. Si AWS no da pronóstico, usa ese promedio por los días que quedan. Los impuestos van aparte, porque llegan de golpe.
 - **Que el total cuadre**: Cuando se cierra una cuenta, deja de tener tarjeta, pero lo que gastó ese mes sigue en el total. Sin una explicación, la suma de las tarjetas no coincidiría. Una nota nombra las cuentas cerradas y su monto del mes, y así los números cuadran.
-- **Lo que todavía no hace**: No separa el gasto por región ni por persona, y no busca por sí solo recursos olvidados. También depende de una computadora siempre prendida: si se apaga, no hay reporte y nada avisa.
+- **Qué le agregaría**: Separar el gasto por región y por persona, y que busque por sí solo recursos olvidados. También un aviso si la computadora donde corre se apaga, para que un día sin reporte no pase desapercibido.
 
 ## Herramientas
 OpenClaw · Docker · Node.js · AWS Cost Explorer · Amazon SES

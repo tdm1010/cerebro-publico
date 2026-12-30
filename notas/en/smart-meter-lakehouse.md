@@ -14,7 +14,7 @@ From the files that land in S3 to the tables the business uses, all in Databrick
 ## Project facts
 - **Market**: Energy
 - **Company**: An electric utility, at EY
-- **Stage**: Built
+- **Type of work**: Built
 - **My role**: From the files to the business tables
 - **Size**: Readings that arrive all day
 - **Who it helps**: Businesses with sensors, meters or machines

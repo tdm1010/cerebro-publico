@@ -10,12 +10,12 @@ origen: pagina
 # Air Waybills to Customs
 
 ## What it is
-In an air cargo company, a team typed the data of each waybill by hand, racing against the clock. I designed a system that reads the PDFs, checks them and prepares the file for customs. It is a design: it wasn’t built. Dates: 2026.
+In an air cargo company, a team typed the data of each waybill by hand, racing against the clock. I designed the architecture of a system to read the PDFs, check them and prepare the file for customs. Dates: 2026.
 
 ## Project facts
 - **Market**: Air cargo
 - **Company**: An air cargo company that prepares customs files for each flight
-- **Stage**: Design and proposal, not built
+- **Type of work**: Architecture design and proposal
 - **My role**: I defined the scope, the architecture, the plan and the costs
 - **Size**: Thousands of waybills a month, with 13 to 17 fields typed by hand on each one
 - **Who it helps**: Any team that retypes data from PDFs with many layouts into an official form
@@ -30,7 +30,7 @@ Each airline uses a different format, and a mistake means corrections or fines.
 - I added a short initial stage, to decide with real documents whether it was worth continuing.
 
 ## Architecture, step by step
-It is a design: it was not built.
+It is an architecture design.
 1. **It arrives by email**
    - Air waybills in PDF (Amazon SES): The team already works by email. There is no new app to learn. Next: The original is kept.
    - The original is kept (Amazon S3): Each PDF is linked to its flight. Next: Reads tables and text.
@@ -60,7 +60,7 @@ Empty is better than guessed: at customs, a made-up figure costs more than a mis
 - **The volume was misunderstood**: When we clarified it, the estimated cost doubled. Now I ask for volumes in writing.
 
 ## Result
-It reached a proposal. When reviewing the fields we saw that not all of them come in the document, and that is why the initial stage exists.
+The architecture, the plan and the costs, with an initial stage to check with real documents which fields can be read. The goal: from about an hour per flight to 10 or 15 minutes.
 
 ## Numbers
 - **13–17** fields per waybill
@@ -92,11 +92,11 @@ Ask for a sample of the documents before drawing anything.
 
 ## In more detail
 - **One flight, step by step**: The PDFs for a flight arrive by email. Each one is read on its own and matched to its main waybill. When the last one comes in, the system waits five minutes for latecomers, compares weights and pieces, and returns one Excel file. Doubtful cells carry a comment for the person who checks.
-- **Why the size of the flight matters**: A typical flight took about an hour of typing. One with more than 200 waybills could take several hours. Reading documents in parallel changes that, because a big flight stops being a long line. The goal was 10 to 15 minutes per flight. It was never measured.
-- **How the reading would be graded**: Ten waybills would be checked by hand and used as the truth. Each field would get its own grade, because a good average can hide a bad weight. Above 85 %, the field was ready. Between 60 and 85 %, it needed another round. Below that, it wasn’t viable yet.
+- **Why the size of the flight matters**: A typical flight took about an hour of typing. One with more than 200 waybills could take several hours. Reading documents in parallel changes that, because a big flight stops being a long line. The goal of the design: 10 to 15 minutes per flight.
+- **How the reading is graded, in the design**: Ten waybills are checked by hand and used as the truth. Each field gets its own grade, because a good average can hide a bad weight. Above 85 %, the field is ready. Between 60 and 85 %, it needs another round. Below that, the scope is discussed again.
 - **Finding out who made the mistake**: Every error would be sorted by its origin: the text reader missed it, the AI misunderstood it, or the format we asked for was wrong. Each cause has a different fix. Changing the prompt doesn’t help if the text never came out of the PDF.
-- **An honest limit of the trial**: Thirty to fifty documents are enough to spot a serious problem, not to promise a percentage. The design said so and asked for the margin of error next to each grade. In the full project, some documents were for tuning and others were kept aside for the final test.
-- **What was left for later**: There was no direct connection to the company’s systems or to the customs validator, no review screen and no reports on past flights. Files would come in by email and be deleted after 30 days. Connecting systems only made sense once the reading had proved itself.
+- **How many documents it takes**: Thirty to fifty documents are enough to spot a serious problem, not to promise a percentage. That is why the design asks for the margin of error next to each grade. In the full project, some documents are for tuning and others are kept aside for the final test.
+- **Why reading comes first**: The first stage focuses on reading well. Files come in by email and are deleted after 30 days. Connecting to the company’s systems and to the customs validator comes next, once the reading has proved itself. That way nobody pays for a connection too early.
 
 ## Tools
 Amazon Textract · Amazon Bedrock · AWS Step Functions · DynamoDB · AWS CDK

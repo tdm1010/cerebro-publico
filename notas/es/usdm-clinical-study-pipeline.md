@@ -14,7 +14,7 @@ Los documentos de un estudio clínico se tenían que volver a capturar para pode
 ## Ficha
 - **Mercado**: Farmacéutica, investigación clínica
 - **Empresa**: Una farmacéutica, en EY
-- **Hasta dónde llegó**: Construido
+- **Tipo de trabajo**: Construido
 - **Mi papel**: Construí todo el proceso
 - **Tamaño**: De 3 a 6 minutos por corrida
 - **A quién le sirve**: Organizaciones que copian el mismo documento en varios sistemas

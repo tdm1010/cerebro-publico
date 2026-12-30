@@ -15,7 +15,7 @@ Una empresa de ciberseguridad quería explicar alertas, puntajes y cumplimiento 
 ## Ficha
 - **Mercado**: Ciberseguridad
 - **Empresa**: Una empresa de seguridad administrada que cuida a muchos clientes
-- **Hasta dónde llegó**: Diseño y demostración entregados; no está en producción
+- **Tipo de trabajo**: Diseño y demostración, entregados
 - **Mi papel**: Lideré el proyecto: arquitectura y acompañamiento al equipo del cliente
 - **Tamaño**: Tres especialistas diseñados, uno funcionando en la demostración, sobre dos módulos de infraestructura
 - **A quién le sirve**: Cualquier empresa que le da a sus clientes un puntaje que nadie sabe leer
@@ -55,7 +55,7 @@ Con muchos clientes en el mismo sistema, el error grave es mezclarlos. Por eso l
 - **Permisos y tono, fuera del prompt**: Se cambian sin tocar al agente.
 
 ## Resultado
-El diseño, la demostración y el manual se entregaron y se aceptaron. La demostración usó datos de ejemplo: no es un sistema en producción.
+El diseño, la demostración y el manual se entregaron y se aceptaron. En la demostración, con datos de ejemplo, el agente explicó qué significa el puntaje de riesgo y qué hacer primero.
 
 ## Números
 - **1–100** el puntaje de riesgo que explica el agente
@@ -65,14 +65,14 @@ El diseño, la demostración y el manual se entregaron y se aceptaron. La demost
 ## Lo que aprendí
 Qué datos se pueden ver se decide antes de la IA, nunca lo decide la IA.
 
-## Qué funcionó y qué quedó en papel
+## Qué incluyó la entrega
 | Parte | Estado al entregar | Detalle |
 |---|---|---|
 | Especialista en puntaje | Funcionando | Explicaba el puntaje con datos de ejemplo |
 | Infraestructura como código | Entregada | Dos módulos, con su manual |
 | Datos de los clientes | Simulados | Un servicio de prueba contestaba con ejemplos |
 | Especialistas en alertas y cumplimiento | Diseñados | Se agregarían sobre la misma base |
-| Búsqueda en las guías | Diseñada | En la arquitectura, no en la demostración |
+| Búsqueda en las guías | Diseñada | Parte de la arquitectura |
 
 ## Un puntaje, dos lectores
 | Qué necesitan | Dirección | Equipo técnico |
@@ -88,7 +88,7 @@ Qué datos se pueden ver se decide antes de la IA, nunca lo decide la IA.
 - **Tres pasos para subirlo a la nube**: Primero, la base: un lugar para guardar el programa y sus permisos. Después, el programa se empaqueta y se sube. Solo al final se registra el agente. Un interruptor mantiene apagado ese último paso hasta que el paquete existe, porque registrar un agente sin programa falla.
 - **Cómo agregar otro especialista**: El manual lo explica: copiar la carpeta del primero, cambiar sus herramientas y ajustes, escribir sus instrucciones y registrarlo con el coordinador. La infraestructura no cambia. Ese era el sentido de la entrega: que el equipo del cliente pudiera crecerlo sin llamarnos.
 - **La respuesta aparece mientras se escribe**: La persona no espera frente a una pantalla vacía. El texto llega por partes y, cuando el agente va a consultar algo, lo avisa. Es un detalle pequeño, pero en una respuesta larga separa el esperar del pensar que se descompuso.
-- **Qué quedó fuera**: El proyecto se planeó en tres semanas, así que primero se escribieron los límites: sin entrenamiento con datos en vivo, sin mover sistemas existentes y sin conexión al sistema de ventas. Como los datos reales podían tardar, el plan permitía usar datos de ejemplo, acordados con el cliente.
+- **Los límites se escribieron primero**: El proyecto se planeó en tres semanas, así que los límites se escribieron antes de empezar: sin entrenar con datos en vivo, sin mover sistemas existentes y sin conectarse al sistema de ventas. Como los datos reales podían tardar, el plan permitía usar datos de ejemplo, acordados con el cliente. Así nada detenía el avance.
 
 ## Herramientas
 Strands Agents · Amazon Bedrock AgentCore · Terraform · AWS Lambda

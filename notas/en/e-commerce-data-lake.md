@@ -14,7 +14,7 @@ A B2B e-commerce company had its data in three systems, and every report told a 
 ## Project facts
 - **Market**: Business-to-business e-commerce
 - **Company**: A company that sells online to other businesses
-- **Stage**: Built and delivered
+- **Type of work**: Built and delivered
 - **My role**: I led the project; a developer on the team wrote the code
 - **Size**: 3 systems, 3 ways of loading and one sales model
 - **Who it helps**: Any company whose sale is split between an app, a database and a CRM
@@ -101,7 +101,7 @@ One version of the truth, which loads by itself.
 - **A thousand records at a time**: The app doesn’t hand over a whole table at once. A function requests pages of 1,000 records, compresses them and stores them. Another decides which tables go and how many run at the same time. The app’s large tables follow their own path because they come in a different format.
 - **What wasn’t worth bringing**: The app also keeps internal log tables that say nothing about sales. They were left out of the load through a written list of tables. Bringing everything seems safer, but it costs time on every load and fills the lake with data nobody will ask for.
 - **What doesn’t arrive instantly**: The app is loaded in the morning and in the evening, and the CRM once a day. A sale from midday appears in the dashboards later. That is enough to analyze sales, not to handle an order. If it were needed, that part would require a different path.
-- **What was left out**: There are no automatic rules yet to check the quality of the data between one layer and the next. The load says whether it finished, not whether a figure makes sense. We also have no measurement of how much time the business saved, so we don’t promise a number.
+- **What I would add**: The next step I recommend is automatic rules to check the data between one layer and the next. The load already says whether it finished; those rules would also say whether a figure makes sense.
 
 ## Tools
 Amazon S3 · AWS Glue · Athena · Metabase

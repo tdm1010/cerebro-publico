@@ -4,7 +4,7 @@ Revisa los procesos de datos, encuentra por qué falló uno y le propone el arre
 
 Cuando detecta algo, lee los registros, busca la causa y la explica en palabras sencillas. No cambia nada por su cuenta: la decisión siempre es de una persona. Antes, un experto tardaba unas 2 horas en encontrar la causa.
 
-Tomás lo diseñó y lo dirigió como prueba de concepto, con datos simulados. Se aprobó para implementarse y de eso se encargaron otros.
+Tomás lo diseñó y lo dirigió como prueba de concepto, con datos simulados. Se presentó y se aprobó para implementarse.
 @visual pipeline-observability-agent | arquitectura
 @sigue ¿Por qué un agente y no una alerta?
 </ejemplo>
@@ -21,9 +21,9 @@ El equipo probó cinco modelos con 40 conversaciones y después los dos finalist
 @de nada
 Dos proyectos, y los dos ayudan a que un agente de IA dé información correcta de medicinas:
 
-- **Agente de salud en WhatsApp**: orienta a los clientes de una cadena de farmacias. Tomás lo diseñó, lo construyó y lo probó en un piloto interno con 11 personas. Las reglas de seguridad, como las alergias, están en el código y no dependen de lo que decida el modelo.
+- **Agente de salud en WhatsApp**: orienta a los clientes de una cadena de farmacias. Tomás lo diseñó, lo construyó y lo probó en una prueba interna con 11 personas. Las reglas de seguridad, como las alergias, están en el código y no dependen de lo que decida el modelo.
 - **Plataforma de datos para farmacias**: ordena un catálogo de 21,000 productos que venía con nombres cortos y claves. Lo cruzó con casi 15,000 registros oficiales, así cada producto dice qué contiene y de dónde salió ese dato.
-@sigue ¿El agente ya lo usan clientes?
+@sigue ¿Cómo evita el agente un mal consejo?
 </ejemplo>
 
 <ejemplo pregunta="¿Cuánto tiempo lleva en datos?">
@@ -43,4 +43,19 @@ Tomás separó las cuentas del modelo porque un modelo puede equivocarse en una 
 @de whatsapp-health-agent
 Una cadena de farmacias. El nombre es confidencial.
 @sigue ¿De qué tamaño fue el proyecto?
+</ejemplo>
+
+<ejemplo pregunta="¿El árbitro del inventario está en producción?">
+@de stock-referee
+Su trabajo ahí fue el diseño de la arquitectura. Tomás definió quién decide cuando la página, WhatsApp y el mostrador quieren la misma última caja: la tienda dice qué hay y el árbitro dice qué se puede prometer en línea.
+@sigue ¿Cómo aparta una caja el árbitro?
+</ejemplo>
+
+<ejemplo pregunta="Cuéntame del agente de quejas de la fintech">
+@de complaints-agent-for-a-regulated-fintech
+Tomás diseñó la arquitectura de un agente para contestar quejas y solicitudes en una fintech regulada. El diseño quita los datos personales antes de que la IA los vea, y el código calcula qué tan segura es cada respuesta. Lo que no es seguro pasa a una persona.
+
+También entregó el análisis de más de 30 amenazas y una guía para 12 tipos de incidente.
+@visual complaints-agent-for-a-regulated-fintech | arquitectura
+@sigue ¿Cómo se quitan los datos personales?
 </ejemplo>

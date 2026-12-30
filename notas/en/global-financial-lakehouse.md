@@ -14,7 +14,7 @@ A global consumer goods company moved the data behind its financial planning to 
 ## Project facts
 - **Market**: Global consumer goods
 - **Company**: A global consumer goods company
-- **Stage**: Migration and support, compared before and after
+- **Type of work**: Migration and support, compared before and after
 - **My role**: I was responsible for the silver to gold reconciliation
 - **Size**: Hundreds of processes across several markets
 - **Who it helps**: Any company that changes platforms and can’t change its figures

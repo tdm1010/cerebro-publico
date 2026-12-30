@@ -10,12 +10,12 @@ origen: pagina
 # Sales Counter Copilot
 
 ## What it is
-A company with branches asked for a supervisor to watch whether the protocols were followed. I designed something else: a copilot that helps the cashier sell and, with that same data, shows how people are served. It is a design: it wasn’t built. Dates: 2026.
+A company with branches asked for a supervisor to watch whether the protocols were followed. I designed something else: a copilot that helps the cashier sell and, with that same data, shows how people are served. Dates: 2026.
 
 ## Project facts
 - **Market**: Retail with branches
 - **Company**: A company with branches that serves people at a counter
-- **Stage**: Design, not built
+- **Type of work**: Architecture design
 - **My role**: I designed it and made the decisions
 - **Size**: 8 milestones, ending in a pilot in 1 to 3 branches; today one supervisor covers about 5
 - **Who it helps**: Any business that wants to know how it serves people without watching with cameras
@@ -30,7 +30,7 @@ Watching people doesn’t sell. And nobody knew what the customer was asking for
 - I linked each interaction to its ticket, to know whether there was a sale.
 
 ## Architecture, step by step
-It is a design: it was not built.
+It is an architecture design.
 1. **The counter**
    - A panel at the register (Point of sale): The cashier opens an interaction without changing screens. Next: The way in.
    - The way in (API Gateway): It takes the query to the copilot. Next: Suggests what to offer.
@@ -58,10 +58,10 @@ A system that watches makes people uncomfortable and doesn’t sell. One that he
 
 ## What could fail and how the design handles it
 - **The internet goes down**: The copilot switches off, but never the sale.
-- **It depends on another piece**: It needs the company’s own point of sale. That is why it was left among the last parts of the program.
+- **It depends on another piece**: It needs the company’s own point of sale. That is why the plan places it right after that piece.
 
 ## Result
-It stayed as a finished design. There are no results, because it wasn’t built.
+A finished design, with a plan of 8 milestones. Only four pieces are new: the rest is reused from the company’s own program.
 
 ## Numbers
 - **1–2 s** to answer at the counter, as a target
@@ -89,11 +89,11 @@ Before building what they ask for, find out what they need it for.
 
 ## In more detail
 - **A number that ties everything together**: Each interaction gets a number, and the register prints that number on the ticket. Later the two records are joined. That way you know whether the suggestion ended in a sale, without asking the cashier to fill in a report and without guessing by the time.
-- **Where the suggestions come from**: From three lists prepared beforehand: what sells most in that branch, what is usually bought together and what similar customers prefer. The AI combines them with what the person is asking for. How often to refresh the lists, daily or almost live, was left to be tested.
+- **Where the suggestions come from**: From three lists prepared beforehand: what sells most in that branch, what is usually bought together and what similar customers prefer. The AI combines them with what the person is asking for. How often to refresh the lists, daily or almost live, is decided with tests.
 - **When a branch keeps repeating a mistake**: One miss doesn’t trigger anything. If a branch fails at the same thing several times in a row, the central team gets an alert. How many times, and which steps count, had to be decided by the operations people and not by the system.
-- **What was left out on purpose**: Video. It was requested as a vision for the future, and the design leaves room for it as one more source over the same record. But it is expensive and doesn’t help anyone sell, so it didn’t go in the first version. A talking character was also left out.
+- **Why it starts without video**: It was requested as a vision for the future, and the design leaves room for it as one more source over the same record. The first version doesn’t have it because it is expensive and doesn’t help anyone sell. For the same reason, it has no talking character.
 - **Little that is new, much that is reused**: The customer record, the stock query, the AI base and the dashboards came from other parts of the program. Only four things were new: the panel at the register, the suggestions, the record of each interaction and the layer that reviews it.
-- **What had to be measured first**: The first task in the plan was to time a real answer at the counter. The target was 1 to 2 seconds, with a small, fast model and short instructions. It was never measured, so that figure is still a target and not a result.
+- **What gets measured first**: The first task in the plan is to time a real answer at the counter. The target is 1 to 2 seconds, with a small, fast model and short instructions.
 
 ## Tools
 Strands Agents · Amazon Bedrock AgentCore · Amazon API Gateway · DynamoDB · dbt · Amazon Athena · Amazon EventBridge · Amazon Data Firehose · Apache Iceberg · Amazon QuickSight

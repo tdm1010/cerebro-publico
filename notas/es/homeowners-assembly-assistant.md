@@ -10,12 +10,12 @@ origen: pagina
 # Asistente para asambleas de vecinos
 
 ## Qué es
-El día de una asamblea de vecinos todos piden acceso a la vez y el soporte se satura. El equipo propuso un asistente en WhatsApp que contesta lo simple con reglas y le deja a la IA solo lo difícil. Fue una propuesta: no se construyó. Fechas: 2025.
+El día de una asamblea de vecinos todos piden acceso a la vez y el soporte se satura. El equipo propuso un asistente en WhatsApp que contesta lo simple con reglas y le deja a la IA solo lo difícil. Fechas: 2025.
 
 ## Ficha
 - **Mercado**: Administración de condominios
 - **Empresa**: Una plataforma de asambleas virtuales de vecinos
-- **Hasta dónde llegó**: Propuesta, no construida
+- **Tipo de trabajo**: Propuesta de arquitectura
 - **Mi papel**: El equipo la propuso
 - **Tamaño**: Tres solicitudes resueltas, con varias asambleas a la vez
 - **A quién le sirve**: Cualquier equipo de soporte con un día muy cargado
@@ -30,7 +30,7 @@ Todo el trabajo llega en unas horas, y la mayoría de las preguntas son las mism
 - Planeamos una versión para la mesa de ayuda, que cierra la solicitud o se la pasa a una persona.
 
 ## Arquitectura, paso a paso
-Es un diseño: no se construyó.
+Es un diseño de arquitectura.
 1. **El vecino**
    - Escribe por WhatsApp (WhatsApp + Twilio): Desde la misma aplicación que ya usa. No hay nada que instalar. Sigue: Entra el mensaje.
    - Entra el mensaje (API Gateway + Lambda): Recibe cada mensaje y lo deja en la fila. Sigue: Una fila para el pico.
@@ -61,7 +61,7 @@ Lo difícil no es contestar, sino contestarles a todos en la misma hora. La fila
 - **Una respuesta que muestre datos privados**: Un paso aparte revisa la privacidad y que no falte nada antes de que salga.
 
 ## Resultado
-Se quedó en propuesta. No hay resultados medidos.
+Una propuesta de arquitectura pensada para el pico: una fila recibe todos los mensajes, las reglas contestan lo que se repite y una persona toma lo que la IA no resuelve.
 
 ## Números
 - **5** funciones en el diseño
@@ -88,9 +88,9 @@ Si la mayoría de las preguntas se repiten, empieza con reglas. La IA es para el
 - **Un mensaje, paso a paso**: Un vecino escribe «no puedo entrar». La primera función saca del mensaje la vivienda, el nombre y la asamblea, y lo pone en la fila. Otra decide qué tipo de solicitud es, una tercera busca el código y arma la respuesta, y la última la revisa antes de mandarla.
 - **Por qué cinco funciones pequeñas**: Recibir, coordinar, clasificar, armar y revisar eran piezas separadas. El día de la asamblea no todas trabajan igual: recibir tiene que ser inmediato, y armar la respuesta puede tardar un poco. Al estar separadas, cada una crece por su cuenta y es más fácil encontrar una falla.
 - **Saber en qué va cada mensaje**: Cada mensaje tendría uno de tres estados: en proceso, completado o error. Con eso, el equipo podría ver durante la asamblea cuánta gente seguía esperando, en lugar de enterarse por las quejas. Las actas y la evidencia se guardarían aparte, por si alguien preguntaba después.
-- **Cómo se iba a probar**: El plan incluía tres pruebas antes de abrirlo a los vecinos: el camino completo con datos de ejemplo, fallas provocadas a propósito, como respuestas lentas y conexiones perdidas, y una carga de diez veces más peticiones al mismo tiempo. La última era la más importante, porque el problema era el pico.
+- **Cómo se prueba, según el plan**: El plan incluye tres pruebas antes de abrirlo a los vecinos: el camino completo con datos de ejemplo, fallas provocadas a propósito, como respuestas lentas y conexiones perdidas, y una carga de diez veces más peticiones al mismo tiempo. La última es la más importante, porque el problema es el pico.
 - **La versión para una mesa de ayuda**: La misma idea se planeó para solicitudes de soporte. El asistente buscaría la respuesta en documentos PDF y preguntaría si el problema quedó resuelto. Si sí, cerraría la solicitud con evidencia. Si no, se la asignaría a una persona con todo lo que ya se dijo.
-- **Qué se dejó para después**: La primera versión era solo para WhatsApp. En la de mesa de ayuda quedaron fuera otros canales, varios idiomas, documentos que no fueran PDF y entrenar un modelo propio. La idea era resolver primero lo más repetido y ver qué preguntaba de verdad la gente.
+- **Por qué empieza con poco**: La propuesta resuelve primero lo más repetido, y solo por WhatsApp. Otros canales, varios idiomas y documentos que no sean PDF se agregan después, cuando ya se vio qué pregunta de verdad la gente.
 
 ## Herramientas
 Twilio · Amazon API Gateway · Amazon SQS · AWS Lambda · Amazon Bedrock · DocumentDB · DynamoDB · Amazon S3

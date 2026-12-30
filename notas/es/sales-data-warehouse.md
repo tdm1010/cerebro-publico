@@ -15,7 +15,7 @@ En una farmacéutica, cada analista bajaba archivos de ventas y los transformaba
 ## Ficha
 - **Mercado**: Farmacéutica, ventas
 - **Empresa**: Una farmacéutica
-- **Hasta dónde llegó**: Construido
+- **Tipo de trabajo**: Construido
 - **Mi papel**: Mapeo, migración y reglas de los datos
 - **Tamaño**: Cientos de tablas en unas pocas; 4 tipos de usuario
 - **A quién le sirve**: Equipos de ventas donde cada quien tiene su Excel

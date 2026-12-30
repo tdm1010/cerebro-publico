@@ -14,7 +14,7 @@ I wanted AI answers I could trust when studying the Bible, so I designed and bui
 ## Project facts
 - **Market**: AI and religious study
 - **Company**: My own product, open by invitation
-- **Stage**: Working, by invitation
+- **Type of work**: Working, by invitation
 - **My role**: I designed and built it
 - **Size**: One app for web, iPhone and Android
 - **Who it helps**: Any assistant that has to quote its sources exactly

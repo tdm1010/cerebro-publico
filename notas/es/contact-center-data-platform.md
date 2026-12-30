@@ -15,7 +15,7 @@ Un contact center atiende a muchos clientes y sus datos estaban repartidos en va
 ## Ficha
 - **Mercado**: Contact centers
 - **Empresa**: Un contact center que atiende a muchas empresas
-- **Hasta dónde llegó**: En producción
+- **Tipo de trabajo**: En producción
 - **Mi papel**: Lo lideré; el código lo escribió el equipo
 - **Tamaño**: 4 bases de datos, 5 procesos, dos corridas al día
 - **A quién le sirve**: Operaciones donde los reportes frenan el sistema con el que trabajan

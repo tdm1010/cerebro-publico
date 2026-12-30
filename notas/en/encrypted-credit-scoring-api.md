@@ -14,7 +14,7 @@ Credit data is sensitive. I helped build the service that delivers each score th
 ## Project facts
 - **Market**: Credit
 - **Company**: A credit information company
-- **Stage**: It went to production in 2023
+- **Type of work**: It went to production in 2023
 - **My role**: Part of the team, from tests to production
 - **Size**: Tens of millions of scores ready to look up
 - **Who it helps**: Anyone who serves sensitive data to other systems

@@ -15,7 +15,7 @@ In a pharmaceutical company, each analyst downloaded sales files and transformed
 ## Project facts
 - **Market**: Pharma, sales
 - **Company**: A pharmaceutical company
-- **Stage**: Built
+- **Type of work**: Built
 - **My role**: Data mapping, migration and rules
 - **Size**: Hundreds of tables in a few; 4 kinds of user
 - **Who it helps**: Sales teams where everyone has their own Excel

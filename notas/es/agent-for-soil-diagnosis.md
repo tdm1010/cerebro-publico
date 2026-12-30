@@ -15,7 +15,7 @@ Una empresa de tecnología agrícola quería respuestas de IA con sus propios do
 ## Ficha
 - **Mercado**: Tecnología agrícola
 - **Empresa**: Una empresa de tecnología agrícola que analiza suelos
-- **Hasta dónde llegó**: Prueba de concepto, entregada y aceptada
+- **Tipo de trabajo**: Prueba de concepto, entregada y aceptada
 - **Mi papel**: Lideré el proyecto
 - **Tamaño**: 2 buscadores comparados con las mismas 16 preguntas y 41 casos de prueba diseñados
 - **A quién le sirve**: Cualquier empresa que combina manuales con mediciones propias
@@ -52,7 +52,7 @@ Los documentos y los datos son preguntas distintas. Con dos herramientas separad
 - **Sin entrenar un modelo propio**: Primero hay que saber si basta con un buen contexto.
 
 ## Resultado
-La prueba de concepto se entregó y se aceptó, con un manual de cómo se debe comportar el agente. La pantalla para los usuarios quedó fuera del alcance.
+La prueba de concepto se entregó y se aceptó, con 41 casos de prueba y un manual de cómo se debe comportar el agente.
 
 ## Números
 - **16** preguntas hechas a los dos buscadores
@@ -80,7 +80,6 @@ Antes de sumar otro buscador, hay que compararlo con la base que ya tienes.
 | Preguntas que rechazó | Ninguna en esta prueba | Una |
 | Tiempo de respuesta | Parecido | Parecido |
 | Renglones dentro de un archivo de datos | No los encontró | No los encontró |
-| Mucho volumen y muchos usuarios | No se probó | No se probó |
 
 ## Más a fondo
 - **La respuesta de los lácteos**: Preguntamos por productos biológicos hechos con bacterias, de los que se usan en el suelo. Los dos buscadores trajeron textos sobre lácteos. Las palabras se parecían y el tema era otro. Por eso un texto parecido es solo un candidato, y el agente debe revisar que sí conteste.

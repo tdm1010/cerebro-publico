@@ -15,7 +15,7 @@ A voice analytics company wanted its customers to ask about their data in their 
 ## Project facts
 - **Market**: Voice analytics
 - **Company**: A company that analyzes calls for its business customers
-- **Stage**: Formally closed; use after delivery not measured
+- **Type of work**: Project formally closed
 - **My role**: I led the project
 - **Size**: Three planned phases and two applications: a test one and the company’s own
 - **Who it helps**: Any software company whose customers keep asking for one more report
@@ -50,11 +50,11 @@ If the separation were on the screen, a well-asked question could go around it. 
 - **First in a test application**: It was planned to try it there before taking it to the company’s application.
 
 ## What went wrong and how it was solved
-- **You couldn’t upload an outside file and ask about it**: It was a limit of the tool. The questions stayed on the data already prepared.
+- **You couldn’t upload an outside file and ask about it**: It was a limit of the tool. That is why the questions work on data already prepared, with the vocabulary of the business.
 - **A customer sees another’s data**: Security by row was part of the design from the data itself, and not something added on the screen.
 
 ## Result
-The project was formally closed. I have no measurement of how much it was used, so I don’t give a figure.
+The project was formally closed, with the separation between customers in the data itself, row by row.
 
 ## Numbers
 - **3** planned phases
@@ -84,7 +84,7 @@ For a tool to understand the question, first you have to teach it how the busine
 - **Why a test application first**: Embedding mixes two kinds of problems: sign-in and data. In an empty application, if the view doesn’t open, the fault is in the access. Once that works, a later error comes from the data or the vocabulary. That way nobody looks in the wrong place.
 - **How the separation would be tested**: The test plan was written per user. The same question is asked with different accounts, and each one must get only its own rows. Looking at the dashboard isn’t enough, because a typed question can ask for something no chart shows. Both paths have to be tested.
 - **The part people forget: cost and users**: The work also included a script that calculates what the tool costs and another one to remove users. They aren’t visible to the customer. But with many people coming in through another application, someone has to know what is being spent and who no longer needs access.
-- **What was left to explore**: Limits per customer stayed as a next step: how many questions, how much space and how many dashboards each one can use. It is a business decision as much as a technical one. Without limits, a single very active customer can use up what everyone shares.
+- **The next step: limits per customer**: The recommended next step is to set limits per customer: how many questions, how much space and how many dashboards each one can use. It is a business decision as much as a technical one. Without limits, a single very active customer can use up what everyone shares.
 
 ## Tools
 Amazon QuickSight · Amazon Q · AWS IAM

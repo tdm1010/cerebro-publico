@@ -14,7 +14,7 @@ An energy company wanted to know if its data lake design was right before invest
 ## Project facts
 - **Market**: Energy
 - **Company**: An energy company with a data lake under construction
-- **Stage**: Assessment delivered; building it wasn’t part of the job
+- **Type of work**: Architecture assessment, delivered
 - **My role**: I was the lead architect of the assessment
 - **Size**: About 17 data sources, 11 business areas and 14 technical topics in 2 weeks
 - **Who it helps**: Any company about to invest in a data platform
@@ -114,7 +114,7 @@ When every decision cites its source, the gaps come to light.
 - **Two ways of running the same thing**: Daily loads are short and frequent; the first load is long and happens once. The service that puts the steps in order charges differently for each case. I recommended the quick mode for the daily ones and the long mode for the first, and the calculator compares three combinations.
 - **The person who owns the data**: For the 11 areas I recommended an owner from the business, not from technology. That person defines what each figure means and who can see it. The data team makes sure it is carried out. Without that name, permissions end up being decided by whoever installs the tables.
 - **Counting the work before promising**: The plan has 68 tasks for three people. At 20 weeks they would have needed 110 percent of their time; at 22 it drops to 102. It is still tight and the document says so. If the team is smaller or shared with other projects, the weeks grow.
-- **What I didn’t get to see**: The review was done with what the team declared in the sessions and in its documents; I didn’t inspect the live system. That is why the document separates what was confirmed from what was assumed. It is a design to decide with, not a certification of what is installed.
+- **Confirmed and assumed, kept apart**: The review was done with what the team declared in the sessions and in its documents. That is why the document separates what was confirmed from what was assumed, so the company knows what to check in the system before building.
 
 ## Tools
 AWS · Apache Iceberg · dbt · AWS Lake Formation

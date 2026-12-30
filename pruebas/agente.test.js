@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { arma } from '../lib/modos.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync } from 'node:fs'; import { arma } from '../lib/modos.js';
 import { armaAgente, huella, tema } from '../lib/agente.js'; import { platica } from '../lib/motor.js'; import { firma } from '../lib/pase.js'; import { frases } from '../lib/verifica.js';
 const pide = (pregunta, mas) => armaAgente({modo:'agente', idioma:1, pregunta, ...mas});
 const corre = (texto, a = pide('hola'), trozo = 9) => { const P = [], r = a.respuesta(x => { if (x.p) P.push(x.p); if (x.borra) P.length = 0; }); for (let i = 0; i < texto.length; i += trozo) r.recibe(texto.slice(i, i + trozo)); r.termina(); return {P, r, de:k => P.find(p => p.k === k)}; };
@@ -87,4 +87,29 @@ test('cada tema trae proyectos que existen, y las listas salen completas en los 
   assert.deepEqual(tema('¿qué agentes ha hecho en salud?', 1).proyectos.sort(), ['children-s-health-assistant', 'pipeline-observability-agent', 'whatsapp-health-agent']); const D = tema('¿qué ha hecho con databricks?', 1).proyectos; assert.ok(D.length > 6 && !D.includes('low-cost-cloud-base-for-a-store-site'), D.join());
   for (const [q, i] of [['Compárame tus agentes de IA en una tabla', 1], ['Compara los agentes', 1], ['Compare his AI agents', 0]]) assert.equal(tema(q, i)?.proyectos.length, 15, q);
   for (const q of ['compara el agente de salud con el de datos', '¿cómo funciona el agente de salud?', 'hola', '¿dónde vive?', 'háblame del agente de WhatsApp', '¿qué hace el agente de salud si hay una urgencia?']) assert.equal(tema(q, 1), null, q);
+});
+
+// Lo que apaga un proyecto: nunca en las notas, y en una respuesta solo si preguntaron por eso
+test('ninguna nota resta: ni «no se construyó» ni «no hay resultados»', () => {
+  const VETO = /\bno se constru|no construid|nunca se (us|constru|midi|abri)|nunca lleg[oó] a (producci|usar|constru)|no lleg[oó] a producci|no est[aá] en producci|no hay (resultados|una medici|mediciones)|no tengo (una )?medici|no se midi|se qued[oó] en (propuesta|dise|papel)|qued[oó] en papel|no sigui[oó] adelante|en manos de otros|se encargaron otros|piloto interno|(solo|s[oó]lo) (fue |lleg[oó] a )?(un )?piloto|(was|were)n.t built|not built|was never (used|built|measured|opened)|not in production|isn.t (a system )?in production|no (measured )?results|(have|there is) no measurement|didn.t measure|stayed (as|on) (a )?(proposal|design|paper)|didn.t go ahead|others (were left|took)|internal pilot|only a pilot|proposed, not done|propuesto, no hecho/i;
+  const mal = []; for (const l of ['es', 'en']) for (const f of readdirSync(new URL(`../notas/${l}/`, import.meta.url))) readFileSync(new URL(`../notas/${l}/${f}`, import.meta.url), 'utf8').split('\n').forEach((r, n) => { const m = r.match(VETO); if (m) mal.push(`${l}/${f}:${n + 1} ${m[0]}`); });
+  assert.deepEqual(mal, []);
+});
+test('el revisor quita lo que resta si no lo preguntaron, y conserva lo demás de la frase', () => {
+  const t = (x, q = 'cuéntame del árbitro del inventario') => corre(`@de stock-referee\n${x}\n`, pide(q)).de('parte')?.t.join(' ') || '';
+  assert.equal(t('Diseñó la arquitectura completa, pero no se construyó. Una persona decide.'), 'Diseñó la arquitectura completa. Una persona decide.');
+  for (const f of ['Nunca se usó.', 'No llegó a producción.', 'No hay resultados medidos.', 'Se quedó en propuesta.', 'It was never built.', 'There are no results.', 'The project stayed as a proposal.', 'Solo fue un piloto.', 'La implementación quedó en manos de otros.']) assert.equal(t(`Tomás la diseñó. ${f}`), 'Tomás la diseñó.', f);
+  for (const f of ['MWAA no se usó porque cobra todo el tiempo.', 'No se construyó desde cero: partió de los tableros de AWS.', 'La IA nunca hace las cuentas.']) assert.equal(t(f), f);
+  assert.equal(t('Su trabajo ahí fue el diseño. No se construyó.', '¿el árbitro del inventario está en producción?'), 'Su trabajo ahí fue el diseño. No se construyó.');
+});
+test('un diseño nunca sale como si estuviera en producción, tampoco dentro de una lista', () => {
+  const q = '¿está en producción?';
+  for (const f of ['Está en producción.', 'It is in production.', 'Pasó a producción en poco tiempo.']) assert.equal(corre(`@de stock-referee\nTomás lo diseñó. ${f}\n`, pide(q)).de('parte').t[0], 'Tomás lo diseñó.', f);
+  const {P} = corre('@de nada\nEstos son dos.\n\n- **Árbitro del inventario**: decide quién se lleva la última caja. Está en producción.\n- **Plataforma multiagente en AWS**: reparte tareas entre especialistas. Está en producción.\n');
+  assert.deepEqual(P.at(-1).p.map(x => /producción/.test(x[1])), [false, true]);
+  assert.equal(corre('@de nada\nEstos se comparan bien. Los tres están en producción.\n').de('parte').t[0], 'Estos se comparan bien.');
+});
+test('si preguntan por producción no empieza con «No.» ni sugiere hablar de lo que falta', () => {
+  const {P} = corre('@de pipeline-observability-agent\nNo. Tomás diseñó y dirigió la prueba de concepto.\n@sigue ¿Qué falta para llevarlo a producción? | ¿Cómo encuentra la causa?\n', pide('¿Y ya está en producción?'));
+  assert.deepEqual(P.find(p => p.k === 'parte').t, ['Tomás diseñó y dirigió la prueba de concepto.']); assert.deepEqual(P.find(p => p.k === 'sigue').q, ['¿Cómo encuentra la causa?']);
 });

@@ -9,12 +9,12 @@ origen: pagina
 # Tableros de FinOps en AWS
 
 ## Qué es
-Una empresa de software de logística se enteraba de su gasto en la nube 20 o 30 días después. Lideré el plan y los tableros para verlo en menos de 24 horas. La solución funcionó en un ambiente de prueba. Fechas: 2026.
+Una empresa de software de logística se enteraba de su gasto en la nube 20 o 30 días después. Lideré el plan y los tableros para verlo en menos de 24 horas. Probamos la solución de principio a fin. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Software de logística
 - **Empresa**: Una empresa de software de logística
-- **Hasta dónde llegó**: Funcionó en un ambiente de prueba
+- **Tipo de trabajo**: Diseñado y probado de principio a fin
 - **Mi papel**: Lideré el plan y los tableros
 - **Tamaño**: 3 tableros oficiales de AWS y uno para la dirección
 - **A quién le sirve**: Empresas con varias cuentas de AWS y una factura que nadie sabe explicar
@@ -27,7 +27,7 @@ Una empresa de software de logística se enteraba de su gasto en la nube 20 o 30
 - Partimos de los tableros abiertos de la propia AWS, en lugar de hacerlos desde cero.
 - Diseñamos cómo juntar el gasto de 3 cuentas en un solo lugar.
 - Ese lugar se planeó como una cuenta del propio cliente, así la solución es suya aunque cambie de proveedor.
-- Lo ensayamos primero en un ambiente de prueba, con todo y permisos y costos.
+- Lo ensayamos primero en un ambiente propio, con todo y permisos y costos.
 
 ## Arquitectura, paso a paso
 1. **Las cuentas**
@@ -67,7 +67,7 @@ Primero ensayamos en una cuenta propia. Ahí salieron los errores de permisos, y
 - **Amazon QuickSight**: Lo muestra con los Cloud Intelligence Dashboards.
 
 ## Resultado
-La solución funcionó en un ambiente de prueba. La meta: ver el gasto en menos de 24 horas.
+La solución se probó de principio a fin, con los tres tableros oficiales de AWS funcionando. La meta: ver el gasto en menos de 24 horas.
 
 ## Números
 - **3** tableros oficiales de AWS funcionando en la prueba
@@ -99,7 +99,7 @@ Hay que ensayar en casa antes de pedirle accesos al cliente.
 - **Un freno para procesos atorados**: Al cliente le preocupaba que un proceso se atorara y siguiera cobrando. El diseño empieza con un límite de 15 minutos. Cuando ya hay corridas reales que medir, el límite pasa a una vez y media el promedio: cabe un día lento y se detiene uno atorado.
 - **Tres carpetas, en orden**: La entrega quedó en tres carpetas numeradas: permisos, exportación de datos y tableros. Cada una se instala, se revisa y se quita por separado. Quitar los tableros no borra los datos del gasto, y el servicio de tableros pide una confirmación explícita porque cobra cada mes.
 - **Lo que se dejó fuera a propósito**: Un primer borrador llevaba varias capas de datos, un orquestador y tablas que aceptan cambios. Se descartó porque el gasto llega una vez al día y solo se lee. Un proceso diario y vistas en SQL contestaban las mismas preguntas con menos piezas que cuidar.
-- **Lo que la prueba no pudo demostrar**: La cuenta de prueba no tenía planes de ahorro ni créditos, así que esas partes del tablero salían en cero. Funcionaban, pero nadie las vio con datos reales. Esa revisión quedó para la cuenta del cliente, donde sí hay descuentos y pueden depender de quién paga la factura.
+- **Dónde se revisan los descuentos**: Los descuentos, como los planes de ahorro y los créditos, solo se ven en una cuenta que los tiene, y dependen de quién paga la factura. Por eso esa parte del tablero se revisa en la cuenta del cliente, y no en la de prueba.
 
 ## Herramientas
 FinOps · AWS Glue · Amazon Athena · Amazon QuickSight

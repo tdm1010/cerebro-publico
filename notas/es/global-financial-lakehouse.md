@@ -14,7 +14,7 @@ Una empresa global de consumo movió a una plataforma nueva los datos de su plan
 ## Ficha
 - **Mercado**: Consumo masivo global
 - **Empresa**: Una empresa global de consumo
-- **Hasta dónde llegó**: Migración y soporte, con comparación de antes y después
+- **Tipo de trabajo**: Migración y soporte, con comparación de antes y después
 - **Mi papel**: Fui responsable de la conciliación de silver a gold
 - **Tamaño**: Cientos de procesos en varios mercados
 - **A quién le sirve**: Cualquier empresa que cambia de plataforma y no puede cambiar sus cifras

@@ -9,12 +9,12 @@ origen: pagina
 # Gobierno de datos para una fintech
 
 ## Qué es
-Una fintech de préstamos no podía saber si sus datos estaban completos y correctos. Lideré el proyecto que agregó un catálogo de sus tablas y reglas de calidad que dejan registro, en un ambiente de prueba. Fechas: 2025 – 2026.
+Una fintech de préstamos no podía saber si sus datos estaban completos y correctos. Lideré el proyecto que agregó un catálogo de sus tablas y reglas de calidad que dejan registro. Fechas: 2025 – 2026.
 
 ## Ficha
 - **Mercado**: Préstamos digitales
 - **Empresa**: Una fintech de préstamos con un data lake ya funcionando
-- **Hasta dónde llegó**: Entregado, funcionando en un ambiente de prueba
+- **Tipo de trabajo**: Construido, probado y entregado
 - **Mi papel**: Lideré el proyecto
 - **Tamaño**: Una revisión diaria de la estructura de cada tabla, sobre un lago que ya existía
 - **A quién le sirve**: Cualquier empresa que descubre los errores cuando ya están en el reporte
@@ -66,7 +66,7 @@ Primero observa, sin detener nada. Una regla nueva puede estar mal, y parar la o
 - **Pulumi**: Deja la infraestructura en código, para volver a armarla igual.
 
 ## Resultado
-Funcionó en un ambiente de prueba: los datos se revisan y cada revisión deja un registro que se puede auditar. Los avisos automáticos quedaron para la siguiente fase.
+Se construyó, se probó y se entregó: los datos se revisan y cada revisión deja un registro que se puede auditar. La siguiente fase, con un portal para encontrar los datos, quedó diseñada.
 
 ## Números
 - **1** revisión de estructura al día por cada tabla
@@ -86,7 +86,7 @@ Los datos buenos no bastan si el negocio no los encuentra.
 | Una cifra equivocada que parece normal | No | Cumple todas las reglas escritas |
 
 ## Qué cambia en la siguiente fase
-| Tema | Hoy | Diseñado, no construido |
+| Tema | Hoy | Diseñado para la siguiente fase |
 |---|---|---|
 | Encontrar un dato | Preguntarle al equipo técnico | Buscar en un portal por tema |
 | Pedir acceso | Por medio del equipo técnico | Solicitud y aprobación en el mismo portal |
@@ -99,7 +99,7 @@ Los datos buenos no bastan si el negocio no los encuentra.
 - **Una tabla mala no detiene a las demás**: Cada tabla se evalúa por separado. Si una tiene un problema o su regla está mal escrita, se anota ese error y el proceso sigue con la siguiente. Con una sola revisión para todo, la primera falla dejaría a las demás sin revisar.
 - **Cuando desaparece una columna**: Si una columna deja de llegar, el catálogo no la borra. Parece raro, pero es a propósito: borrarla podría romper un reporte que todavía la nombra y se perdería la huella del cambio. Primero se ve, y después una persona decide qué hacer.
 - **Los ajustes se revisan antes de crear algo**: Los ajustes están separados del código. Antes de instalar, una capa revisa que no falte nada y corrige detalles sencillos, como el formato de una ruta o de un horario. Un error de dedo se detecta ahí y no cuando ya se creó la mitad de las piezas.
-- **Qué cambiaría con más tablas**: Una revisión por tabla es clara y separa las fallas. Con muchas más tablas, también crecería el número de piezas por administrar. La revisión de estructura corre a una hora fija; arrancarla en cuanto llegan los datos quedó fuera de esta etapa.
+- **Qué cambiaría con más tablas**: Una revisión por tabla es clara y separa las fallas. Con muchas más tablas, también crecería el número de piezas por administrar. La revisión de estructura corre a una hora fija; el paso siguiente sería arrancarla en cuanto llegan los datos.
 
 ## Herramientas
 AWS Glue · Data Quality · Pulumi

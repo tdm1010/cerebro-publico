@@ -14,7 +14,7 @@ De los archivos que llegan a S3 a las tablas que usa el negocio, todo en Databri
 ## Ficha
 - **Mercado**: Energía
 - **Empresa**: Una compañía eléctrica, en EY
-- **Hasta dónde llegó**: Construido
+- **Tipo de trabajo**: Construido
 - **Mi papel**: De los archivos a las tablas del negocio
 - **Tamaño**: Lecturas que llegan todo el día
 - **A quién le sirve**: Negocios con sensores, medidores o máquinas

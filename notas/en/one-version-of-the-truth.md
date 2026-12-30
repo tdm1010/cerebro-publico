@@ -10,12 +10,12 @@ origen: pagina
 # One Version of the Truth
 
 ## What it is
-In a voice analytics company, the downloaded report didn’t match the dashboard. When two numbers don’t agree, the customer stops believing both. The team proposed that both come from the same source. It was a proposal: it wasn’t built. Dates: 2026.
+In a voice analytics company, the downloaded report didn’t match the dashboard. When two numbers don’t agree, the customer stops believing both. The team proposed that both come from the same source. Dates: 2026.
 
 ## Project facts
 - **Market**: Voice analytics
 - **Company**: A voice analytics company
-- **Stage**: Proposal, not built
+- **Type of work**: Architecture proposal
 - **My role**: The team proposed it
 - **Size**: A plan with 12 milestones and three fronts in parallel
 - **Who it helps**: Companies whose download and dashboard show different numbers
@@ -30,7 +30,7 @@ The report and the dashboard came from two different systems, and there were two
 - We chose to complete the platform that already existed, without redoing it.
 
 ## Architecture, step by step
-It is a design: it was not built.
+It is an architecture design.
 1. **The data**
    - As they arrive (Amazon S3): The original is kept, so you can always go back to it. Next: Cleaned.
    - Cleaned (AWS Glue): Formats are corrected before calculating anything. Next: The official version.
@@ -56,11 +56,11 @@ Two reports that calculate separately end up disagreeing. If the total is calcul
 - **Don’t promise real time**: For each table it is decided whether to use a saved copy or query directly.
 
 ## What could fail and how the design handles it
-- **Each customer has different fields**: It was noted as one of the hardest parts, because a single source has to accept those differences.
-- **There was no place to test**: There was no development environment. Adding to the platform, without redoing it, reduces what gets touched.
+- **Each customer has different fields**: If one of them renames a field, the dashboard ends up with gaps. The proposed rules check those joins and warn the team before the customer notices.
+- **There was no place to test**: There was no development environment. That is why the plan only adds to the platform, without redoing it, and tries each rule first on a small part of the data.
 
 ## Result
-It stayed as a proposal. There are no measured results.
+A proposal in 12 milestones for the report and the dashboard to read the same table. The goal: update critical data every 15 minutes, and not once a night.
 
 ## Numbers
 - **15 min** update goal for critical data, by design

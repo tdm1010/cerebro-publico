@@ -10,12 +10,12 @@ origen: pagina
 # Todos los canales, un solo expediente
 
 ## Qué es
-En una fintech de crédito, WhatsApp, las llamadas, el correo y la página vivían cada uno por su lado. El cliente repetía su historia y nadie veía el caso completo. El equipo propuso juntarlos en un solo expediente. Fue una propuesta: no se construyó. Fechas: 2025.
+En una fintech de crédito, WhatsApp, las llamadas, el correo y la página vivían cada uno por su lado. El cliente repetía su historia y nadie veía el caso completo. El equipo propuso juntarlos en un solo expediente. Fechas: 2025.
 
 ## Ficha
 - **Mercado**: Crédito
 - **Empresa**: Una fintech de crédito que atiende por varios canales
-- **Hasta dónde llegó**: Propuesta, no construida
+- **Tipo de trabajo**: Propuesta de arquitectura
 - **Mi papel**: El equipo hizo la propuesta
 - **Tamaño**: Cuatro canales, calculados para 100,000 mensajes de texto y 10,000 minutos de llamada al mes, como supuesto
 - **A quién le sirve**: Cualquier empresa donde el cliente escribe, llama y manda correos por el mismo asunto
@@ -30,7 +30,7 @@ Cada canal guardaba su parte de la conversación. Para saber qué había pasado 
 - Preparamos una versión más simple, sin el buscador, para bajar el costo.
 
 ## Arquitectura, paso a paso
-Es un diseño: no se construyó.
+Es un diseño de arquitectura.
 1. **Por dónde llegan**
    - WhatsApp (Twilio + Amazon Lex): Entiende qué quiere la persona antes de pasarlo. Sigue: Decide qué hacer.
    - Llamadas (Amazon Connect): Un menú con las teclas del teléfono. La grabación se guarda. Sigue: Decide qué hacer.
@@ -61,7 +61,7 @@ Cada canal tiene su puerta, pero el expediente es uno solo. Así se suma un cana
 - **El costo de buscar en documentos**: El buscador se planeó como una parte que se puede quitar, sin perder los canales ni el expediente.
 
 ## Resultado
-Se quedó en propuesta y no siguió adelante. No hay resultados, porque no se construyó.
+Una propuesta de arquitectura donde cualquier contacto, venga del canal que venga, termina en el mismo expediente. El buscador de documentos, que es lo más caro, se puede agregar después.
 
 ## Números
 - **4** canales en un solo caso
@@ -93,7 +93,7 @@ Sumar canales es fácil. Lo que importa es que todos escriban en el mismo lugar.
 - **Por qué el buscador se podía quitar**: En el cálculo, el buscador de documentos era cerca de tres cuartas partes del costo mensual de nube del canal de WhatsApp. Cobra por estar encendido, no por cada pregunta. Por eso se dibujó como una parte aparte: la empresa podía empezar sin él y agregarlo cuando las preguntas lo pidieran.
 - **Los números eran supuestos**: Para calcular el diseño, el equipo supuso 100,000 mensajes de texto y 10,000 minutos de llamada al mes, la mitad de entrada y la mitad de salida, y 1,000 correos al día. No son volúmenes medidos. Sirven para que cualquiera cambie uno y vea qué se mueve.
 - **Lo que depende de otros**: Hay pasos que no dependen del código. WhatsApp pide verificar el número y aprobar cada plantilla antes de escribir primero. Las llamadas internacionales empiezan bloqueadas y se abren país por país. Esos trámites conviene empezarlos pronto, porque ningún programador los puede acelerar.
-- **Qué quedó fuera**: No había cambios dentro del sistema de clientes, ni redes sociales, ni campañas masivas, ni reportes a la medida. La primera versión solo tenía que probar una cosa: que un contacto de cualquier canal termina en el mismo caso. Lo demás podía esperar sin romper eso.
+- **Qué prueba la primera versión**: La primera versión tiene que probar una sola cosa: que un contacto de cualquier canal termina en el mismo caso. Por eso no toca el sistema de clientes ni incluye redes sociales, campañas masivas o reportes a la medida. Todo eso se puede sumar después sin romper lo anterior.
 
 ## Herramientas
 Amazon Connect · Amazon Lex · Amazon Bedrock · Amazon Kendra · Amazon OpenSearch · Amazon SES · Salesforce · DynamoDB

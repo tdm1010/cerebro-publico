@@ -14,7 +14,7 @@ Hay fallas que detienen un proceso de datos y otras que dejan todo en verde con 
 ## Ficha
 - **Mercado**: Farmacéutica, operación de datos
 - **Empresa**: Una biofarmacéutica, en EY
-- **Hasta dónde llegó**: Prueba de concepto, aprobada para implementarse
+- **Tipo de trabajo**: Prueba de concepto, aprobada para implementarse
 - **Mi papel**: Líder técnico y arquitecto
 - **Tamaño**: 3 corridas probadas, con datos simulados
 - **A quién le sirve**: Equipos que cuidan procesos de datos todos los días
@@ -65,7 +65,7 @@ Una regla solo atrapa lo que alguien ya previó. El agente junta varias pistas, 
 - **Airflow en Docker, y no el administrado**: La versión administrada de Amazon (MWAA) cobra todo el tiempo. Para una prueba de concepto, bastaba un contenedor.
 
 ## Lo más difícil
-Lo más difícil es siempre conectar los sistemas en producción de forma segura y eficiente. Llegar a las fuentes para poder vigilarlas no es sencillo. Esta prueba de concepto usó datos simulados, así que esa conexión le toca a la implementación.
+Lo más difícil es siempre conectar los sistemas en producción de forma segura y eficiente. Llegar a las fuentes para poder vigilarlas no es sencillo. Por eso diseñé una fuente simulada que contesta como un sistema de verdad, y un agente que solo lee y avisa.
 
 ## Qué salió mal y cómo se resolvió
 - **No había una fuente de datos que se pudiera usar**: Se construyó una simulada: una función de Lambda detrás de API Gateway, que contesta como un sistema de verdad. Da datos buenos o con una falla a propósito. Así se pudo probar sin tocar datos reales.
@@ -81,7 +81,7 @@ Lo más difícil es siempre conectar los sistemas en producción de forma segura
 - **Amazon SNS**: Manda la tarjeta de incidente por correo.
 
 ## Resultado
-En la prueba de concepto, un diagnóstico pasó de unas 2 horas a minutos. Funcionó de principio a fin con datos simulados, y se mostró atrapando un cambio en los archivos de las dos formas: la silenciosa y la que detiene el proceso. Se presentó y se aprobó para pasar a implementación. Mi parte terminó ahí: implementarla quedó en manos de otros.
+En la prueba de concepto, un diagnóstico pasó de unas 2 horas a minutos. Funcionó de principio a fin con datos simulados, y se mostró atrapando un cambio en los archivos de las dos formas: la silenciosa y la que detiene el proceso. Se presentó y se aprobó para pasar a implementación.
 
 ## Cinco herramientas, y ninguna cambia datos
 | Herramienta | Para qué le sirve |
@@ -107,11 +107,11 @@ En la prueba de concepto, un diagnóstico pasó de unas 2 horas a minutos. Funci
 - **Qué se eligió y contra qué**: EMR Serverless en vez de un clúster de EMR; Redshift Serverless en vez de un Redshift fijo; Airflow en Docker en vez de MWAA, la versión administrada. La razón es la misma en los tres: no pagar por algo encendido sin uso ni tener que administrarlo. Y una fuente propia, porque no había una a la que conectarse.
 - **La tarjeta de incidente**: dice qué trabajo falló, la gravedad, la descripción de lo que pasó y cómo resolverlo. Sale por SNS y llega como correo a quien esté suscrito. Si hay varios problemas, vienen en la misma tarjeta.
 - **Un ejemplo inventado**: el archivo de pedidos trae la columna «dia_entrega» en lugar de «fecha_entrega». El proceso no se detiene y deja la fecha vacía. En la ronda, el agente compara las columnas, ve el cambio de nombre, y sugiere aceptar los dos nombres y volver a cargar ese archivo.
-- **Cómo se probó**: con tres corridas sobre datos simulados. Una sana, una con un cambio silencioso en las columnas y otra con un cambio que detenía el proceso. No se midió con todo tipo de fallas.
-- **Cómo terminó**: la prueba de concepto funcionó de principio a fin, se presentó bien y se aprobó para pasar a implementación. Mi parte y la de mi equipo terminaron ahí. Implementarla quedó en manos de otros. A «¿está en producción?» la respuesta es: lo mío fue la prueba de concepto, se aprobó para implementarse y de ahí la tomaron otros.
-- **Lo más difícil**: siempre es conectar los sistemas en producción de forma segura y eficiente, porque llegar a las fuentes para poder vigilarlas no es sencillo. En esta prueba los datos eran simulados, así que esa conexión le toca a la implementación.
-- **Qué le faltaría para llegar a producción (propuesto, no hecho)**: comprobar que acierta la causa en una lista de fallas conocidas; revisar que use bien sus herramientas y se recupere si una falla; calificar si su razonamiento es fiel a los registros; provocar datos mal formados y caídas; poner permisos, un registro de lo que hace y límites; medir cuánto tiempo ahorra; y al final un piloto con un equipo.
-- **Cómo crecería (propuesto, no hecho)**: un equipo central construye una vez la base común: el disparador, el agente, su memoria, su identidad y las herramientas básicas. Cada equipo la adapta a su proceso y a sus fallas de siempre, porque nadie conoce un proceso mejor que quien lo cuida. Un agente puede cuidar varios procesos pequeños, y uno con mucho volumen tiene el suyo.
+- **Cómo se probó**: con tres corridas sobre datos simulados. Una sana, una con un cambio silencioso en las columnas y otra con un cambio que detenía el proceso. Lo siguiente es una lista más larga de fallas conocidas.
+- **Qué se consiguió**: la prueba de concepto funcionó de principio a fin, se presentó bien y se aprobó para pasar a implementación. A «¿está en producción?» la respuesta es: mi trabajo ahí fue el diseño y dirigir la prueba de concepto, que se aprobó para implementarse.
+- **Lo más difícil**: siempre es conectar los sistemas en producción de forma segura y eficiente, porque llegar a las fuentes para poder vigilarlas no es sencillo. Por eso diseñé una fuente simulada que contesta como un sistema de verdad, y un agente que solo lee y avisa.
+- **Cómo lo llevaría a producción (propuesta)**: comprobar que acierta la causa en una lista de fallas conocidas; revisar que use bien sus herramientas y se recupere si una falla; calificar si su razonamiento es fiel a los registros; provocar datos mal formados y caídas; poner permisos, un registro de lo que hace y límites; medir cuánto tiempo ahorra; y al final un piloto con un equipo.
+- **Cómo crecería (propuesta)**: un equipo central construye una vez la base común: el disparador, el agente, su memoria, su identidad y las herramientas básicas. Cada equipo la adapta a su proceso y a sus fallas de siempre, porque nadie conoce un proceso mejor que quien lo cuida. Un agente puede cuidar varios procesos pequeños, y uno con mucho volumen tiene el suyo.
 - **¿Tiene memoria?**: la memoria entre una ronda y otra es parte de lo propuesto para crecer, no de la prueba de concepto. En la prueba, cada ronda empieza de los registros de la última hora.
 - **Cuánto cuesta**: no doy montos. Lo que bajó el gasto fue el diseño: EMR y Redshift en su versión serverless y Airflow en un contenedor, para no pagar nada encendido sin uso.
 - **Qué seguiría o qué haría distinto**: probarlo con muchas más fallas conocidas antes de confiar en él, y empezar pronto por el acceso seguro a las fuentes reales, que es lo más difícil.

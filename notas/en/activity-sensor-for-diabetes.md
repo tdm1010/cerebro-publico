@@ -15,7 +15,7 @@ I built the prototype of a sensor for people with diabetes: the circuit, its mic
 ## Project facts
 - **Market**: Health research
 - **Company**: The applied research institute of Universidad Iberoamericana
-- **Stage**: Research prototype, 2019
+- **Type of work**: Research prototype, 2019
 - **My role**: Research intern: circuit, prototype and algorithms
 - **Size**: 4 measurements in one device
 - **Who it helps**: Anyone who wants to know where I come from: physics and signals
@@ -45,7 +45,7 @@ To study people with diabetes, the researchers needed to measure their activity 
 A single device joins several measurements, so the signals are from the same moment and can be compared.
 
 ## Result
-It ended in a working prototype for research. It didn’t measure glucose and it isn’t a medical device.
+A working research prototype that measures steps, heart rate, temperature and sleep in a single device.
 
 ## What it measured, and with what
 | Measurement | Where it comes from |

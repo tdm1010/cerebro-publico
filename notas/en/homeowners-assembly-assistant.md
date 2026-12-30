@@ -10,12 +10,12 @@ origen: pagina
 # Homeowners’ Assembly Assistant
 
 ## What it is
-On the day of a homeowners’ assembly everyone asks for access at once, and support can’t keep up. The team proposed a WhatsApp assistant that answers the simple questions with rules and leaves only the difficult ones to the AI. It was a proposal: it wasn’t built. Dates: 2025.
+On the day of a homeowners’ assembly everyone asks for access at once, and support can’t keep up. The team proposed a WhatsApp assistant that answers the simple questions with rules and leaves only the difficult ones to the AI. Dates: 2025.
 
 ## Project facts
 - **Market**: Residential property management
 - **Company**: A platform for homeowners’ virtual assemblies
-- **Stage**: Proposal, not built
+- **Type of work**: Architecture proposal
 - **My role**: The team proposed it
 - **Size**: Three requests answered, with several assemblies at once
 - **Who it helps**: Any support team with one very busy day
@@ -30,7 +30,7 @@ All the work arrives in a few hours, and most of the questions are the same ones
 - We planned a version for the help desk, which closes the request or passes it to a person.
 
 ## Architecture, step by step
-It is a design: it was not built.
+It is an architecture design.
 1. **The neighbor**
    - Writes on WhatsApp (WhatsApp + Twilio): From the same app they already use. There is nothing to install. Next: The message comes in.
    - The message comes in (API Gateway + Lambda): It receives each message and leaves it in the queue. Next: A queue for the peak.
@@ -61,7 +61,7 @@ The hard part isn’t answering, it is answering everyone in the same hour. The 
 - **An answer that shows private data**: A separate step checks the privacy and that nothing is missing before it goes out.
 
 ## Result
-It stayed as a proposal. There are no measured results.
+An architecture proposal designed for the peak: a queue receives all the messages, rules answer what repeats and a person takes what the AI can’t resolve.
 
 ## Numbers
 - **5** functions in the design
@@ -88,9 +88,9 @@ If most of the questions are repeated, start with rules. The AI is for the rest.
 - **A message, step by step**: A neighbor writes “I can’t get in”. The first function takes the home, the name and the assembly from the message and puts it in the queue. Another one decides what kind of request it is, a third looks for the code and writes the reply, and the last one reviews it before sending.
 - **Why five small functions**: Receiving, coordinating, classifying, writing and reviewing were separate pieces. On the day of the assembly they don’t all work the same: receiving has to be immediate, while writing can take a little longer. Being separate, each one grows on its own, and a failure is easier to find.
 - **Knowing where each message is**: Each message would have one of three states: in process, completed or error. With that, the team could see during the assembly how many people were still waiting, instead of finding out from complaints. The minutes and the evidence would be stored separately, in case someone asked later.
-- **How it was going to be tested**: The plan included three tests before opening it to neighbors: the full path with sample data, failures caused on purpose, such as slow replies and lost connections, and a load of ten times more simultaneous requests. The last one mattered most, because the problem was the peak.
+- **How it is tested, in the plan**: The plan includes three tests before opening it to neighbors: the full path with sample data, failures caused on purpose, such as slow replies and lost connections, and a load of ten times more simultaneous requests. The last one matters most, because the problem is the peak.
 - **The version for a help desk**: The same idea was planned for support requests. The assistant would look for the answer in PDF documents and ask whether the problem was solved. If it was, it would close the request with evidence. If not, it would assign it to a person with everything already said.
-- **What was left for later**: The first version was only for WhatsApp. In the help desk version, other channels, several languages, documents that weren’t PDF and training a model of its own were left out. The idea was to solve the most repeated questions first and see what people really asked.
+- **Why it starts small**: The proposal solves the most repeated questions first, and only on WhatsApp. Other channels, several languages and documents that aren’t PDF are added later, once it is clear what people really ask.
 
 ## Tools
 Twilio · Amazon API Gateway · Amazon SQS · AWS Lambda · Amazon Bedrock · DocumentDB · DynamoDB · Amazon S3

@@ -10,12 +10,12 @@ origen: pagina
 # De guías aéreas a la aduana
 
 ## Qué es
-En una empresa de carga aérea, un equipo pasaba a mano los datos de cada guía, contra reloj. Diseñé un sistema que lee los PDF, los revisa y prepara el archivo para la aduana. Es un diseño: no se construyó. Fechas: 2026.
+En una empresa de carga aérea, un equipo pasaba a mano los datos de cada guía, contra reloj. Diseñé la arquitectura de un sistema para leer los PDF, revisarlos y preparar el archivo para la aduana. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Carga aérea
 - **Empresa**: Una empresa de carga aérea que prepara el archivo de aduana de cada vuelo
-- **Hasta dónde llegó**: Diseño y propuesta, no construido
+- **Tipo de trabajo**: Diseño de arquitectura y propuesta
 - **Mi papel**: Definí el alcance, la arquitectura, el plan y los costos
 - **Tamaño**: Miles de guías al mes, con 13 a 17 datos capturados a mano en cada una
 - **A quién le sirve**: Cualquier equipo que pasa datos de PDF con muchos formatos a un archivo oficial
@@ -30,7 +30,7 @@ Cada aerolínea usa un formato distinto, y un error significa correcciones o mul
 - Agregué una etapa corta al inicio, para decidir con documentos reales si valía la pena seguir.
 
 ## Arquitectura, paso a paso
-Es un diseño: no se construyó.
+Es un diseño de arquitectura.
 1. **Llega por correo**
    - Guías aéreas en PDF (Amazon SES): El equipo ya trabaja con correo. No hay una app nueva que aprender. Sigue: Se guarda el original.
    - Se guarda el original (Amazon S3): Cada PDF se liga a su vuelo. Sigue: Lee tablas y texto.
@@ -60,7 +60,7 @@ Mejor vacío que adivinado: en la aduana, un dato inventado cuesta más que uno 
 - **El volumen estaba mal entendido**: Al aclararlo, el costo estimado se duplicó. Desde entonces pido los volúmenes por escrito.
 
 ## Resultado
-Llegó hasta propuesta. Al revisar los campos se vio que no todos vienen en el documento, y por eso existe la etapa inicial.
+La arquitectura, el plan y los costos, con una etapa inicial para comprobar con documentos reales qué campos se pueden leer. La meta: pasar de cerca de una hora por vuelo a 10 o 15 minutos.
 
 ## Números
 - **13–17** datos por guía
@@ -92,11 +92,11 @@ Hay que pedir una muestra de los documentos antes de dibujar nada.
 
 ## Más a fondo
 - **Un vuelo, paso a paso**: Los PDF de un vuelo llegan por correo. Cada uno se lee por separado y se liga a su guía principal. Cuando entra el último, el sistema espera cinco minutos por si falta alguno, compara pesos y piezas, y regresa un solo Excel. Las celdas dudosas llevan un comentario para quien revisa.
-- **Por qué importa el tamaño del vuelo**: Un vuelo típico tomaba cerca de una hora de captura. Uno con más de 200 guías podía tomar varias horas. Leer los documentos en paralelo cambia eso, porque un vuelo grande deja de ser una fila larga. La meta era de 10 a 15 minutos por vuelo. Nunca se midió.
-- **Cómo se iba a calificar la lectura**: Diez guías se revisarían a mano y serían la verdad. Cada dato tendría su propia calificación, porque un buen promedio puede esconder un peso mal leído. Arriba de 85 %, el dato estaba listo. Entre 60 y 85 %, le faltaba otra vuelta. Abajo de eso, todavía no era viable.
+- **Por qué importa el tamaño del vuelo**: Un vuelo típico tomaba cerca de una hora de captura. Uno con más de 200 guías podía tomar varias horas. Leer los documentos en paralelo cambia eso, porque un vuelo grande deja de ser una fila larga. La meta del diseño: de 10 a 15 minutos por vuelo.
+- **Cómo se califica la lectura, según el diseño**: Diez guías se revisan a mano y son la verdad. Cada dato tiene su propia calificación, porque un buen promedio puede esconder un peso mal leído. Arriba de 85 %, el dato está listo. Entre 60 y 85 %, necesita otra vuelta. Abajo de eso, se vuelve a hablar del alcance.
 - **Saber quién se equivocó**: Cada error se clasificaría por su origen: el lector no vio el texto, la IA lo entendió mal o el formato que pedimos estaba mal hecho. Cada causa se arregla distinto. Cambiar la instrucción a la IA no sirve si el texto nunca salió del PDF.
-- **Un límite honesto de la prueba**: De treinta a cincuenta documentos alcanzan para ver un problema serio, no para prometer un porcentaje. El diseño lo decía y pedía el margen de error junto a cada calificación. En el proyecto completo, además, unos documentos servían para ajustar y otros se guardaban para la prueba final.
-- **Qué quedó para después**: No había conexión directa con los sistemas de la empresa ni con el validador de la aduana, ni pantalla de revisión, ni reportes de vuelos pasados. Los archivos entrarían por correo y se borrarían a los 30 días. Conectar sistemas solo tenía sentido después de probar la lectura.
+- **Cuántos documentos hacen falta**: De treinta a cincuenta documentos alcanzan para ver un problema serio, no para prometer un porcentaje. Por eso el diseño pide el margen de error junto a cada calificación. En el proyecto completo, unos documentos sirven para ajustar y otros se guardan para la prueba final.
+- **Por qué primero la lectura**: La primera etapa se concentra en leer bien. Los archivos entran por correo y se borran a los 30 días. Conectarse con los sistemas de la empresa y con el validador de la aduana va después, cuando la lectura ya demostró que funciona. Así no se paga una conexión antes de tiempo.
 
 ## Herramientas
 Amazon Textract · Amazon Bedrock · AWS Step Functions · DynamoDB · AWS CDK

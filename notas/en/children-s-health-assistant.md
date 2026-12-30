@@ -15,7 +15,7 @@ A digital health company wanted to guide parents who ask about fever at any hour
 ## Project facts
 - **Market**: Digital health
 - **Company**: A digital health company that guides parents
-- **Stage**: Two phases, delivered and accepted
+- **Type of work**: Two phases, delivered and accepted
 - **My role**: I led both phases; the team wrote the code
 - **Size**: 1 topic, fever; 3 possible routes per message and 12 pieces of information to collect
 - **Who it helps**: Any service that has to spot what can’t wait before answering

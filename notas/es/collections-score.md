@@ -15,7 +15,7 @@ Una entidad financiera con cuentas atrasadas quiere saber a quién llamar primer
 ## Ficha
 - **Mercado**: Crédito y cobranza
 - **Empresa**: Una empresa de información crediticia
-- **Hasta dónde llegó**: Probado en producción en octubre de 2023
+- **Tipo de trabajo**: Probado en producción en octubre de 2023
 - **Mi papel**: Integré los modelos y construí el proceso
 - **Tamaño**: 4 modelos y unas 160 variables
 - **A quién le sirve**: Equipos que deben decidir a quién contactar primero
@@ -54,7 +54,7 @@ No se calculó por adelantado porque el resultado depende de quién pregunta. Po
 - **El modelo no hablaba el idioma de la plataforma**: Hubo que reescribirlo. Comparamos las dos versiones antes de cambiar.
 
 ## Resultado
-Se probó en producción en 2023. En una muestra de 50 casos, la versión nueva coincidió con la original en todos. No tengo una medición de cuánto más se cobró.
+Se probó en producción en 2023. En una muestra de 50 casos, la versión nueva coincidió con la original en todos.
 
 ## Cuatro etapas, cuatro modelos
 | Etapa | Quién está ahí |

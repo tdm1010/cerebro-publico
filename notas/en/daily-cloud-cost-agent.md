@@ -15,7 +15,7 @@ The cloud bill arrives late and doesn’t say who spent. I built an agent that s
 ## Project facts
 - **Market**: Cloud spending
 - **Company**: A team with several AWS accounts
-- **Stage**: In daily use
+- **Type of work**: In daily use
 - **My role**: I built it and I run it
 - **Size**: One report a day, in about 15 seconds
 - **Who it helps**: Small teams that want to notice a charge before the bill arrives
@@ -91,7 +91,7 @@ If a task is always the same, a script is enough. The AI adds value when someone
 - **Accounts that rest**: Accounts with little activity take one line instead of a full card, so the email stays short. They wake up on their own if they have an alert or spend a dollar in a day. Deciding which accounts rest is up to a person, not the agent.
 - **How the month-end estimate works**: It starts from AWS’s own forecast. What is left to spend is shared among the accounts according to their average of the last seven days. If AWS gives no forecast, it uses that average times the days left. Taxes are shown apart, because they arrive all at once.
 - **Making the total add up**: When an account is closed it stops having a card, but what it spent that month is still in the total. Without an explanation, the sum of the cards wouldn’t match. A note names the closed accounts and their amount for the month, so the numbers agree.
-- **What it still doesn’t do**: It doesn’t break spending down by region or by person, and it doesn’t look for forgotten resources by itself. It also depends on a computer that is always on: if that computer is turned off, there is no report and nothing sends a warning.
+- **What I would add**: Breaking spending down by region and by person, and having it look for forgotten resources by itself. Also a warning if the computer it runs on is turned off, so that a day without a report doesn’t go unnoticed.
 
 ## Tools
 OpenClaw · Docker · Node.js · AWS Cost Explorer · Amazon SES

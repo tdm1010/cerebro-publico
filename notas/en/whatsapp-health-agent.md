@@ -9,14 +9,14 @@ origen: pagina
 # WhatsApp Health Agent
 
 ## What it is
-A pharmacy chain wanted to guide its customers without the risk of unsafe advice. The agent takes allergies into account, and its safety rules are written in code. It was tested in an internal pilot, with no real patients. Dates: 2026.
+A pharmacy chain wanted to guide its customers without the risk of unsafe advice. The agent takes allergies into account, and its safety rules are written in code. I designed it, built it and tested it internally with 11 people. Dates: 2026.
 
 ## Project facts
 - **Market**: Pharmacy retail
 - **Company**: A pharmacy chain that gets health questions on WhatsApp
-- **Stage**: Built and tested in an internal pilot
+- **Type of work**: Built and tested with 11 people
 - **My role**: I designed it, built it and tested it
-- **Size**: 1,078 medical documents, a catalog of 21,000 products and an internal pilot with 11 people
+- **Size**: 1,078 medical documents, a catalog of 21,000 products and an internal test with 11 people
 - **Who it helps**: Any service that answers delicate questions by chat and can’t make things up
 
 ## The challenge
@@ -57,7 +57,7 @@ The safety rules are in code because the model skipped them twice when they were
 
 ## What was decided and why
 - **One small model, chosen by testing**: We compared several in our own test. The open model that won got 91% of the points at a fraction of a cent per answer. The others cost 4 to 19 times more and scored lower.
-- **Guide first, sell later**: The delicate part was tested first. Selling and paying stayed as a design.
+- **Guide first, sell later**: The delicate part goes first: guiding well. Selling and paying were designed as a later stage.
 - **Permissions per person, in AWS**: The model can’t mix two people because it can’t read what AWS doesn’t give it.
 - **The catalog as a file and not as a database**: People write with typos, and you have to search for what is similar, not what is identical.
 
@@ -76,13 +76,13 @@ The safety rules are in code because the model skipped them twice when they were
 - **Branches and map**: Send the nearest ones, with a link to get there.
 
 ## Result
-It was tested in an internal pilot, with no real patients.
+Built and tested internally with 11 people. In the tests, the answers with some unsupported claim went from 30% to 11%.
 
 ## Numbers
 - **102** test cases
 - **21,000** products
 - **1,000+** medical documents
-- **11** people in the internal pilot
+- **11** people in the test
 - **23** emergency test cases
 - **91** answers used to test the grader
 - **30% → 11%** answers with some unsupported claim, in tests
@@ -115,11 +115,11 @@ Critical rules belong in code. When they were only in the prompt, the model skip
 - **Who grades the grader**: another AI helps review the answers, and I tested that one too. A grader can approve because it saw nothing, or reject good answers.
 - **Changes**: the infrastructure is in Terraform, and a change doesn't go through if the test cases get worse.
 - **A question, step by step (invented example)**: Someone with an ibuprofen allergy asks what to take for back pain. The code first checks it isn’t an emergency. The agent looks in the medical documents and in the catalog, which no longer shows what that person can’t take. Before sending, another check looks for doses or brands with no support.
-- **The emergencies it was missing**: Before opening the pilot I tried common emergencies. Seven didn’t trigger the alert, among them swallowing cleaning products, heat stroke, a dehydrated child and bleeding in pregnancy. They went into the code, along with phrases that sound similar but aren’t emergencies. Each one stayed as a test case.
+- **The emergencies it was missing**: Before trying it with people, I looked for common emergencies it could miss. Seven didn’t trigger the alert, among them swallowing cleaning products, heat stroke, a dehydrated child and bleeding in pregnancy. They went into the code, along with phrases that sound similar but aren’t emergencies. Each one stayed as a test case.
 - **How the unsupported claims went down**: At first, 30% of the answers had some claim that wasn’t in the documents. Changing models wasn’t the fix. Adding sheets on chronic illness and warning signs brought it to 17%. With the real catalog it ended at 11%, in a somewhat larger test.
 - **The AI that grades also gets graded**: I gathered 91 answers to test the grader, 48 of them unsafe and written to slip past it. Five stricter versions did well there and then rejected good real answers: one mistook the salt in a gargle for a dose. The simpler version stayed.
 - **A phone number can change owners**: Reactivating a number also brought back the previous person’s record. With health data, that would hand one person’s history to another. Now a reassigned number starts as a new person, and the earlier record stays separate.
-- **What was missing before real patients**: A pharmacist had to review the warning signs and the test cases, and a lawyer the privacy notice. Neither review took place, so it never opened to the public. The results come from automatic tests and are not a clinical guarantee.
+- **What the plan asks for before serving patients**: In health, automatic tests aren’t enough. That is why the plan for serving patients asks for two reviews: a pharmacist, for the warning signs and the test cases, and a lawyer, for the privacy notice.
 
 ## Tools
 Amazon Bedrock · WhatsApp

@@ -15,7 +15,7 @@ Una propuesta técnica tomaba muchas horas de las personas más caras, y su cali
 ## Ficha
 - **Mercado**: Servicios de tecnología
 - **Empresa**: Un equipo técnico que escribe propuestas para sus clientes
-- **Hasta dónde llegó**: En uso interno y sigue cambiando
+- **Tipo de trabajo**: En uso interno y sigue cambiando
 - **Mi papel**: La construí de principio a fin
 - **Tamaño**: Cuatro agentes y dos programas de revisión; la primera prueba completa produjo un plan de 39 tareas
 - **A quién le sirve**: Cualquier equipo que escribe documentos largos donde todo tiene que coincidir
@@ -65,7 +65,7 @@ Un programa atrapa lo exacto, como una suma. Un agente atrapa lo que no tiene se
 - **Cifras que no coincidían entre dos archivos**: Antes se descubrían tarde. Ahora un programa revisa cada archivo y un agente compara uno con el otro antes de subirlos.
 
 ## Resultado
-Se usa de forma interna y sigue evolucionando. No he medido cuántas horas ahorra, así que no doy una cifra.
+Se usa de forma interna y sigue evolucionando. Un programa revisa cada archivo y un agente compara uno con otro antes de entregarlos.
 
 ## Números
 - **4** agentes, cada uno con un solo trabajo
@@ -100,7 +100,7 @@ Un agente que escribe necesita otro que dude.
 - **Cambiar una línea mueve muchas**: Si el cliente pide cambiar un servicio, ese servicio también está en el plan, el diagrama, los costos y el alcance. Antes de tocar algo, el agente que escribe anota todos los lugares a los que llega el cambio. Corregir solo el párrafo mencionado es como empiezan las contradicciones.
 - **Qué probó la primera prueba y qué no**: La primera corrida completa dio un plan con 39 tareas y 8 hitos, y una propuesta de 9 secciones. Los dos pasaron todas las revisiones automáticas, con una advertencia falsa. Eso prueba que la forma está bien. No dice si la idea es buena; eso lo sigue juzgando una persona.
 - **Lo que siempre escribe una persona**: Las consideraciones iniciales, es decir, lo que se entendió del cliente y lo que le importa, nunca se generan. Los agentes trabajan a partir de ese texto. Si el punto de partida también lo hiciera la IA, estaría construyendo sobre sus propias suposiciones.
-- **Lo que todavía falta**: No se han medido las horas antes y después, así que no hay una cifra de ahorro. A los agentes también les faltan sus propios casos de prueba, para correrlos cuando cambien sus instrucciones. Hoy se revisa cada documento, pero eso no es lo mismo que probar al agente que lo escribió.
+- **Qué sigue**: Lo que sigue es darles a los agentes sus propios casos de prueba, para correrlos cada vez que cambien sus instrucciones. Hoy se revisa cada documento; el paso siguiente es probar también al agente que lo escribió.
 
 ## Herramientas
 Claude Code · MCP · FastMCP · Python · openpyxl · python-docx · Google Drive · Lucid

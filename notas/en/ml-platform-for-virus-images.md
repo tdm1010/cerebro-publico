@@ -14,7 +14,7 @@ It helps the company identify viruses in lab images. I built its foundation on A
 ## Project facts
 - **Market**: Pharma, laboratory
 - **Company**: A global pharmaceutical company, at EY
-- **Stage**: The base was built
+- **Type of work**: Base of the platform, built
 - **My role**: I built the base of the platform on AWS
 - **Size**: Three parts that run separately
 - **Who it helps**: Any process where people review images one by one

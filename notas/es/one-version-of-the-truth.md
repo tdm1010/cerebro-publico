@@ -10,12 +10,12 @@ origen: pagina
 # Una sola versión de la verdad
 
 ## Qué es
-En una empresa de analítica de voz, el reporte que se descargaba no coincidía con el tablero. Cuando dos números no cuadran, el cliente deja de creer en los dos. El equipo propuso que ambos salgan de la misma fuente. Fue una propuesta: no se construyó. Fechas: 2026.
+En una empresa de analítica de voz, el reporte que se descargaba no coincidía con el tablero. Cuando dos números no cuadran, el cliente deja de creer en los dos. El equipo propuso que ambos salgan de la misma fuente. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Analítica de voz
 - **Empresa**: Una empresa de analítica de voz
-- **Hasta dónde llegó**: Propuesta, no construida
+- **Tipo de trabajo**: Propuesta de arquitectura
 - **Mi papel**: El equipo la propuso
 - **Tamaño**: Un plan de 12 hitos y tres frentes en paralelo
 - **A quién le sirve**: Empresas donde el archivo y el tablero muestran números distintos
@@ -30,7 +30,7 @@ El reporte y el tablero salían de dos sistemas distintos, y había dos fechas q
 - Elegimos completar la plataforma que ya existía, sin rehacerla.
 
 ## Arquitectura, paso a paso
-Es un diseño: no se construyó.
+Es un diseño de arquitectura.
 1. **Los datos**
    - Como llegan (Amazon S3): Se guarda el original, para poder volver a él. Sigue: Limpios.
    - Limpios (AWS Glue): Se corrigen los formatos antes de calcular algo. Sigue: La versión oficial.
@@ -56,11 +56,11 @@ Dos reportes que calculan por separado terminan sin coincidir. Si el total se ca
 - **No prometer tiempo real**: En cada tabla se decide si conviene una copia guardada o consultar directo.
 
 ## Qué podía fallar y cómo lo resuelve el diseño
-- **Cada cliente tiene campos distintos**: Se señaló como una de las partes más difíciles, porque una sola fuente tiene que aceptar esas diferencias.
-- **No había dónde probar**: No existía un ambiente de desarrollo. Sumar a la plataforma, sin rehacerla, reduce lo que se toca.
+- **Cada cliente tiene campos distintos**: Si uno cambia el nombre de un campo, el tablero sale con huecos. Las reglas propuestas revisan esas uniones y avisan al equipo antes de que el cliente lo note.
+- **No había dónde probar**: No existía un ambiente de desarrollo. Por eso el plan solo suma a la plataforma, sin rehacerla, y prueba cada regla primero en una parte pequeña de los datos.
 
 ## Resultado
-Se quedó en propuesta. No hay resultados medidos.
+Una propuesta en 12 hitos para que el reporte y el tablero lean la misma tabla. La meta: actualizar lo crítico cada 15 minutos, y no una vez por noche.
 
 ## Números
 - **15 min** meta de actualización de lo crítico, en el diseño

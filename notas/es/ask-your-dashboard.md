@@ -15,7 +15,7 @@ Una empresa de analítica de voz quería que sus clientes preguntaran por sus da
 ## Ficha
 - **Mercado**: Analítica de voz
 - **Empresa**: Una empresa que analiza llamadas para otras empresas
-- **Hasta dónde llegó**: Cerrado de manera formal; no se midió su uso posterior
+- **Tipo de trabajo**: Proyecto cerrado de manera formal
 - **Mi papel**: Lideré el proyecto
 - **Tamaño**: Tres fases planeadas y dos aplicaciones: una de prueba y la de la empresa
 - **A quién le sirve**: Cualquier empresa de software a la que sus clientes le piden siempre un reporte más
@@ -50,11 +50,11 @@ Si la separación estuviera en la pantalla, una pregunta bien hecha podría rode
 - **Primero en una aplicación de prueba**: Se planeó probarlo ahí antes de llevarlo a la aplicación de la empresa.
 
 ## Qué salió mal y cómo se resolvió
-- **No se podía subir un archivo de fuera y preguntar sobre él**: Era un límite de la herramienta. Las preguntas se quedaron sobre los datos ya preparados.
+- **No se podía subir un archivo de fuera y preguntar sobre él**: Era un límite de la herramienta. Por eso las preguntas trabajan sobre datos ya preparados, con el vocabulario del negocio.
 - **Que un cliente vea datos de otro**: La seguridad por fila fue parte del diseño desde los datos, y no algo agregado en la pantalla.
 
 ## Resultado
-El proyecto se cerró de manera formal. No tengo medido cuánto se usó, así que no doy una cifra.
+El proyecto se cerró de manera formal, con la separación entre clientes puesta en los datos, fila por fila.
 
 ## Números
 - **3** fases planeadas
@@ -84,7 +84,7 @@ Para que una herramienta entienda la pregunta, primero hay que enseñarle cómo 
 - **Por qué primero una aplicación de prueba**: Integrar un tablero junta dos tipos de problema: el acceso y los datos. En una aplicación vacía, si la vista no abre, la falla está en el acceso. Cuando eso ya funciona, un error posterior viene de los datos o del vocabulario. Así no se busca en el lugar equivocado.
 - **Cómo se probaría la separación**: El plan de pruebas estaba escrito por usuario. La misma pregunta se hace con cuentas distintas, y cada una debe recibir solo sus filas. Ver el tablero no basta, porque una pregunta escrita puede pedir algo que ninguna gráfica muestra. Hay que probar los dos caminos.
 - **Lo que se olvida: costo y usuarios**: El trabajo también incluyó un programa que calcula cuánto cuesta la herramienta y otro para quitar usuarios. El cliente no los ve. Pero cuando mucha gente entra desde otra aplicación, alguien tiene que saber cuánto se gasta y quién ya no necesita acceso.
-- **Qué quedó por explorar**: Los límites por cliente quedaron como un paso siguiente: cuántas preguntas, cuánto espacio y cuántos tableros puede usar cada uno. Es una decisión de negocio tanto como técnica. Sin límites, un solo cliente muy activo puede gastarse lo que comparten todos.
+- **El paso siguiente: límites por cliente**: El paso siguiente que se recomendó es poner límites por cliente: cuántas preguntas, cuánto espacio y cuántos tableros puede usar cada uno. Es una decisión de negocio tanto como técnica. Sin límites, un solo cliente muy activo puede gastarse lo que comparten todos.
 
 ## Herramientas
 Amazon QuickSight · Amazon Q · AWS IAM

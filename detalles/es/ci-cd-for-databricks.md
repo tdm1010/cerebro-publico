@@ -1,3 +1,3 @@
 - **La rama dice qué hay instalado**: Cada ambiente está atado a una rama. Para saber qué hay en producción no hay que entrar a mirar: se lee la rama, con quién aprobó cada cambio y cuándo.
-- **Lo que todavía era a mano**: El primer paso, subir los notebooks a desarrollo, se hacía desde la computadora de cada quien, porque la plataforma aún no estaba conectada al repositorio. De ahí en adelante, todo era automático. Hoy empezaría por conectarlo.
+- **El primer paso**: Subir los notebooks a desarrollo se hacía desde la computadora de cada quien, porque la plataforma aún no estaba conectada al repositorio. De ahí en adelante, todo era automático. Lo que aprendí: hoy empezaría por conectar la plataforma al repositorio.
 - **Por qué Jenkins**: Era la herramienta oficial de la empresa y ya había pasado sus auditorías. Traer otra, aunque fuera más nueva, significaba certificarla desde cero.

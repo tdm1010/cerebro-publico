@@ -14,7 +14,7 @@ I helped build an AWS organization with separate accounts, where every setting i
 ## Project facts
 - **Market**: Cloud infrastructure
 - **Company**: The team’s own AWS organization
-- **Stage**: In use
+- **Type of work**: In use
 - **My role**: I helped build the organization; I built the base for test accounts
 - **Size**: A base of 23 resources per account, tagging in 8 AWS services
 - **Who it helps**: Any team that has outgrown a single cloud account
@@ -84,8 +84,8 @@ Protect from deletion what it would hurt to lose.
 | Option | How fast | What was decided |
 |---|---|---|
 | An event and a function | Seconds | Chosen for test accounts |
-| A rule that reviews resources (AWS Config) | Minutes to hours | Not used: slower and more expensive |
-| Both together | Seconds, plus a later review | Kept as an idea for production |
+| A rule that reviews resources (AWS Config) | Minutes to hours | Ruled out: slower and more expensive |
+| Both together | Seconds, plus a later review | The option for production accounts |
 
 ## Closing an account, in order
 | Step | What is removed | Why at that point |
@@ -101,7 +101,7 @@ Protect from deletion what it would hurt to lose.
 - **Opening an account takes two rounds**: The first round only creates the account. The second one enters it and builds the network, the place where Terraform keeps its records and the link with GitHub. They can’t be a single step, because Terraform needs the account to exist before it can go in.
 - **It started by hand and then became code**: The organization was first created with commands. A month later it was brought into Terraform without rebuilding it: the code was written to match what already existed. From then on, a plan with no changes is the proof that code and reality agree.
 - **What happens when someone creates a resource**: AWS records the creation and an event starts a small function. It checks that the resource isn’t tagged yet, finds who created it and writes the tag. If it fails, it tries three more times and then keeps the case for 14 days so a person can review it.
-- **How far the tagging reaches**: It listens to 20 kinds of events in 8 services, including servers, storage, databases and functions. Containers, Glue and message queues are not covered yet. In the recorded test, a storage bucket created without a tag had one in under a minute.
+- **How far the tagging reaches**: It listens to 20 kinds of events in 8 services, including servers, storage, databases and functions. Containers, Glue and message queues would come next. In the recorded test, a storage bucket created without a tag had one in under a minute.
 - **A detail that could erase tags**: In S3, writing one tag replaces all the others. If the function wrote only its own, it would erase what the team had already added. That is why it reads the existing tags first, adds the new one and saves the complete list.
 - **Where the charges come from**: Having many accounts costs nothing: AWS doesn’t charge for the organization, the accounts or the roles. It charges for what runs inside. That is why the base has no shared internet gateway (NAT) running all the time, and a script shows the estimated cost before anything is applied.
 

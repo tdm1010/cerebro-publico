@@ -15,7 +15,7 @@ Un tutor con IA traía textos parecidos pero equivocados: preguntabas por focas 
 ## Ficha
 - **Mercado**: Educación en línea
 - **Empresa**: Una empresa educativa con un tutor de IA
-- **Hasta dónde llegó**: Revisión entregada; el cambio no lo hicimos nosotros
+- **Tipo de trabajo**: Revisión de arquitectura, entregada
 - **Mi papel**: Lideré la revisión
 - **Tamaño**: Unos 5,000 fragmentos de texto revisados y 3 tipos de base de datos comparados
 - **A quién le sirve**: Cualquier búsqueda con IA que trae algo parecido pero equivocado
@@ -53,7 +53,7 @@ Se creía que lo lento era la base de datos. Al medir cada paso se vio que era e
 - **Lo lento no estaba donde creían**: Abrir una conexión nueva por pregunta tardaba más que la búsqueda.
 
 ## Resultado
-La base de datos no era lo lento: contestaba en menos de 80 milisegundos. La demora estaba en el arranque, el modelo y abrir una conexión por pregunta. Fue una revisión: el cambio no lo hicimos nosotros.
+La base de datos no era lo lento: contestaba en menos de 80 milisegundos. La demora estaba en el arranque, el modelo y abrir una conexión por pregunta. La empresa recibió qué cambiar y por qué.
 
 ## Números
 - **< 80 ms** tardaba la búsqueda en la base

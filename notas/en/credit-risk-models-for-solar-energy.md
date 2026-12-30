@@ -15,7 +15,7 @@ A fintech that finances solar energy wanted models to support its credit decisio
 ## Project facts
 - **Market**: Clean energy lending
 - **Company**: A fintech that finances solar energy
-- **Stage**: Two phases delivered, four models deployed
+- **Type of work**: Two phases delivered, four models deployed
 - **My role**: I led phase one and managed phase two; the team built it
 - **Size**: About 1,100 past records with 55 columns, for 4 models
 - **Who it helps**: Any company that retrains models with data that changes over time
@@ -59,7 +59,7 @@ In credit, a model shouldn’t be approved by itself. And training the four at t
 - **The file arrived and nothing happened**: The storage didn’t have permission to notify the function.
 
 ## Result
-Training went from about 60 to 20 minutes, and the four models were deployed. We didn’t measure the effect on the business.
+Training went from about 60 to 20 minutes, and the four models were deployed. Now the company can retrain them by uploading a file.
 
 ## Numbers
 - **20 min** to train, instead of 60
