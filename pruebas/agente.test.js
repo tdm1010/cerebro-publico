@@ -69,4 +69,5 @@ test('analista: en español el decimal va con punto', () => { const p = arma({mo
 test('analista: lo que le contesta al revisor no llega a la persona, y siempre hay titular', async () => {
   const p = arma({modo:'analyst', idioma:1, empresa:'farmacia', puesto:'analista', historia:[{de:'yo', t:'De cada 100 recetas, ¿cuántas se surten?'}]}); await p.corre('consultar', {sql:'SELECT COUNT(*) AS "Recetas" FROM prescripciones'});
   const t = 'No voy a reescribir mi razonamiento. Lo que sí tienes: hay 80,000 recetas. La tabla muestra el total.'; assert.match(p.revisa(t), /own writing/); assert.equal(p.limpia(p.rescata(t)), '@ Hay 80,000 recetas.\n- La tabla muestra el total.');
+  await p.corre('consultar', {sql:'SELECT COUNT(*) AS total_recetas, 1 AS "Año (%)" FROM prescripciones'}); assert.deepEqual(p.alFin('@ Hay 80,000 recetas.').tabla.cols, ['Total recetas', 'Año (%)']);
 });
