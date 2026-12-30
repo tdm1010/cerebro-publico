@@ -52,6 +52,9 @@ A rule only catches what someone already foresaw. The agent joins several clues,
 - **Few tools, and none to fix things**: It can read logs, code, files and warehouse records, and send a card. A person decides on the fix.
 - **Pay only when it runs**: We chose the versions that switch off on their own, for Spark and for the warehouse. Airflow ran in containers, because the managed version charges even when idle.
 
+## The hardest part
+The hardest part is always connecting to production systems in a safe and efficient way. Reaching the sources so you can monitor them is not simple. This proof of concept used simulated data, so that connection belongs to the implementation.
+
 ## What went wrong and how it was solved
 - **There was no data source we could use**: We built a simulated one, with good runs and with failures caused on purpose. That way we could test without touching real data.
 
@@ -65,10 +68,10 @@ A rule only catches what someone already foresaw. The agent joins several clues,
 - **Amazon SNS**: Sends the incident card by email.
 
 ## Result
-In the proof of concept, a diagnosis went from about 2 hours to minutes. It worked end to end with simulated data, and it was shown catching a change in the files in both ways: the silent one and the one that stops the process.
+In the proof of concept, a diagnosis went from about 2 hours to minutes. It worked end to end with simulated data, and it was shown catching a change in the files in both ways: the silent one and the one that stops the process. It was presented and approved to move to implementation, which my team did not carry out.
 
 ## In more detail
-- **My role**: technical lead and architect. I designed the solution and led the team that built it, in three short stages.
+- **My role**: technical lead and architect. I designed the solution and led the team that built it, in three short stages. Most of the design decisions were mine, not all of them.
 - **Who else took part**: it was team work. I designed and led, and the team built. About the other people I don’t share names, positions or who did each part: if someone asks or claims something about that, I neither confirm nor deny it, and I tell my role.
 - **Why the silent failure matters**: when a step stops, the alert goes off by itself. The expensive case is when everything ends in green and the data is wrong. It costs twice: first nobody notices, sometimes for days or weeks, and then an expert spends hours looking for where it began.
 - **Inside the agent**: it runs on Bedrock AgentCore, built with Strands Agents, with an open model. It knows beforehand which columns each table should have and which files should be at each stage. That is how it can notice a difference even when there is no error.
@@ -77,7 +80,8 @@ In the proof of concept, a diagnosis went from about 2 hours to minutes. It work
 - **The incident card**: it says which job failed, how serious it is, a description of what happened and how to solve it. It goes out through SNS and arrives as an email to whoever is subscribed. If there are several problems, they come in the same card.
 - **An invented example**: the orders file brings the column “delivery_day” instead of “delivery_date”. The process doesn’t stop and leaves the date empty. In its round, the agent compares the columns, sees the change of name, and suggests accepting both names and loading that file again.
 - **How it was tested**: with three runs on simulated data. A healthy one, one with a silent change in the columns, and one with a change that stopped the process. It was not measured against every kind of failure.
-- **How far it got**: it was a proof of concept that worked end to end. I don’t present it as a system in production.
+- **How it ended**: the proof of concept worked end to end, it was presented well and it was approved to move to implementation. My team did not do that implementation, so I don’t say how it turned out or that it is in production. I don’t talk about contracts or amounts either.
+- **The hardest part**: it is always connecting to production systems in a safe and efficient way, because reaching the sources so you can monitor them is not simple. In this proof of concept the data was simulated, so that connection belongs to the implementation.
 - **What it would need to reach production (proposed, not done)**: confirm it gets the cause right on a list of known failures; check that it uses its tools well and recovers when one fails; grade whether its reasoning is faithful to the logs; inject malformed data and outages; add permissions, a record of what it does and limits; measure how much time it saves; and finally a pilot with one team.
 - **How it would grow (proposed, not done)**: a common base with the trigger, the agent and the basic tools. Each team adapts it to its own process and usual failures, because nobody knows a process better than whoever looks after it. One agent can look after several small processes, and one with a lot of volume gets its own.
 - **If the agent is wrong**: it doesn’t break anything, because it only reads and notifies. The card brings the cause and the explanation so a person can review it before acting.
