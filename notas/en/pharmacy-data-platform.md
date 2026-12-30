@@ -70,7 +70,6 @@ We started with the data someone needed right away. The catalog was useful from 
 More than 21,000 products were ready to search, and the WhatsApp agent used them in its internal pilot.
 
 ## Numbers
-- **21,000+** products ready to search
 - **~15,000** official drug registrations matched
 
 ## Tools

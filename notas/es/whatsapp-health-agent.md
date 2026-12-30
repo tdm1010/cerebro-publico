@@ -63,7 +63,7 @@ Las reglas de seguridad están en código porque el modelo se las saltó dos vec
 - **WhatsApp**: Donde pregunta el cliente.
 - **Amazon Bedrock**: El modelo de IA que entiende la duda y escribe la respuesta.
 - **Biblioteca médica**: Más de 1,000 documentos en los que busca por significado.
-- **Catálogo de productos**: Más de 21,000 productos para consultar.
+- **Catálogo de productos**: Miles de productos para consultar.
 - **Reglas de seguridad en código**: Deciden qué no puede decir ni recomendar el agente.
 - **Sucursales y mapa**: Mandan las más cercanas, con un enlace para llegar.
 
@@ -72,7 +72,6 @@ Se probó en un piloto interno, sin pacientes reales.
 
 ## Números
 - **102** casos de prueba
-- **21,000** productos
 - **1,000+** documentos médicos
 
 ## Lo que aprendí

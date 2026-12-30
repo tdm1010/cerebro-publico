@@ -67,10 +67,9 @@ Empezamos por el dato que alguien necesitaba ya. El catálogo sirvió desde el p
 - **Terraform**: La infraestructura, escrita en código.
 
 ## Resultado
-Quedaron más de 21,000 productos listos para consultar, y el agente de WhatsApp los usó en su piloto interno.
+Quedaron miles de productos listos para consultar, y el agente de WhatsApp los usó en su piloto interno.
 
 ## Números
-- **21,000+** productos listos para consultar
 - **~15,000** registros sanitarios oficiales cruzados
 
 ## Herramientas

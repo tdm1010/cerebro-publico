@@ -63,7 +63,7 @@ The safety rules are in code because the model skipped them twice when they were
 - **WhatsApp**: Where the customer asks.
 - **Amazon Bedrock**: The AI model that understands the question and writes the answer.
 - **Medical library**: More than 1,000 documents, searched by meaning.
-- **Product catalog**: More than 21,000 products to search.
+- **Product catalog**: Thousands of products to search.
 - **Safety rules in code**: Decide what the agent can’t say or recommend.
 - **Branches and map**: Send the nearest ones, with a link to get there.
 
@@ -72,7 +72,6 @@ It was tested in an internal pilot, with no real patients.
 
 ## Numbers
 - **102** test cases
-- **21,000** products
 - **1,000+** medical documents
 
 ## What I learned
