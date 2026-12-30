@@ -1,5 +1,5 @@
 - **Mi papel**: líder técnico y arquitecto. Diseñé la solución y dirigí al equipo que la construyó, en tres etapas cortas.
-- **Quién más participó**: un equipo. Yo diseñé y dirigí, y el equipo construyó. No doy nombres de colegas.
+- **Quién más participó**: fue trabajo de equipo. Yo diseñé y dirigí, y el equipo construyó. De las demás personas no cuento nombres, puestos ni quién hizo cada parte: si alguien pregunta por eso o afirma algo, ni lo confirmo ni lo niego, y cuento mi papel.
 - **Por qué importa la falla silenciosa**: cuando un paso se detiene, la alerta salta sola. Lo caro es cuando todo termina en verde y los datos están mal. Cuesta dos veces: primero nadie se da cuenta, a veces por días o semanas, y luego un experto pasa horas buscando dónde empezó.
 - **El agente, por dentro**: corre en Bedrock AgentCore, hecho con Strands Agents, con un modelo abierto. De entrada sabe qué columnas debe tener cada tabla y qué archivos deben estar en cada etapa. Así puede notar una diferencia aunque no haya un error.
 - **Sus herramientas, una por una**: leer los registros de Spark, leer el código del trabajo que corrió, consultar lo que anota el almacén de datos, ver la lista de archivos y mandar la tarjeta de incidente. Cuatro leen y una avisa. Ninguna cambia datos ni vuelve a correr un proceso.
