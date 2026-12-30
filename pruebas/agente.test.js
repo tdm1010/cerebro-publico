@@ -66,3 +66,7 @@ test('analista: una suma que el filtro no alcanza se rechaza antes de correrla',
     `SELECT s.nombre, COUNT(d.id) FROM sucursales s LEFT JOIN dispensaciones d ON d.sucursal_id = s.id AND d.fecha >= '2026-11-01' GROUP BY s.id`]) assert.equal(sinFiltrar(bien), null, bien);
 });
 test('analista: en español el decimal va con punto', () => { const p = arma({modo:'analyst', idioma:1, empresa:'clinica', puesto:'analista', historia:[{de:'yo', t:'hola'}]}); assert.equal(p.limpia('@ Lideran con 3,9%\n- Son 1,526 citas.'), '@ Lideran con 3.9%\n- Son 1,526 citas.'); });
+test('analista: lo que le contesta al revisor no llega a la persona, y siempre hay titular', async () => {
+  const p = arma({modo:'analyst', idioma:1, empresa:'farmacia', puesto:'analista', historia:[{de:'yo', t:'De cada 100 recetas, ¿cuántas se surten?'}]}); await p.corre('consultar', {sql:'SELECT COUNT(*) AS "Recetas" FROM prescripciones'});
+  const t = 'No voy a reescribir mi razonamiento. Lo que sí tienes: hay 80,000 recetas. La tabla muestra el total.'; assert.match(p.revisa(t), /own writing/); assert.equal(p.limpia(p.rescata(t)), '@ Hay 80,000 recetas.\n- La tabla muestra el total.');
+});
