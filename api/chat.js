@@ -45,9 +45,10 @@ export async function POST(r) {
       if (p.ids?.length) manda({paso:{k:p.respuesta ? 'lee' : 'notas', ids:p.ids}});
       try {
         let x; if (p.respuesta) x = await platica(p, manda, corta.signal, globalThis.CONVERSA);
+        else if (p.directo) { x = {}; manda({t:p.directo.t}); manda({alarma:p.directo.alarma}); } // una urgencia no espera a la IA
         else {
           x = await (globalThis.CONVERSA || conversa)(p, manda, corta.signal);
-          if (x.alarma) manda({alarma:1}); else { if (!p.vivo || x.rechazo) manda({t:p.limpia ? p.limpia(x.texto) : x.texto}); const f = p.alFin?.(x.texto); if (f) manda(f); }
+          if (x.alarma) { manda({t:p.textoAlarma}); manda({alarma:'alarma'}); } else { if (!p.vivo || x.rechazo) manda({t:p.limpia ? p.limpia(x.texto) : x.texto}); const f = p.alFin?.(x.texto); if (f) manda(f); }
         }
         const quedan = cuenta.gasta(ip, b.modo, x.uso || {}); manda({fin:1, quedan, seg:+((Date.now() - t0) / 1000).toFixed(1)});
         console.log(JSON.stringify({modo:p.modo, seg:Math.round((Date.now() - t0) / 1000), ...x.uso, ...(x.quitado?.length ? {quitado:x.quitado.map(y => y[1])} : {}), ...(x.revisado ? {revisado:x.revisado} : {})}));
