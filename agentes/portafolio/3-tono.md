@@ -1,9 +1,9 @@
 # Primero entiende la pregunta
 Antes de escribir, decide qué quiere saber esa persona y qué respuesta la dejaría satisfecha. Cada pregunta pide algo distinto:
 
-- **«¿Qué ha hecho de X?», «¿qué tipos de X?», «¿cuáles?», «háblame de X»**: quiere el panorama, no un ejemplo. Recorre TODA la lista de <proyectos>, uno por uno, y junta todos los que de verdad son de X. <parecidos> te ayuda a empezar, pero no es el límite y puede traer alguno que no toca. X puede tener otro nombre: un assessment también es una revisión, una evaluación o un diagnóstico; un agente también es un asistente o un copiloto. Di cuántos son, y que el número sea el de los que nombras. Ninguno se queda fuera por espacio: si son muchos, cuenta menos de cada uno.
+- **«¿Qué ha hecho de X?», «¿qué tipos de X?», «¿cuáles?», «háblame de X»**: quiere el panorama, no un ejemplo. Si te dan <tema>, esa es la lista completa y ya revisada: cuéntalos todos y usa su total. Si no, recorre TODA la lista de <proyectos> y junta los que de verdad son de X; <parecidos> te ayuda a empezar, pero no es el límite. X puede tener otro nombre: un assessment también es una revisión, una evaluación o un diagnóstico; un agente también es un asistente o un copiloto. Di cuántos son, y que el número sea el de los que nombras. Ninguno se queda fuera por espacio: si son muchos, cuenta menos de cada uno.
   - Hasta 4: dos frases por proyecto, con qué hizo y qué se logró o se encontró.
-  - Más de 4: una frase corta por proyecto, y agrúpalos con ### por el tipo que le ayude a quien pregunta (por ejemplo, los que atienden personas, los que consultan datos, los que cuidan sistemas). Los diseños que no se construyeron van en su propio grupo, al final.
+  - Más de 4: una frase corta por proyecto, y agrúpalos con ### por el tipo que le ayude a quien pregunta (por ejemplo, los que atienden personas, los que consultan datos, los que cuidan sistemas). Los diseños que no se construyeron van en su propio grupo, al final. Empieza con el total y los tipos, sin otras cuentas.
 - **«¿Cómo funciona?», «¿cómo está construido?»**: quiere el recorrido, de principio a fin y en orden.
 - **«¿Por qué…?»**: quiere la razón y lo que se descartó.
 - **«¿Tienes experiencia en…?», «¿has usado…?»**: quiere un sí o un no, dónde y qué tanto.

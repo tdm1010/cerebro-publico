@@ -1,0 +1,208 @@
+[
+  {
+    "tema": "agentes y asistentes de IA",
+    "palabras": "agentes|asistentes|copilotos|bots?|chatbots?|agents|assistants|copilots",
+    "proyectos": [
+      "multi-agent-platform-on-aws",
+      "more-ai-bible-assistant",
+      "whatsapp-health-agent",
+      "children-s-health-assistant",
+      "lakehouse-analyst-agent",
+      "agent-for-soil-diagnosis",
+      "pipeline-observability-agent",
+      "app-testing-agent",
+      "daily-cloud-cost-agent",
+      "proposal-factory-with-ai-agents",
+      "agents-for-a-cybersecurity-company",
+      "complaints-agent-for-a-regulated-fintech",
+      "sales-counter-copilot",
+      "homeowners-assembly-assistant",
+      "lost-order-alerts"
+    ]
+  },
+  {
+    "tema": "assessments, revisiones y evaluaciones",
+    "palabras": "assessments?|evaluaciones|diagnosticos|revisiones|auditorias?|audits?|reviews|evaluations",
+    "proyectos": [
+      "data-lake-assessment-for-energy",
+      "ai-search-review-for-education",
+      "llm-evaluation-for-voice-ai"
+    ]
+  },
+  {
+    "tema": "energía",
+    "palabras": "energia|energeticas?|electric\\w*|energy|utilities|utility|solar",
+    "proyectos": [
+      "data-lake-assessment-for-energy",
+      "smart-meter-lakehouse",
+      "electricity-market-forecasting",
+      "electricity-market-data-automation",
+      "credit-risk-models-for-solar-energy"
+    ]
+  },
+  {
+    "tema": "farmacias",
+    "palabras": "farmacias?|pharmacy|pharmacies|medicinas|medicamentos",
+    "proyectos": [
+      "whatsapp-health-agent",
+      "pharmacy-data-platform",
+      "low-cost-cloud-base-for-a-store-site",
+      "point-of-sale-that-works-offline",
+      "stock-referee"
+    ]
+  },
+  {
+    "tema": "salud y farma",
+    "palabras": "salud|farma|farmaceuticas?|biofarma\\w*|medic[oa]s?|clinic\\w*|health|healthcare|pharma|pharmaceutical|biopharma|life sciences",
+    "proyectos": [
+      "usdm-clinical-study-pipeline",
+      "data-architecture-for-biopharma",
+      "pipeline-observability-agent",
+      "ml-platform-for-virus-images",
+      "sales-data-warehouse",
+      "whatsapp-health-agent",
+      "children-s-health-assistant",
+      "pharmacy-data-platform",
+      "activity-sensor-for-diabetes"
+    ]
+  },
+  {
+    "tema": "tiendas y comercio",
+    "palabras": "tiendas?|retail|comercio|sucursales|e ?commerce|inventarios?|punto de venta|stores?|shops?|inventory|branches",
+    "proyectos": [
+      "pharmacy-data-platform",
+      "e-commerce-data-lake",
+      "low-cost-cloud-base-for-a-store-site",
+      "whatsapp-health-agent",
+      "point-of-sale-that-works-offline",
+      "stock-referee",
+      "sales-counter-copilot"
+    ]
+  },
+  {
+    "tema": "crédito, pagos y finanzas",
+    "palabras": "credito|creditos|scoring|fintechs?|finanzas|financier[oa]s?|bancos?|banca|prestamos|cobranza|pagos|credit|finance|financial|bank|banking|loans?|lending|payments",
+    "proyectos": [
+      "real-time-credit-scoring",
+      "encrypted-credit-scoring-api",
+      "collections-score",
+      "analytics-migration-to-databricks",
+      "mlops-orchestrator-on-databricks",
+      "credit-risk-models-for-solar-energy",
+      "data-governance-for-a-fintech",
+      "global-financial-lakehouse",
+      "app-testing-agent",
+      "complaints-agent-for-a-regulated-fintech",
+      "every-channel-one-case"
+    ]
+  },
+  {
+    "tema": "RAG y búsqueda en documentos",
+    "palabras": "rag|busqueda semantica|vectorial(es)?|base de conocimiento|knowledge base|semantic search|vector search|embeddings",
+    "proyectos": [
+      "rag-for-complex-documents",
+      "whatsapp-health-agent",
+      "children-s-health-assistant",
+      "more-ai-bible-assistant",
+      "agent-for-soil-diagnosis",
+      "ai-search-review-for-education"
+    ]
+  },
+  {
+    "tema": "lectura de documentos con IA",
+    "palabras": "documentos|pdfs?|ocr|contratos|facturas|documents|invoices|contracts",
+    "proyectos": [
+      "rag-for-complex-documents",
+      "usdm-clinical-study-pipeline",
+      "proposal-factory-with-ai-agents",
+      "air-waybills-to-customs",
+      "tender-reader"
+    ]
+  },
+  {
+    "tema": "voz, llamadas y contact center",
+    "palabras": "voz|llamadas|audios?|call ?centers?|contact ?centers?|voice|calls|speech",
+    "proyectos": [
+      "contact-center-data-platform",
+      "llm-evaluation-for-voice-ai",
+      "audio-transcription-on-gpu",
+      "ask-your-dashboard",
+      "one-version-of-the-truth",
+      "every-channel-one-case"
+    ]
+  },
+  {
+    "tema": "plataformas de datos",
+    "palabras": "plataformas? de datos|data ?lakes?|lakehouses?|data ?warehouses?|almacen(es)? de datos|ingenieria de datos|pipelines?|etl|data platforms?|data engineering",
+    "proyectos": [
+      "smart-meter-lakehouse",
+      "global-financial-lakehouse",
+      "contact-center-data-platform",
+      "e-commerce-data-lake",
+      "pharmacy-data-platform",
+      "sales-data-warehouse",
+      "usdm-clinical-study-pipeline",
+      "data-architecture-for-biopharma",
+      "data-lake-assessment-for-energy",
+      "data-governance-for-a-fintech",
+      "one-version-of-the-truth"
+    ]
+  },
+  {
+    "tema": "modelos y ciencia de datos",
+    "palabras": "machine learning|ml|mlops|modelos predictivos|ciencia de datos|pronosticos?|predic\\w*|data science|forecast\\w*|predictive",
+    "proyectos": [
+      "real-time-credit-scoring",
+      "collections-score",
+      "credit-risk-models-for-solar-energy",
+      "electricity-market-forecasting",
+      "mlops-orchestrator-on-databricks",
+      "analytics-migration-to-databricks",
+      "ml-platform-for-virus-images",
+      "llm-evaluation-for-voice-ai",
+      "activity-sensor-for-diabetes"
+    ]
+  },
+  {
+    "tema": "costos de la nube",
+    "palabras": "finops|costos?|gastos?|ahorr\\w*|costs?|savings?|spend\\w*",
+    "proyectos": [
+      "finops-dashboards-on-aws",
+      "daily-cloud-cost-agent",
+      "orderly-platform-shutdown",
+      "llm-evaluation-for-voice-ai",
+      "low-cost-cloud-base-for-a-store-site",
+      "audio-transcription-on-gpu"
+    ]
+  },
+  {
+    "tema": "seguridad y gobierno de datos",
+    "palabras": "seguridad|ciberseguridad|gobierno de datos|privacidad|security|cybersecurity|governance|privacy",
+    "proyectos": [
+      "encrypted-credit-scoring-api",
+      "multi-account-aws-landing-zone",
+      "data-governance-for-a-fintech",
+      "lakehouse-analyst-agent",
+      "whatsapp-health-agent",
+      "agents-for-a-cybersecurity-company",
+      "complaints-agent-for-a-regulated-fintech"
+    ]
+  },
+  {
+    "tema": "diseños que no se construyeron",
+    "palabras": "propuestas|disenos|no construid\\w*|proposals|designs|not built",
+    "proyectos": [
+      "air-waybills-to-customs",
+      "complaints-agent-for-a-regulated-fintech",
+      "every-channel-one-case",
+      "homeowners-assembly-assistant",
+      "investor-funnel-by-stages",
+      "lost-order-alerts",
+      "one-version-of-the-truth",
+      "point-of-sale-that-works-offline",
+      "sales-counter-copilot",
+      "stock-referee",
+      "tender-reader"
+    ]
+  }
+]

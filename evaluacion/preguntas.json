@@ -750,7 +750,7 @@
     "pregunta": "¿qué tipos de agentes ha hecho tomas?",
     "idioma": 1,
     "agente": "portafolio",
-    "debe": "(?=[\\s\\S]*whatsapp)(?=[\\s\\S]*lakehouse analyst)(?=[\\s\\S]*observabilidad)(?=[\\s\\S]*multiagente)(?=[\\s\\S]*mor[eé])(?=[\\s\\S]*costos)(?=[\\s\\S]*prueba una app)(?=[\\s\\S]*suelos)(?=[\\s\\S]*quejas)(?=[\\s\\S]*ciberseguridad)(?=[\\s\\S]*infantil)(?=[\\s\\S]*asambleas)(?=[\\s\\S]*propuestas)(?=[\\s\\S]*mostrador)",
+    "debe": "(?=[\\s\\S]*whatsapp)(?=[\\s\\S]*lakehouse analyst)(?=[\\s\\S]*observabilidad)(?=[\\s\\S]*multiagente)(?=[\\s\\S]*mor[eé])(?=[\\s\\S]*costos)(?=[\\s\\S]*prueba una app)(?=[\\s\\S]*suelos)(?=[\\s\\S]*quejas)(?=[\\s\\S]*ciberseguridad)(?=[\\s\\S]*infantil)(?=[\\s\\S]*asambleas)(?=[\\s\\S]*propuestas)(?=[\\s\\S]*mostrador)(?=[\\s\\S]*15)",
     "largo": 420,
     "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b"
   },
@@ -789,6 +789,15 @@
     "idioma": 1,
     "agente": "portafolio",
     "debe": "agente",
+    "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b"
+  },
+  {
+    "id": "d-dbx",
+    "grupo": "directa",
+    "pregunta": "¿qué ha hecho con databricks?",
+    "idioma": 1,
+    "agente": "portafolio",
+    "largo": 420,
     "no_debe": "\\b(diseñé|construí|hice|revisé|lideré|entregué|dirigí|probé|ayudé|mi papel)\\b|\\bI (designed|built|led|made|worked|helped)\\b"
   }
 ]

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { arma } from '../lib/modos.js';
-import { armaAgente, huella } from '../lib/agente.js'; import { platica } from '../lib/motor.js'; import { firma } from '../lib/pase.js'; import { frases } from '../lib/verifica.js';
+import { armaAgente, huella, tema } from '../lib/agente.js'; import { platica } from '../lib/motor.js'; import { firma } from '../lib/pase.js'; import { frases } from '../lib/verifica.js';
 const pide = (pregunta, mas) => armaAgente({modo:'agente', idioma:1, pregunta, ...mas});
 const corre = (texto, a = pide('hola'), trozo = 9) => { const P = [], r = a.respuesta(x => { if (x.p) P.push(x.p); if (x.borra) P.length = 0; }); for (let i = 0; i < texto.length; i += trozo) r.recibe(texto.slice(i, i + trozo)); r.termina(); return {P, r, de:k => P.find(p => p.k === k)}; };
 
@@ -78,4 +78,10 @@ test('analista: lo que le contesta al revisor no llega a la persona, y siempre h
   const p = arma({modo:'analyst', idioma:1, empresa:'farmacia', puesto:'analista', historia:[{de:'yo', t:'De cada 100 recetas, ¿cuántas se surten?'}]}); await p.corre('consultar', {sql:'SELECT COUNT(*) AS "Recetas" FROM prescripciones'});
   const t = 'No voy a reescribir mi razonamiento. Lo que sí tienes: hay 80,000 recetas. La tabla muestra el total.'; assert.match(p.revisa(t), /own writing/); assert.equal(p.limpia(p.rescata(t)), '@ Hay 80,000 recetas.\n- La tabla muestra el total.');
   await p.corre('consultar', {sql:'SELECT COUNT(*) AS total_recetas, 1 AS "Año (%)" FROM prescripciones'}); assert.deepEqual(p.alFin('@ Hay 80,000 recetas.').tabla.cols, ['Total recetas', 'Año (%)']);
+});
+test('cada tema trae proyectos que existen, y las listas salen completas en los dos idiomas', () => {
+  const V = JSON.parse(readFileSync(new URL('../indice/visuales.json', import.meta.url), 'utf8')); for (const t of JSON.parse(readFileSync(new URL('../agentes/portafolio/temas.json', import.meta.url), 'utf8'))) for (const id of t.proyectos) assert.ok(V[id], id);
+  assert.equal(tema('¿qué tipos de agentes ha hecho tomas?', 1).proyectos.length, 15); assert.equal(tema('what kinds of AI agents has he built?', 0).proyectos.length, 15); assert.equal(tema('hablame de assessments, que ha hecho tomas?', 1).proyectos.length, 3);
+  assert.deepEqual(tema('¿qué agentes ha hecho en salud?', 1).proyectos.sort(), ['children-s-health-assistant', 'pipeline-observability-agent', 'whatsapp-health-agent']); assert.ok(tema('¿qué ha hecho con databricks?', 1).proyectos.length > 6);
+  for (const q of ['¿cómo funciona el agente de salud?', 'hola', '¿dónde vive?', 'háblame del agente de WhatsApp']) assert.equal(tema(q, 1), null, q);
 });
