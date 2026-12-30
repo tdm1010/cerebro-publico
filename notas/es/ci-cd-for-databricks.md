@@ -14,7 +14,7 @@ Junto con el equipo de DevSecOps, diseñé el proceso que instala solo cada camb
 ## Ficha
 - **Mercado**: Crédito
 - **Empresa**: Una empresa de información crediticia
-- **Hasta dónde llegó**: Construido en 2023
+- **Tipo de trabajo**: Construido en 2023
 - **Mi papel**: Lo diseñé con el equipo de DevSecOps
 - **Tamaño**: Tres ambientes, dos pasos con revisión
 - **A quién le sirve**: Equipos que todavía instalan cambios a mano
@@ -49,7 +49,7 @@ Jenkins mueve el código y MLflow mueve el modelo. Con los mismos pasos cada vez
 - **Revisión de otra persona**: Antes de pruebas y antes de producción.
 
 ## Qué salió mal y cómo se resolvió
-- **No todo fue automático**: El primer paso, de Databricks al repositorio, se hacía a mano porque no había conexión directa.
+- **Databricks no estaba conectado al repositorio**: El primer paso se hacía a mano, siempre igual. De ahí en adelante, todo quedó automático.
 - **No veía los modelos**: Al usuario de despliegue le faltaba permiso de lectura. Ahora se le da al registrar un modelo.
 
 ## Componentes
@@ -77,7 +77,7 @@ Cada cambio sigue el mismo camino, sin pasos a mano.
 
 ## Más a fondo
 - **La rama dice qué hay instalado**: Cada ambiente está atado a una rama. Para saber qué hay en producción no hay que entrar a mirar: se lee la rama, con quién aprobó cada cambio y cuándo.
-- **Lo que todavía era a mano**: El primer paso, subir los notebooks a desarrollo, se hacía desde la computadora de cada quien, porque la plataforma aún no estaba conectada al repositorio. De ahí en adelante, todo era automático. Hoy empezaría por conectarlo.
+- **El primer paso**: Subir los notebooks a desarrollo se hacía desde la computadora de cada quien, porque la plataforma aún no estaba conectada al repositorio. De ahí en adelante, todo era automático. Lo que aprendí: hoy empezaría por conectar la plataforma al repositorio.
 - **Por qué Jenkins**: Era la herramienta oficial de la empresa y ya había pasado sus auditorías. Traer otra, aunque fuera más nueva, significaba certificarla desde cero.
 
 ## Herramientas

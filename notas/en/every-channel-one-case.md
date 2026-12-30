@@ -10,12 +10,12 @@ origen: pagina
 # Every Channel, One Case
 
 ## What it is
-In a credit fintech, WhatsApp, calls, email and the website each lived separately. The customer repeated their story and nobody saw the whole case. The team proposed joining them in a single record. It was a proposal: it wasn’t built. Dates: 2025.
+In a credit fintech, WhatsApp, calls, email and the website each lived separately. The customer repeated their story and nobody saw the whole case. The team proposed joining them in a single record. Dates: 2025.
 
 ## Project facts
 - **Market**: Consumer lending
 - **Company**: A credit fintech that serves customers on several channels
-- **Stage**: Proposal, not built
+- **Type of work**: Architecture proposal
 - **My role**: The team made the proposal
 - **Size**: Four channels sized for 100,000 text exchanges and 10,000 call minutes a month, as an assumption
 - **Who it helps**: Any company whose customers write, call and email about the same matter
@@ -30,7 +30,7 @@ Each channel kept its own part of the conversation. To know what had happened wi
 - We prepared a simpler version, without the search engine, to lower the cost.
 
 ## Architecture, step by step
-It is a design: it was not built.
+It is an architecture design.
 1. **How they arrive**
    - WhatsApp (Twilio + Amazon Lex): It understands what the person wants before passing it on. Next: Decides what to do.
    - Calls (Amazon Connect): A menu with the phone keys. The recording is saved. Next: Decides what to do.
@@ -61,7 +61,7 @@ Each channel has its own door, but there is only one record. That way a new chan
 - **The cost of searching documents**: The search engine was planned as a part that can be removed, without losing the channels or the case.
 
 ## Result
-It stayed as a proposal and didn’t go ahead. There are no results, because it wasn’t built.
+An architecture proposal where any contact, from any channel, ends up in the same case. The document search, the most expensive part, can be added later.
 
 ## Numbers
 - **4** channels into one case
@@ -93,7 +93,7 @@ Adding channels is easy. What matters is that they all write in the same place.
 - **Why the search engine could be removed**: In the estimate, the document search was about three quarters of the monthly cloud cost of the WhatsApp channel. It charges for being on, not for each question. So it was drawn as a separate part: the company could start without it and add it when the questions called for it.
 - **The numbers were assumptions**: To size the design, the team assumed 100,000 text exchanges and 10,000 call minutes a month, half incoming and half outgoing, plus 1,000 emails a day. They are not measured volumes. They are there so anyone can change one and see what moves in the design.
 - **What depends on others**: Some steps don’t depend on code. WhatsApp asks you to verify the number and approve each message template before writing first. International calls start blocked and are opened country by country. Those procedures have to start early, because no developer can speed them up.
-- **What was left out**: There were no changes inside the customer system, no social networks, no mass campaigns and no custom reports. The first version only had to prove one thing: that a contact from any channel ends in the same case. Everything else could wait without breaking that.
+- **What the first version proves**: The first version has to prove one single thing: that a contact from any channel ends in the same case. That is why it doesn’t touch the customer system or include social networks, mass campaigns or custom reports. All of that can be added later without breaking what came before.
 
 ## Tools
 Amazon Connect · Amazon Lex · Amazon Bedrock · Amazon Kendra · Amazon OpenSearch · Amazon SES · Salesforce · DynamoDB

@@ -15,7 +15,7 @@ El mercado eléctrico mayorista de México tiene su propio sistema de informaci�
 ## Ficha
 - **Mercado**: Energía, mercado mayorista
 - **Empresa**: Bravos Energía, para empresas del mercado eléctrico
-- **Hasta dónde llegó**: De uso diario en ese tiempo
+- **Tipo de trabajo**: De uso diario en ese tiempo
 - **Mi papel**: Construí los bots y cuidé la base
 - **Tamaño**: Reportes diarios, semanales y mensuales
 - **A quién le sirve**: Equipos que bajan lo mismo cada mañana

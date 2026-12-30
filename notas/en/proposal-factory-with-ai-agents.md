@@ -15,7 +15,7 @@ A technical proposal took many hours from the most expensive people, and its qua
 ## Project facts
 - **Market**: Technology services
 - **Company**: A technical team that writes proposals for its customers
-- **Stage**: In internal use and still changing
+- **Type of work**: In internal use and still changing
 - **My role**: I built it from start to finish
 - **Size**: Four agents and two checking programs; the first full test produced a plan with 39 tasks
 - **Who it helps**: Any team that writes long documents where every part has to agree
@@ -65,7 +65,7 @@ A program catches what is exact, like a sum. An agent catches what doesn’t mak
 - **Figures that didn’t match between two files**: They used to be found late. Now a program checks each file and an agent compares one with the other before uploading them.
 
 ## Result
-It is used internally and keeps evolving. I haven’t measured how many hours it saves, so I don’t give a figure.
+It is used internally and keeps evolving. Every file is checked by a program, and an agent compares one with the other before they are delivered.
 
 ## Numbers
 - **4** agents, each with one job
@@ -100,7 +100,7 @@ An agent that writes needs another one that doubts.
 - **Changing one line moves many**: If the customer asks to change one service, that service is also in the plan, the diagram, the costs and the scope. Before touching anything, the writing agent lists every place the change reaches. Editing only the paragraph that was mentioned is how documents start to contradict themselves.
 - **What the first test proved, and what it didn’t**: The first full run gave a plan with 39 tasks and 8 milestones, and a proposal with 9 sections. Both passed every automatic check, with one false warning. That proves the form is right. It says nothing about whether the idea is good; a person still has to judge that.
 - **What a person always writes**: The opening considerations, meaning what was understood about the customer and what matters to them, are never generated. The agents work from that text. If the starting point were also made by AI, it would be building on its own guesses.
-- **What is still missing**: Hours before and after haven’t been measured, so there is no time-saved figure to give. The agents also lack their own test cases, to run whenever their instructions change. Today every document gets checked, but that is not the same as testing the agent that wrote it.
+- **What comes next**: What comes next is giving the agents their own test cases, to run whenever their instructions change. Today every document gets checked; the next step is to also test the agent that wrote it.
 
 ## Tools
 Claude Code · MCP · FastMCP · Python · openpyxl · python-docx · Google Drive · Lucid

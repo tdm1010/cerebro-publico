@@ -15,7 +15,7 @@ Mexico’s wholesale electricity market has its own information system. I built 
 ## Project facts
 - **Market**: Energy, wholesale market
 - **Company**: Bravos Energía, for companies in the electricity market
-- **Stage**: In daily use at the time
+- **Type of work**: In daily use at the time
 - **My role**: I built the bots and looked after the database
 - **Size**: Daily, weekly and monthly reports
 - **Who it helps**: Teams that download the same thing every morning

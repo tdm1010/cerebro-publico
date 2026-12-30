@@ -15,7 +15,7 @@ An agricultural technology company wanted AI answers based on its own documents 
 ## Project facts
 - **Market**: Agricultural technology
 - **Company**: An agricultural technology company that analyzes soil
-- **Stage**: Proof of concept, delivered and accepted
+- **Type of work**: Proof of concept, delivered and accepted
 - **My role**: I led the project
 - **Size**: 2 search engines compared with the same 16 questions, and 41 test cases designed
 - **Who it helps**: Any company that mixes manuals with its own measurements
@@ -52,7 +52,7 @@ Documents and data are different questions. With two separate tools, you know wh
 - **Without training a model of their own**: First you have to find out whether good context is enough.
 
 ## Result
-The proof of concept was delivered and accepted, with a manual of how the agent should behave. The screen for users was out of scope.
+The proof of concept was delivered and accepted, with 41 test cases and a manual of how the agent should behave.
 
 ## Numbers
 - **16** questions asked to both search engines
@@ -80,7 +80,6 @@ Before adding another search engine, compare it with the database you already ha
 | Questions it refused | None in this test | One |
 | Response time | Similar | Similar |
 | Rows inside a data file | Didn’t find them | Didn’t find them |
-| Large volume and many users | Not tested | Not tested |
 
 ## In more detail
 - **The dairy answer**: We asked about biological products made with bacteria, meaning products for the soil. Both search engines brought back text about dairy. The words were close and the topic was wrong. That is why similar text is only a candidate, and the agent has to check it answers the question.

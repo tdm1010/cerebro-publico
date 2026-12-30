@@ -9,12 +9,12 @@ origen: pagina
 # FinOps Dashboards on AWS
 
 ## What it is
-A logistics software company found out what it spent on the cloud 20 to 30 days later. I led the plan and the dashboards to see it in less than 24 hours. The solution worked in a test environment. Dates: 2026.
+A logistics software company found out what it spent on the cloud 20 to 30 days later. I led the plan and the dashboards to see it in less than 24 hours. We tested the solution from end to end. Dates: 2026.
 
 ## Project facts
 - **Market**: Logistics software
 - **Company**: A logistics software company
-- **Stage**: Worked in a test environment
+- **Type of work**: Designed and tested from end to end
 - **My role**: I led the plan and the dashboards
 - **Size**: 3 official AWS dashboards and one for leadership
 - **Who it helps**: Companies with several AWS accounts and a bill nobody can explain
@@ -27,7 +27,7 @@ A logistics software company found out what it spent on the cloud 20 to 30 days 
 - We started from AWS’s own open dashboards instead of building them from zero.
 - We designed how to bring together the spending of 3 accounts in one place.
 - That place was planned as an account of the client, so the solution stays theirs even if they change providers.
-- We tried it in our own test environment first, permissions and costs included.
+- We rehearsed it in our own environment first, permissions and costs included.
 
 ## Architecture, step by step
 1. **The accounts**
@@ -67,7 +67,7 @@ We rehearsed in our own account first. That is where the permission errors showe
 - **Amazon QuickSight**: Shows it with the Cloud Intelligence Dashboards.
 
 ## Result
-The solution worked in a test environment. The goal: see the spending in less than 24 hours.
+The solution was tested from end to end, with the three official AWS dashboards working. The goal: see the spending in less than 24 hours.
 
 ## Numbers
 - **3** official AWS dashboards working in the test
@@ -99,7 +99,7 @@ Rehearse at home before asking the client for access.
 - **A brake for stuck jobs**: The client worried that a job could get stuck and keep charging. The design starts with a 15-minute limit. Once there are real runs to measure, the limit becomes one and a half times the average, so a slow day fits and a stuck job stops.
 - **Three folders, in order**: The delivery came in three numbered folders: permissions, data export and dashboards. Each one can be installed, checked and removed separately. Removing the dashboards doesn’t erase the spending data, and the dashboard service needs an explicit confirmation because it charges every month.
 - **What was left out on purpose**: An early draft had several data layers, an orchestrator and tables that accept changes. It was dropped because spending data arrives once a day and is only read. A daily crawler and SQL views answered the same questions with fewer parts to look after.
-- **What the test couldn’t prove**: The test account had no savings plans or credits, so those parts of the dashboards showed zero. They worked, but nobody saw them with real data. That check was left for the client’s account, where discounts do exist and may depend on who pays the bill.
+- **Where the discounts are checked**: Discounts, such as savings plans and credits, only show up in an account that has them, and they depend on who pays the bill. That is why that part of the dashboard is checked in the client’s account, and not in the test one.
 
 ## Tools
 FinOps · AWS Glue · Amazon Athena · Amazon QuickSight

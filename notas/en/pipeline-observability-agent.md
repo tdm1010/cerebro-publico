@@ -14,7 +14,7 @@ Some failures stop a data process, and others leave everything green with wrong 
 ## Project facts
 - **Market**: Pharma, data operations
 - **Company**: A biopharmaceutical company, at EY
-- **Stage**: Proof of concept, approved to be implemented
+- **Type of work**: Proof of concept, approved to be implemented
 - **My role**: Technical lead and architect
 - **Size**: 3 runs tested, with simulated data
 - **Who it helps**: Teams that look after data processes every day
@@ -65,7 +65,7 @@ A rule only catches what someone already foresaw. The agent joins several clues,
 - **Airflow in Docker, and not the managed one**: Amazon’s managed version (MWAA) charges all the time. For a proof of concept, a container was enough.
 
 ## The hardest part
-The hardest part is always connecting to production systems in a safe and efficient way. Reaching the sources so you can monitor them is not simple. This proof of concept used simulated data, so that connection belongs to the implementation.
+The hardest part is always connecting to production systems in a safe and efficient way. Reaching the sources so you can monitor them is not simple. That’s why I designed a simulated source that answers like a real system, and an agent that only reads and notifies.
 
 ## What went wrong and how it was solved
 - **There was no data source we could use**: We built a simulated one: a Lambda function behind API Gateway, which answers like a real system. It gives good data or data with a failure on purpose. That way we could test without touching real data.
@@ -81,7 +81,7 @@ The hardest part is always connecting to production systems in a safe and effici
 - **Amazon SNS**: Sends the incident card by email.
 
 ## Result
-In the proof of concept, a diagnosis went from about 2 hours to minutes. It worked end to end with simulated data, and it was shown catching a change in the files in both ways: the silent one and the one that stops the process. It was presented and approved to move to implementation. My part ended there: others were left in charge of implementing it.
+In the proof of concept, a diagnosis went from about 2 hours to minutes. It worked end to end with simulated data, and it was shown catching a change in the files in both ways: the silent one and the one that stops the process. It was presented and approved to move to implementation.
 
 ## Five tools, and none that changes data
 | Tool | What it is for |
@@ -107,11 +107,11 @@ In the proof of concept, a diagnosis went from about 2 hours to minutes. It work
 - **What was chosen and against what**: EMR Serverless instead of an EMR cluster; Redshift Serverless instead of a fixed Redshift; Airflow in Docker instead of MWAA, the managed version. The reason is the same in all three: not paying for something that is on without being used, and not having to manage it. And our own source, because there was none to connect to.
 - **The incident card**: it says which job failed, how serious it is, a description of what happened and how to solve it. It goes out through SNS and arrives as an email to whoever is subscribed. If there are several problems, they come in the same card.
 - **An invented example**: the orders file brings the column “delivery_day” instead of “delivery_date”. The process doesn’t stop and leaves the date empty. In its round, the agent compares the columns, sees the change of name, and suggests accepting both names and loading that file again.
-- **How it was tested**: with three runs on simulated data. A healthy one, one with a silent change in the columns, and one with a change that stopped the process. It was not measured against every kind of failure.
-- **How it ended**: the proof of concept worked end to end, it was presented well and it was approved to move to implementation. My part and my team’s part ended there. Others took over the implementation. The answer to “is it in production?” is: my part was the proof of concept, it was approved for implementation and others took it from there.
-- **The hardest part**: it is always connecting to production systems in a safe and efficient way, because reaching the sources so you can monitor them is not simple. In this proof of concept the data was simulated, so that connection belongs to the implementation.
-- **What it would need to reach production (proposed, not done)**: confirm it gets the cause right on a list of known failures; check that it uses its tools well and recovers when one fails; grade whether its reasoning is faithful to the logs; inject malformed data and outages; add permissions, a record of what it does and limits; measure how much time it saves; and finally a pilot with one team.
-- **How it would grow (proposed, not done)**: a central team builds the common base once: the trigger, the agent, its memory, its identity and the basic tools. Each team adapts it to its own process and usual failures, because nobody knows a process better than whoever looks after it. One agent can look after several small processes, and one with a lot of volume gets its own.
+- **How it was tested**: with three runs on simulated data. A healthy one, one with a silent change in the columns, and one with a change that stopped the process. The next step is a longer list of known failures.
+- **What it achieved**: the proof of concept worked end to end, it was presented well and it was approved to move to implementation. The answer to “is it in production?” is: my work there was the design and leading the proof of concept, which was approved for implementation.
+- **The hardest part**: it is always connecting to production systems in a safe and efficient way, because reaching the sources so you can monitor them is not simple. That is why I designed a simulated source that answers like a real system, and an agent that only reads and notifies.
+- **How I would take it to production (proposal)**: confirm it gets the cause right on a list of known failures; check that it uses its tools well and recovers when one fails; grade whether its reasoning is faithful to the logs; inject malformed data and outages; add permissions, a record of what it does and limits; measure how much time it saves; and finally a pilot with one team.
+- **How it would grow (proposal)**: a central team builds the common base once: the trigger, the agent, its memory, its identity and the basic tools. Each team adapts it to its own process and usual failures, because nobody knows a process better than whoever looks after it. One agent can look after several small processes, and one with a lot of volume gets its own.
 - **Does it have memory?**: memory between one round and the next is part of what was proposed to grow it, not of the proof of concept. In the test, each round starts from the logs of the last hour.
 - **What it costs**: I don’t give amounts. What kept spending low was the design: the serverless versions of EMR and Redshift, and Airflow in a container, so nothing is paid for while idle.
 - **What would come next or what I’d do differently**: test it with many more known failures before trusting it, and start early on secure access to the real sources, which is the hardest part.

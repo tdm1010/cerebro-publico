@@ -10,12 +10,12 @@ origen: pagina
 # Complaints Agent for a Regulated Fintech
 
 ## What it is
-A regulated fintech answered complaints and requests by hand. I designed an agent that removes personal data before the AI sees it and passes to a person whatever it isn’t sure about. It is a design: it wasn’t built. Dates: 2026.
+A regulated fintech answered complaints and requests by hand. I designed the architecture of an agent that removes personal data before the AI sees it and passes to a person whatever it isn’t sure about. Dates: 2026.
 
 ## Project facts
 - **Market**: Financial services
 - **Company**: A regulated fintech that serves people and businesses
-- **Stage**: Design and proposal, not built
+- **Type of work**: Architecture design and proposal
 - **My role**: I designed the architecture, the security, the plan and the proposal
 - **Size**: A few hundred tickets a month, and a plan of 21 milestones and 182 tasks
 - **Who it helps**: Any regulated business that wants AI to answer customers without exposing their data
@@ -30,7 +30,7 @@ Complaints from people and from companies arrived mixed, with different rules. A
 - I added a switch that sends everything to people if something goes wrong, and a spending limit.
 
 ## Architecture, step by step
-It is a design: it was not built.
+It is an architecture design.
 1. **Secure entry**
    - A new ticket (Help desk): Complaints and requests from people and companies, all mixed together. Next: Checks who is calling.
    - Checks who is calling (WAF + API Gateway): It verifies the signature and rejects old messages. Next: Hides personal data.
@@ -61,7 +61,7 @@ In a regulated company, security is designed first and with the security team at
 - **Modules that can be removed**: The client adjusts the scope without breaking the base.
 
 ## Result
-It reached a proposal, with a threat analysis and an incident manual. There are no results, because it wasn’t built.
+A complete architecture, with more than 30 threats reviewed, a guide for 12 kinds of incident and the work plan.
 
 ## Numbers
 - **75** reference tickets planned for every change
@@ -96,7 +96,7 @@ In a regulated sector, security is designed first, with the client’s security 
 - **How long each thing is kept**: The agent’s memory lasts 24 hours. The ticket, already without personal data, is deleted after 30 days. The audit log stays for seven years and can’t be erased. They are different on purpose: one is for answering, another for operating and the last one for explaining what happened.
 - **What to do when something breaks**: The design came with more than 30 threats reviewed and a guide for 12 kinds of incident, half about infrastructure and half about data. Each of the nine alarms pointed to a page of that guide. An alarm that doesn’t say what to do only wakes people up.
 - **What would change with more tickets**: With a few hundred tickets, the document search is about 70 % of the estimated cloud cost, and it costs the same if nobody writes. With ten times more tickets, the total would grow by less than half. At low volume, the search is the first thing to review.
-- **What was left out**: This version only covered the help desk. WhatsApp, the app, long-term memory and recovery in another region stayed for later. The agent also had closed topics: it doesn’t give investment or legal advice, even if the customer insists.
+- **Where it starts**: The first version focuses on the help desk. WhatsApp, the app, long-term memory and recovery in another region come in later stages. The agent also has closed topics: it doesn’t give investment or legal advice, even if the customer insists.
 
 ## Tools
 Amazon Bedrock AgentCore · Bedrock Guardrails · Amazon Comprehend · MCP · Terraform

@@ -14,7 +14,7 @@ Ayudé a construir una organización de AWS con cuentas separadas, donde cada aj
 ## Ficha
 - **Mercado**: Infraestructura en la nube
 - **Empresa**: La organización de AWS del propio equipo
-- **Hasta dónde llegó**: En uso
+- **Tipo de trabajo**: En uso
 - **Mi papel**: Ayudé a construir la organización; construí la base de las cuentas de prueba
 - **Tamaño**: Una base de 23 recursos por cuenta, etiquetas en 8 servicios de AWS
 - **A quién le sirve**: Cualquier equipo al que ya no le basta una sola cuenta de nube
@@ -84,8 +84,8 @@ Hay que proteger contra el borrado lo que duele perder.
 | Opción | Qué tan rápido | Qué se decidió |
 |---|---|---|
 | Un evento y una función | Segundos | Elegida para las cuentas de prueba |
-| Una regla que revisa los recursos (AWS Config) | De minutos a horas | No se usó: más lenta y más cara |
-| Las dos juntas | Segundos, más una revisión después | Quedó como idea para producción |
+| Una regla que revisa los recursos (AWS Config) | De minutos a horas | Descartada: más lenta y más cara |
+| Las dos juntas | Segundos, más una revisión después | La opción para cuentas de producción |
 
 ## Cerrar una cuenta, en orden
 | Paso | Qué se quita | Por qué en ese momento |
@@ -101,7 +101,7 @@ Hay que proteger contra el borrado lo que duele perder.
 - **Abrir una cuenta lleva dos vueltas**: La primera vuelta solo crea la cuenta. La segunda entra en ella y arma la red, el lugar donde Terraform guarda su registro y la conexión con GitHub. No puede ser un solo paso, porque Terraform necesita que la cuenta exista antes de poder entrar.
 - **Empezó a mano y después se volvió código**: La organización se creó primero con comandos. Un mes después pasó a Terraform sin rehacerla: el código se escribió para que coincidiera con lo que ya existía. Desde entonces, un plan sin cambios es la prueba de que el código y la realidad dicen lo mismo.
 - **Qué pasa cuando alguien crea un recurso**: AWS registra la creación y un evento arranca una función pequeña. Revisa que el recurso no tenga etiqueta, busca quién lo creó y la escribe. Si falla, lo intenta tres veces más y después guarda el caso 14 días para que lo revise una persona.
-- **Hasta dónde llegan las etiquetas**: Escucha 20 tipos de eventos en 8 servicios, entre ellos servidores, almacenamiento, bases de datos y funciones. Todavía no cubre contenedores, Glue ni filas de mensajes. En la prueba registrada, un bucket creado sin etiqueta ya la tenía en menos de un minuto.
+- **Hasta dónde llegan las etiquetas**: Escucha 20 tipos de eventos en 8 servicios, entre ellos servidores, almacenamiento, bases de datos y funciones. Contenedores, Glue y filas de mensajes serían los siguientes. En la prueba registrada, un bucket creado sin etiqueta ya la tenía en menos de un minuto.
 - **Un detalle que podía borrar etiquetas**: En S3, escribir una etiqueta reemplaza todas las demás. Si la función escribiera solo la suya, borraría lo que el equipo ya había puesto. Por eso primero lee las que existen, agrega la nueva y guarda la lista completa.
 - **De dónde sale el cobro**: Tener varias cuentas no cuesta: AWS no cobra por la organización, las cuentas ni los roles. Cobra por lo que corre adentro. Por eso la base no lleva una salida compartida a internet (NAT) siempre prendida, y un script muestra el costo estimado antes de aplicar algo.
 

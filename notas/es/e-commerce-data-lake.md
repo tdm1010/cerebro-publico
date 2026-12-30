@@ -14,7 +14,7 @@ Una empresa de e-commerce B2B tenía sus datos en tres sistemas y cada reporte c
 ## Ficha
 - **Mercado**: Comercio electrónico entre empresas
 - **Empresa**: Una empresa que vende en línea a otros negocios
-- **Hasta dónde llegó**: Construido y entregado
+- **Tipo de trabajo**: Construido y entregado
 - **Mi papel**: Lideré el proyecto; el código lo escribió un desarrollador del equipo
 - **Tamaño**: 3 sistemas, 3 formas de cargar y un solo modelo de ventas
 - **A quién le sirve**: Cualquier empresa con la venta repartida entre app, base y CRM
@@ -101,7 +101,7 @@ Una sola versión de la verdad, que se carga sola.
 - **De mil en mil**: La app no entrega una tabla completa de golpe. Una función pide páginas de 1,000 registros, las comprime y las guarda. Otra decide qué tablas van y cuántas corren a la vez. Las tablas grandes de la app siguen su propio camino porque vienen en otro formato.
 - **Lo que no valía la pena traer**: La app también guarda tablas de registro interno que no dicen nada de las ventas. Se dejaron fuera con una lista escrita de tablas. Traer todo parece más seguro, pero cuesta tiempo en cada carga y llena el lago de datos que nadie va a pedir.
 - **Lo que no llega al instante**: La app se carga en la mañana y en la tarde, y el CRM una vez al día. Una venta de mediodía aparece después en los tableros. Eso alcanza para analizar ventas, no para atender un pedido. Si hiciera falta, esa parte pediría otro camino.
-- **Qué quedó fuera**: Todavía no hay reglas automáticas que revisen la calidad de los datos entre una capa y otra. La carga dice si terminó, no si una cifra tiene sentido. Tampoco hay una medición del tiempo que ahorró el negocio, así que no damos un número.
+- **Qué le agregaría**: El paso siguiente que recomiendo son reglas automáticas que revisen los datos entre una capa y otra. La carga ya avisa si terminó; esas reglas dirían además si una cifra tiene sentido.
 
 ## Herramientas
 Amazon S3 · AWS Glue · Athena · Metabase

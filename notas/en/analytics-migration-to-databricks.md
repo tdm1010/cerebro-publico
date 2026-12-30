@@ -14,7 +14,7 @@ The advanced analytics team ran its analysis on the company’s own Windows serv
 ## Project facts
 - **Market**: Credit
 - **Company**: A credit information company
-- **Stage**: Built in 2022
+- **Type of work**: Built in 2022
 - **My role**: I moved the process and rewrote it
 - **Size**: From four weeks to one day
 - **Who it helps**: Analysis that takes days on a single server

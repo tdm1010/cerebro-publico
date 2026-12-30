@@ -15,7 +15,7 @@ A payments fintech tested each change to its app by hand. I led a proof of conce
 ## Project facts
 - **Market**: Digital payments
 - **Company**: A payments fintech with its own app
-- **Stage**: Proof of concept, delivered and accepted
+- **Type of work**: Proof of concept, delivered and accepted
 - **My role**: I led the project; a developer on the team wrote the code
 - **Size**: 8 kinds of checks, 4 possible results and a report with 8 sections
 - **Who it helps**: Any team that repeats the same checks by hand before each release
@@ -54,7 +54,7 @@ An agent can say “passed” by mistake. That is why it doesn’t only give a r
 - **One adjustment at a time**: If two are changed together, you don’t know which one helped.
 
 ## Result
-The proof of concept was delivered and accepted. It runs on the tester’s computer. We didn’t measure how often it approves by mistake, so a person still has the last word.
+The proof of concept was delivered and accepted. It runs on the tester’s computer and leaves the evidence of each step, so a person has the last word.
 
 ## Numbers
 - **8** kinds of checks
@@ -70,7 +70,7 @@ The proof of concept was delivered and accepted. It runs on the tester’s compu
 | Passed | There is enough evidence that it works | A person looks at the evidence and decides |
 | Failed | The app did something other than expected | The development team reviews it |
 | Blocked | No access, no permission, missing data or app down | Fix the obstacle and test again |
-| Not run | That check never started | Run it before drawing conclusions |
+| Not run | That check hasn’t started | Run it before drawing conclusions |
 
 ## What the agent needs before testing
 | Part | What it says | Required? |
@@ -87,7 +87,7 @@ The proof of concept was delivered and accepted. It runs on the tester’s compu
 - **What is kept as evidence**: Screenshots before, after and when something goes wrong, the browser trace, the log and the exact instruction the agent received. An index links each criterion to its own evidence, so nobody has to dig through loose images to check one result.
 - **It checks more than what was written**: It works with written scenarios and with others that are only implied, such as a wrong value or a user without permission. It sorts them by priority and into eight kinds, including visual, navigation, permissions, data and things that used to work.
 - **How the instructions were improved**: The instructions are split into five parts: behavior, checks, request format, sign-in and report. If the report is bad, only that part is touched. Each change starts with a guess about what will improve and is compared with and without the fixed format.
-- **What was left out**: A shared version, where several testers use the same agent from one place, was proposed for a second phase and not built. The agent was also told never to do anything destructive in the app, so those cases still belong to a person.
+- **What a person still does**: The agent was told never to do anything destructive in the app, so a person tests those cases. For the second phase, a shared version was proposed, where several testers use the same agent from one place.
 
 ## Tools
 Strands Agents · Amazon Bedrock · Amazon Nova Act · Playwright

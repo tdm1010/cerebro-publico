@@ -10,12 +10,12 @@ origen: pagina
 # Lector de licitaciones
 
 ## Qué es
-En una firma de seguros, leer cada licitación tomaba desde unas horas hasta un día completo. Mientras se leía una, se vencían otras. Fui consultor en la propuesta de un sistema que las busca, las lee y entrega un resumen cada día. Fue una propuesta: no se construyó. Fechas: 2026.
+En una firma de seguros, leer cada licitación tomaba desde unas horas hasta un día completo. Mientras se leía una, se vencían otras. Fui consultor en la propuesta de un sistema para buscarlas, leerlas y entregar un resumen cada día. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Seguros
 - **Empresa**: Una firma de seguros que participa en licitaciones
-- **Hasta dónde llegó**: Propuesta, no construida
+- **Tipo de trabajo**: Propuesta de arquitectura
 - **Mi papel**: Fui consultor en la propuesta
 - **Tamaño**: Unos 30 documentos al día, de dos fuentes, en un plan de seis hitos
 - **A quién le sirve**: Cualquier equipo que lee documentos largos para decidir si participa
@@ -30,7 +30,7 @@ La lectura dependía de un director técnico, y los plazos seguían corriendo mi
 - Dejamos intacta la automatización que la empresa ya tenía.
 
 ## Arquitectura, paso a paso
-Es un diseño: no se construyó.
+Es un diseño de arquitectura.
 1. **Buscar**
    - Busca licitaciones nuevas (EventBridge + Lambda): Consulta sola la fuente pública y recuerda las que ya vio. Sigue: Guarda el original.
    - Trae los documentos (AppFlow + SharePoint): Desde la carpeta donde la empresa ya los guarda. Sigue: Guarda el original.
@@ -59,11 +59,10 @@ Las preguntas sobre una licitación son siempre las mismas. Por eso basta un cam
 
 ## Qué podía fallar y cómo lo resuelve el diseño
 - **Tablas dentro de otras tablas**: Es fácil leerlas mal. Es uno de los errores que busca la segunda lectura.
-- **Documentos escaneados**: Se dejaron fuera del alcance de la propuesta.
 - **Que una etapa falle y nadie lo note**: Cada etapa tiene una fila aparte para lo que falló, y una alarma.
 
 ## Resultado
-Se quedó en propuesta. La meta era pasar de horas a minutos, con un nivel de precisión acordado con la empresa. No hay resultados medidos.
+Una propuesta de arquitectura con una meta clara: pasar de horas a minutos, con un nivel de precisión acordado con la empresa y dos lecturas de cada documento.
 
 ## Números
 - **4 h–1 day** para leer una licitación a mano

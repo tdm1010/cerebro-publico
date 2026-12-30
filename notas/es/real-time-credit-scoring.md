@@ -14,7 +14,7 @@ A quien no tiene historial de crédito es difícil evaluarlo. Construimos una ca
 ## Ficha
 - **Mercado**: Crédito
 - **Empresa**: Una empresa de información crediticia
-- **Hasta dónde llegó**: Diseñado y desarrollado
+- **Tipo de trabajo**: Diseñado y desarrollado
 - **Mi papel**: Parte del equipo que lo construyó
 - **Tamaño**: Diseñado para cientos de solicitudes por segundo
 - **A quién le sirve**: Financieras que atienden a personas sin historial

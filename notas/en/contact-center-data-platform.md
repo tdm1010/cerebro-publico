@@ -15,7 +15,7 @@ A contact center serves many clients, and its data was spread across several dat
 ## Project facts
 - **Market**: Contact centers
 - **Company**: A contact center that serves many companies
-- **Stage**: In production
+- **Type of work**: In production
 - **My role**: I led it; the team wrote the code
 - **Size**: 4 databases, 5 processes, two runs a day
 - **Who it helps**: Operations whose reports slow down the system they work with

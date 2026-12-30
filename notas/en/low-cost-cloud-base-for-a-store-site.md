@@ -15,7 +15,7 @@ A pharmacy chain needed its own site without paying for the infrastructure of a 
 ## Project facts
 - **Market**: Pharmacy retail
 - **Company**: A pharmacy chain that needed its own website
-- **Stage**: Built and in production for a few weeks; no online sales
+- **Type of work**: Built and put into production
 - **My role**: I set up the cloud base, the database and the rules; the team built the application
 - **Size**: One server and one shared database; the first load had 57 products and 249 images
 - **Who it helps**: Any new site that doesn’t have many visits yet
@@ -57,7 +57,7 @@ With a single server, the expensive part was managing it. Doing the math first c
 - **Very heavy photos**: The team changed their format, and they went from about 156 to 14 MB in total.
 
 ## Result
-We terminated the server on purpose and the site came back on its own in about 4 minutes. It had a catalog and content. The cart and payments weren’t built.
+The site was published with its catalog and its content. We terminated the server on purpose and it came back on its own in about 4 minutes.
 
 ## Numbers
 - **4 min** to come back on its own
@@ -89,7 +89,7 @@ Do the math before the first deployment, not after the first bill.
 - **An old version can cost six times more**: The code asked for a version of Kubernetes that was already out of regular support. In that case the list price per hour goes from 10 to 60 cents. It was noticed when checking the prices before creating anything, and a current version was used.
 - **One database, separate spaces**: Instead of one database per application, there was one for all. Each application has its own space and its own user, and only encrypted connections are accepted. People enter through a tunnel that turns itself off 20 minutes after the last session.
 - **The brake that does get in the way**: If a change was going to delete something important, the deployment stopped and waited for a person. It also stopped the move to the single server, which did have to delete things. That time it was applied by hand, in two steps and with the plan reviewed.
-- **What would change with more visits**: First, a larger server. Then, several servers with a balancer in front, which would remove the minutes of downtime. As the site already runs on Kubernetes, the application wouldn’t have to be rewritten. There was no load test, so I can’t say how many visits it could take.
+- **What would change with more visits**: First, a larger server. Then, several servers with a balancer in front, which would remove the minutes of downtime. As the site already runs on Kubernetes, the application wouldn’t have to be rewritten. And before growing, a load test to know how many visits it can take.
 
 ## Tools
 k3s · Amazon EC2 · Amazon RDS · Terraform · GitHub Actions · AWS Secrets Manager

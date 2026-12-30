@@ -14,7 +14,7 @@ Companies in Mexico’s electricity market must keep a financial safety indicato
 ## Project facts
 - **Market**: Energy, wholesale market
 - **Company**: Bravos Energía, for companies in the electricity market
-- **Stage**: Built between 2020 and 2021
+- **Type of work**: Built between 2020 and 2021
 - **My role**: I built the forecasts and models
 - **Who it helps**: Companies with a limit they can’t go over
 

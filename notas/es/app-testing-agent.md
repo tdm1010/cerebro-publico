@@ -15,7 +15,7 @@ Una fintech de pagos probaba a mano cada cambio de su app. Lideré una prueba de
 ## Ficha
 - **Mercado**: Pagos digitales
 - **Empresa**: Una fintech de pagos con app propia
-- **Hasta dónde llegó**: Prueba de concepto, entregada y aceptada
+- **Tipo de trabajo**: Prueba de concepto, entregada y aceptada
 - **Mi papel**: Lideré el proyecto; el código lo escribió un desarrollador del equipo
 - **Tamaño**: 8 tipos de revisión, 4 resultados posibles y un reporte de 8 secciones
 - **A quién le sirve**: Cualquier equipo que repite a mano las mismas pruebas antes de publicar
@@ -54,7 +54,7 @@ Un agente puede decir «aprobado» por error. Por eso no solo da un resultado: t
 - **Un ajuste a la vez**: Si se cambian dos juntas, no se sabe cuál ayudó.
 
 ## Resultado
-La prueba de concepto se entregó y se aceptó. Corre en la computadora de quien prueba. No medimos qué tanto aprueba por error, así que la última palabra la sigue teniendo una persona.
+La prueba de concepto se entregó y se aceptó. Corre en la computadora de quien prueba y deja la evidencia de cada paso, para que una persona tenga la última palabra.
 
 ## Números
 - **8** tipos de revisión
@@ -70,7 +70,7 @@ La prueba de concepto se entregó y se aceptó. Corre en la computadora de quien
 | Aprobado | Hay evidencia suficiente de que funciona | Una persona ve la evidencia y decide |
 | Fallido | La app hizo algo distinto a lo esperado | Lo revisa el equipo de desarrollo |
 | Bloqueado | Sin acceso, sin permiso, sin datos o app caída | Quitar el obstáculo y volver a probar |
-| No ejecutado | Esa revisión nunca empezó | Correrla antes de sacar conclusiones |
+| No ejecutado | Esa revisión no ha empezado | Correrla antes de sacar conclusiones |
 
 ## Qué necesita el agente antes de probar
 | Parte | Qué dice | ¿Obligatoria? |
@@ -87,7 +87,7 @@ La prueba de concepto se entregó y se aceptó. Corre en la computadora de quien
 - **Qué se guarda como evidencia**: Capturas de antes, de después y de cuando algo falla, el rastro del navegador, el registro y la instrucción exacta que recibió el agente. Un índice une cada criterio con su evidencia, así nadie tiene que buscar entre imágenes sueltas para revisar un resultado.
 - **Revisa más de lo que está escrito**: Trabaja con escenarios escritos y con otros que solo se sobreentienden, como un dato equivocado o un usuario sin permiso. Los ordena por prioridad y en ocho tipos, entre ellos lo visual, la navegación, los permisos, los datos y lo que antes ya funcionaba.
 - **Cómo se mejoraron las instrucciones**: Las instrucciones están separadas en cinco partes: comportamiento, revisión, formato del pedido, entrada y reporte. Si el reporte sale mal, solo se toca esa parte. Cada cambio empieza con una idea de qué va a mejorar y se compara con y sin el formato fijo.
-- **Qué quedó fuera**: Una versión compartida, donde varias personas usen el mismo agente desde un solo lugar, se propuso para una segunda fase y no se construyó. También se le indicó no hacer nada destructivo en la app, así que esos casos siguen siendo de una persona.
+- **Qué sigue haciendo una persona**: Al agente se le indicó no hacer nada destructivo en la app, así que esos casos los prueba una persona. Para la segunda fase se propuso una versión compartida, donde varias personas usan el mismo agente desde un solo lugar.
 
 ## Herramientas
 Strands Agents · Amazon Bedrock · Amazon Nova Act · Playwright

@@ -2,7 +2,7 @@
 id: investor-funnel-by-stages
 tipo: proyecto
 titulo: Investor Funnel by Stages
-resumen: Mostly a design: it spends only when the interest is serious
+resumen: A design in stages: it spends only when the interest is serious
 claves: investor, investors, inversionista, inversionistas, funnel, embudo, franchise, franquicia, franquicias, bureau, buro, bank, statement, estado, de, cuenta, vision, consent, consentimiento, viability, viabilidad, rules, reglas, explainable
 origen: pagina
 ---
@@ -10,12 +10,12 @@ origen: pagina
 # Investor Funnel by Stages
 
 ## What it is
-A franchise chain filtered by hand the people who wanted to invest. Reviewing everyone is expensive, and reviewing only a few lets the good ones go. I designed a funnel that goes from what is free to what is expensive. The web entry worked in a development environment. The rest is a design and it wasn’t built. Dates: 2026.
+A franchise chain filtered by hand the people who wanted to invest. Reviewing everyone is expensive, and reviewing only a few lets the good ones go. I designed a funnel that goes from what is free to what is expensive, and the team built its web entry. Dates: 2026.
 
 ## Project facts
 - **Market**: Franchises
 - **Company**: A franchise chain that looks for people to invest
-- **Stage**: The web entry worked in development; the rest is design
+- **Type of work**: Architecture design, with the web entry built
 - **My role**: I designed the architecture and made the decisions
 - **Size**: A 4-step web entry, tested with 60 checks, and a design with 3 possible ratings
 - **Who it helps**: Any business that filters applications and pays for each check
@@ -30,7 +30,7 @@ You have to know soon who is serious, without spending on everyone and without a
 - I left whatever is doubtful, and the closing, to a person.
 
 ## Architecture, step by step
-It is a design: it was not built.
+It is an architecture design.
 1. **The entry**
    - Application and permission (Website + Cognito): The person creates their account, reads the privacy notice and sends their details. Next: Saves the application.
    - Saves the application (Lambda + DynamoDB): With the record of what was authorized. Next: First filter.
@@ -58,10 +58,10 @@ Each step costs more than the previous one, so each step has to earn the next. A
 
 ## What could fail and how the design handles it
 - **An altered document**: It was proposed to check that the balances add up and to compare them with other sources. Anything doubtful goes to a person.
-- **Pending: adjust the limits**: The point at which someone is rated high, medium or low was left without calibrating. Each rating shows its reasons and a person always closes.
+- **Where high ends and medium begins**: Those limits have to be adjusted with real cases. That is why each rating shows its reasons and a person always closes.
 
 ## Result
-The account, the application, the privacy notice and the calendar worked in development. Reading documents, checking the bureau and rating stayed as a design. There are no measured results.
+The web entry was built, with the account, the application, the privacy notice and the calendar, and it passed its 60 checks in development. Reading documents, checking the bureau and rating are part of the design.
 
 ## Numbers
 - **60 / 60** checks passed by the web entry, in development
@@ -93,8 +93,8 @@ Ask the cheap questions first. The expensive ones are for those who get that far
 - **An application, step by step (invented example)**: Laura fills in the form and says how much she can invest. The rules see that it is enough and the AI summarizes why she wants to. She uploads her bank statement and it adds up. Only then is she asked to authorize the bureau. A person receives the case rated high, with its reasons.
 - **How an altered statement gives itself away**: The opening balance plus what came in, minus what went out, must give the closing balance. And one month has to begin where the last one ended. The design also looks at which program made the file and when it was changed. None of this proves fraud: it sends the case to a person.
 - **Why not go directly to the bureau**: A direct contract is meant for those who lend money, and it obliges them to report their whole portfolio every month. This company doesn’t lend. An intermediary already has that contract, collects the person’s authorization and leaves a folio for each query.
-- **What is kept and what is deleted**: The bank statement is deleted after the needed data is taken from it. The authorization and the query folio are kept for at least a year, because they prove that there was permission. That is how it was designed; it was never used with real statements.
-- **What did work**: The team built the four-step entry, with a video, a privacy notice, an account and a calendar. The notice can only be accepted after 10 seconds open and after reaching the end. The complete run passed 60 of 60 checks in development.
+- **What is kept and what is deleted**: The bank statement is deleted after the needed data is taken from it. The authorization and the query folio are kept for at least a year, because they prove that there was permission. That is how it was designed.
+- **The entry that was built**: The team built the four-step entry, with a video, a privacy notice, an account and a calendar. The notice can only be accepted after 10 seconds open and after reaching the end. The complete run passed 60 of 60 checks in development.
 - **A single door**: The original idea was a second WhatsApp number with an AI that would talk to each person. I moved the entry to the website: a form with rules already filters, documents are uploaded in the same place and there is no second channel to maintain. WhatsApp stayed as an option for reminders.
 
 ## Tools

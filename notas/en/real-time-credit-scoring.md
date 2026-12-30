@@ -14,7 +14,7 @@ People with no credit history are hard to evaluate. We built a credit score that
 ## Project facts
 - **Market**: Credit
 - **Company**: A credit information company
-- **Stage**: Designed and developed
+- **Type of work**: Designed and developed
 - **My role**: Part of the team that built it
 - **Size**: Designed for hundreds of requests per second
 - **Who it helps**: Lenders that serve people with no credit history

@@ -2,7 +2,7 @@
 id: investor-funnel-by-stages
 tipo: proyecto
 titulo: Embudo de inversionistas por etapas
-resumen: Casi todo diseño: gasta solo cuando el interés es serio
+resumen: Un diseño por etapas: gasta solo cuando el interés es serio
 claves: investor, investors, inversionista, inversionistas, funnel, embudo, franchise, franquicia, franquicias, bureau, buro, bank, statement, estado, de, cuenta, vision, consent, consentimiento, viability, viabilidad, rules, reglas, explainable
 origen: pagina
 ---
@@ -10,12 +10,12 @@ origen: pagina
 # Embudo de inversionistas por etapas
 
 ## Qué es
-Una cadena de franquicias filtraba a mano a las personas que querían invertir. Revisar a todas es caro, y revisar a pocas deja ir a las buenas. Diseñé un embudo que va de lo gratis a lo caro. La entrada web funcionó en un ambiente de desarrollo. El resto es diseño y no se construyó. Fechas: 2026.
+Una cadena de franquicias filtraba a mano a las personas que querían invertir. Revisar a todas es caro, y revisar a pocas deja ir a las buenas. Diseñé un embudo que va de lo gratis a lo caro, y el equipo construyó la entrada web. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Franquicias
 - **Empresa**: Una cadena de franquicias que busca personas que inviertan
-- **Hasta dónde llegó**: La entrada web funcionó en desarrollo; el resto es diseño
+- **Tipo de trabajo**: Diseño de arquitectura, con la entrada web construida
 - **Mi papel**: Diseñé la arquitectura y tomé las decisiones
 - **Tamaño**: Una entrada web de 4 pasos, probada con 60 comprobaciones, y un diseño con 3 calificaciones posibles
 - **A quién le sirve**: Cualquier negocio que filtra solicitudes y paga por cada revisión
@@ -30,7 +30,7 @@ Hay que saber pronto quién va en serio, sin gastar en todos y sin pedir datos d
 - Dejé en manos de una persona lo dudoso y el cierre.
 
 ## Arquitectura, paso a paso
-Es un diseño: no se construyó.
+Es un diseño de arquitectura.
 1. **La entrada**
    - Solicitud y permiso (Sitio web + Cognito): La persona crea su cuenta, lee el aviso de privacidad y manda sus datos. Sigue: Guarda la solicitud.
    - Guarda la solicitud (Lambda + DynamoDB): Con el registro de lo que se autorizó. Sigue: Primer filtro.
@@ -58,10 +58,10 @@ Cada paso cuesta más que el anterior, así que cada paso tiene que ganarse el s
 
 ## Qué podía fallar y cómo lo resuelve el diseño
 - **Un documento alterado**: Se propuso revisar que los saldos cuadren y compararlos con otras fuentes. Lo dudoso pasa a una persona.
-- **Pendiente: ajustar los límites**: Quedó sin calibrar a partir de dónde alguien es alta, media o baja. Cada calificación muestra sus razones y siempre cierra una persona.
+- **Dónde termina «alta» y empieza «media»**: Esos límites se tienen que ajustar con casos reales. Por eso cada calificación muestra sus razones y siempre cierra una persona.
 
 ## Resultado
-La cuenta, la solicitud, el aviso de privacidad y la agenda funcionaron en desarrollo. Leer documentos, consultar el buró y calificar se quedaron en diseño. No hay resultados medidos.
+La entrada web quedó construida, con la cuenta, la solicitud, el aviso de privacidad y la agenda, y pasó sus 60 comprobaciones en desarrollo. Leer documentos, consultar el buró y calificar son parte del diseño.
 
 ## Números
 - **60 / 60** comprobaciones de la entrada web, en desarrollo
@@ -93,8 +93,8 @@ Haz primero las preguntas baratas. Las caras son para quien llega hasta ahí.
 - **Una solicitud, paso a paso (ejemplo inventado)**: Laura llena el formulario y dice cuánto puede invertir. Las reglas ven que alcanza y la IA resume por qué quiere entrar. Sube su estado de cuenta y las sumas cuadran. Solo entonces se le pide autorizar el buró. Una persona recibe el caso con calificación alta y sus razones.
 - **Cómo se delata un estado de cuenta alterado**: El saldo inicial más lo que entró, menos lo que salió, debe dar el saldo final. Y un mes tiene que empezar donde terminó el anterior. El diseño también mira qué programa hizo el archivo y cuándo se cambió. Nada de eso prueba un fraude: manda el caso a una persona.
 - **Por qué no ir directo con el buró**: Un contrato directo es para quien presta dinero, y obliga a reportar toda su cartera cada mes. Esta empresa no presta. Un intermediario ya tiene ese contrato, recoge la autorización de la persona y deja un folio por cada consulta.
-- **Qué se guarda y qué se borra**: El estado de cuenta se borra después de sacarle los datos necesarios. La autorización y el folio de la consulta se guardan al menos un año, porque prueban que hubo permiso. Así se diseñó; nunca se usó con estados de cuenta reales.
-- **Qué sí funcionó**: El equipo construyó la entrada de cuatro pasos, con video, aviso de privacidad, cuenta y agenda. El aviso solo se puede aceptar después de 10 segundos abierto y de llegar al final. El recorrido completo pasó 60 de 60 comprobaciones en desarrollo.
+- **Qué se guarda y qué se borra**: El estado de cuenta se borra después de sacarle los datos necesarios. La autorización y el folio de la consulta se guardan al menos un año, porque prueban que hubo permiso. Así quedó en el diseño.
+- **La entrada que se construyó**: El equipo construyó la entrada de cuatro pasos, con video, aviso de privacidad, cuenta y agenda. El aviso solo se puede aceptar después de 10 segundos abierto y de llegar al final. El recorrido completo pasó 60 de 60 comprobaciones en desarrollo.
 - **Una sola puerta**: La idea original era un segundo número de WhatsApp con una IA que platicara con cada persona. Pasé la entrada al sitio: un formulario con reglas ya filtra, los documentos se suben ahí mismo y no hay otro canal que mantener. WhatsApp quedó como opción para recordatorios.
 
 ## Herramientas

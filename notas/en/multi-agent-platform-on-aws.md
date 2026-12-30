@@ -14,7 +14,7 @@ A software company had no AI agents yet. I designed the platform from scratch: o
 ## Project facts
 - **Market**: Business software
 - **Company**: A software company with no AI agents yet
-- **Stage**: In production
+- **Type of work**: In production
 - **My role**: Lead architect and main developer
 - **Size**: One main agent and several specialists
 - **Who it helps**: Teams that review many documents and numbers by hand

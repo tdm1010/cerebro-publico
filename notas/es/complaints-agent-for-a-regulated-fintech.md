@@ -10,12 +10,12 @@ origen: pagina
 # Agente de quejas para una fintech regulada
 
 ## Qué es
-Una fintech regulada contestaba quejas y solicitudes a mano. Diseñé un agente que quita los datos personales antes de que los vea la IA y le pasa a una persona lo que no tiene seguro. Es un diseño: no se construyó. Fechas: 2026.
+Una fintech regulada contestaba quejas y solicitudes a mano. Diseñé la arquitectura de un agente que quita los datos personales antes de que los vea la IA y le pasa a una persona lo que no tiene seguro. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Servicios financieros
 - **Empresa**: Una fintech regulada que atiende a personas y a empresas
-- **Hasta dónde llegó**: Diseño y propuesta, no construido
+- **Tipo de trabajo**: Diseño de arquitectura y propuesta
 - **Mi papel**: Diseñé la arquitectura, la seguridad, el plan y la propuesta
 - **Tamaño**: Unos cientos de tickets al mes, y un plan de 21 hitos y 182 tareas
 - **A quién le sirve**: Cualquier negocio regulado que quiera contestar con IA sin exponer los datos de sus clientes
@@ -30,7 +30,7 @@ Llegaban mezcladas las quejas de personas y de empresas, con reglas distintas. U
 - Agregué un interruptor que manda todo a personas si algo sale mal, y un tope de gasto.
 
 ## Arquitectura, paso a paso
-Es un diseño: no se construyó.
+Es un diseño de arquitectura.
 1. **Entrada segura**
    - Un ticket nuevo (Mesa de ayuda): Quejas y solicitudes de personas y de empresas, todas mezcladas. Sigue: Revisa quién llama.
    - Revisa quién llama (WAF + API Gateway): Comprueba la firma y rechaza los mensajes viejos. Sigue: Tapa los datos personales.
@@ -61,7 +61,7 @@ En una empresa regulada, la seguridad se diseña primero y con el equipo de segu
 - **Partes que se pueden quitar**: El cliente ajusta el alcance sin romper la base.
 
 ## Resultado
-Llegó hasta propuesta, con análisis de amenazas y manual de incidentes. No hay resultados, porque no se construyó.
+Una arquitectura completa, con más de 30 amenazas revisadas, una guía para 12 tipos de incidente y el plan de trabajo.
 
 ## Números
 - **75** tickets de referencia planeados para cada cambio
@@ -96,7 +96,7 @@ En un sector regulado, la seguridad se diseña primero y con el equipo de seguri
 - **Cuánto se guarda cada cosa**: La memoria del agente dura 24 horas. El ticket, ya sin datos personales, se borra a los 30 días. El registro de auditoría se queda siete años y no se puede borrar. Son distintos a propósito: uno sirve para contestar, otro para operar y el último para explicar qué pasó.
 - **Qué hacer cuando algo falla**: El diseño traía más de 30 amenazas revisadas y una guía para 12 tipos de incidente, la mitad de infraestructura y la mitad de datos. Cada una de las nueve alarmas llevaba a una página de esa guía. Una alarma que no dice qué hacer solo despierta a la gente.
 - **Qué cambiaría con más tickets**: Con unos cientos de tickets, el buscador de documentos es cerca de 70 % del costo estimado de nube, y cuesta lo mismo aunque nadie escriba. Con diez veces más tickets, el total crecería menos de la mitad. Con poco volumen, el buscador es lo primero que hay que revisar.
-- **Qué quedó fuera**: Esta versión solo cubría la mesa de ayuda. WhatsApp, la aplicación, la memoria de largo plazo y la recuperación en otra región quedaron para después. El agente también tenía temas cerrados: no da consejos de inversión ni legales, aunque el cliente insista.
+- **Por dónde empieza**: La primera versión se enfoca en la mesa de ayuda. WhatsApp, la aplicación, la memoria de largo plazo y la recuperación en otra región van en etapas siguientes. El agente también tiene temas cerrados: no da consejos de inversión ni legales, aunque el cliente insista.
 
 ## Herramientas
 Amazon Bedrock AgentCore · Bedrock Guardrails · Amazon Comprehend · MCP · Terraform

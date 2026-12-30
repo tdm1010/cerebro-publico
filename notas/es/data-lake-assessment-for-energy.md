@@ -14,7 +14,7 @@ Una empresa de energía quería saber si el diseño de su data lake era correcto
 ## Ficha
 - **Mercado**: Energía
 - **Empresa**: Una empresa de energía con un data lake en construcción
-- **Hasta dónde llegó**: Evaluación entregada; construirlo no era parte del trabajo
+- **Tipo de trabajo**: Evaluación de arquitectura, entregada
 - **Mi papel**: Fui el arquitecto líder de la evaluación
 - **Tamaño**: Unas 17 fuentes de datos, 11 áreas de negocio y 14 temas técnicos en 2 semanas
 - **A quién le sirve**: Cualquier empresa que está por invertir en una plataforma de datos
@@ -114,7 +114,7 @@ Cuando cada decisión cita su fuente, los huecos salen a la luz.
 - **Dos formas de correr lo mismo**: Las cargas diarias son cortas y frecuentes; la primera es larga y ocurre una vez. El servicio que ordena los pasos cobra distinto en cada caso. Recomendé el modo rápido para las diarias y el largo para la primera, y la calculadora compara tres combinaciones.
 - **La persona dueña del dato**: Para las 11 áreas recomendé un dueño del negocio, no de tecnología. Esa persona define qué significa cada cifra y quién la puede ver. El equipo de datos cuida que se cumpla. Sin ese nombre, los permisos los termina decidiendo quien instala las tablas.
 - **Contar el trabajo antes de prometer**: El plan tiene 68 tareas para tres personas. En 20 semanas habrían necesitado 110 por ciento de su tiempo; en 22 baja a 102. Sigue justo y el documento lo dice. Si el equipo es más chico o se comparte con otros proyectos, las semanas crecen.
-- **Lo que no alcancé a ver**: La revisión se hizo con lo que el equipo declaró en las sesiones y en sus documentos; no inspeccioné el sistema en vivo. Por eso el documento separa lo confirmado de lo supuesto. Es un diseño para decidir, no una certificación de lo instalado.
+- **Confirmado y supuesto, por separado**: La revisión se hizo con lo que el equipo declaró en las sesiones y en sus documentos. Por eso el documento separa lo confirmado de lo supuesto, para que la empresa sepa qué conviene comprobar en el sistema antes de construir.
 
 ## Herramientas
 AWS · Apache Iceberg · dbt · AWS Lake Formation

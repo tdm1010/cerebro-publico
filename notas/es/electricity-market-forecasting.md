@@ -14,7 +14,7 @@ Las empresas del mercado eléctrico de México deben mantener un indicador de se
 ## Ficha
 - **Mercado**: Energía, mercado mayorista
 - **Empresa**: Bravos Energía, para empresas del mercado eléctrico
-- **Hasta dónde llegó**: Construido entre 2020 y 2021
+- **Tipo de trabajo**: Construido entre 2020 y 2021
 - **Mi papel**: Construí los pronósticos y los modelos
 - **A quién le sirve**: Empresas con un límite que no pueden pasar
 

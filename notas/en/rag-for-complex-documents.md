@@ -14,7 +14,7 @@ The documents had images, tables and formats that a traditional RAG couldn’t h
 ## Project facts
 - **Market**: Internal knowledge
 - **Company**: At EY
-- **Stage**: Built
+- **Type of work**: Built
 - **My role**: I built the AI process
 - **Size**: 4 document formats
 - **Who it helps**: Companies with answers buried in slides, PDFs and spreadsheets

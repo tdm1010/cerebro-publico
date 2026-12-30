@@ -14,7 +14,7 @@ I lead the data architecture for a US biopharma company. I design the solution, 
 ## Project facts
 - **Market**: Biopharma
 - **Company**: A US biopharmaceutical company, at EY
-- **Stage**: In progress: my current role
+- **Type of work**: In progress: my current role
 - **My role**: Data architect
 - **Size**: 6 developers, two countries
 - **Who it helps**: Teams in several countries that build the same thing

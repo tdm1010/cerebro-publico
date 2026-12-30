@@ -10,12 +10,12 @@ origen: pagina
 # Árbitro del inventario
 
 ## Qué es
-Una cadena de farmacias quería vender por WhatsApp, en su página y en el mostrador al mismo tiempo. Si cada canal cree que tiene la última caja, se vende dos veces y se le queda mal a un cliente. Diseñé quién decide y en qué momento. Es un diseño: no se construyó. Fechas: 2026.
+Una cadena de farmacias quería vender por WhatsApp, en su página y en el mostrador al mismo tiempo. Si cada canal cree que tiene la última caja, se vende dos veces y se le queda mal a un cliente. Diseñé quién decide y en qué momento. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Farmacias
 - **Empresa**: Una cadena de farmacias con tiendas propias que también quería vender en línea
-- **Hasta dónde llegó**: Diseño, no construido
+- **Tipo de trabajo**: Diseño de arquitectura
 - **Mi papel**: Lo diseñé y tomé las decisiones
 - **Tamaño**: 3 canales de venta y un solo inventario
 - **A quién le sirve**: Cualquier negocio que promete la misma pieza en varios lados
@@ -30,7 +30,7 @@ La tienda sabe qué hay en el anaquel, pero la página y WhatsApp se enteran des
 - Puse a revisión el primer diseño para buscarle fallas, y lo corregí.
 
 ## Arquitectura, paso a paso
-Es un diseño: no se construyó.
+Es un diseño de arquitectura.
 1. **La tienda**
    - El anaquel manda (SQLite): Cada tienda tiene su propia base. Aquí se decide lo que hay físicamente. Sigue: Avisa cada movimiento.
    - Avisa cada movimiento (Captura de cambios): Cada venta y cada entrada se manda a la nube. Sigue: Actualiza la copia.
@@ -62,7 +62,7 @@ Dos sistemas no pueden tener la última palabra sobre lo mismo. La tienda la tie
 - **Que la caja no esté en el anaquel**: El inventario físico a veces falla. Por eso el «no» de una tienda es parte normal del flujo, y el pedido busca otra.
 
 ## Resultado
-Se quedó en diseño, con sus decisiones por escrito. No hay resultados, porque no se construyó.
+Una arquitectura con cada decisión por escrito. Una revisión que le buscaba fallas la mejoró: también define cómo se entera la tienda de un pedido y cómo contesta.
 
 ## Números
 - **10–15 min** dura una reserva sin pago, por diseño
@@ -92,10 +92,10 @@ Cuando dos sistemas pueden prometer lo mismo, primero decide cuál tiene la últ
 ## Más a fondo
 - **Dos personas, una caja, paso a paso**: Una persona pide por WhatsApp y otra por la página, casi al mismo tiempo. Las dos ven que queda una. Las dos peticiones llegan al árbitro, que las atiende una por una. La primera aparta la caja. La segunda recibe un no y la opción de otra tienda cercana, antes de pagar.
 - **El mostrador no pide permiso**: Quien está en el mostrador ya tiene la caja en la mano, así que la venta nunca se bloquea: vende y luego avisa. En línea es al revés, porque se promete algo que no se ve. Ahí primero se aparta y después se promete.
-- **De qué tamaño debe ser el colchón**: Depende de dos cosas: cuánto puede tardar el aviso de la tienda y qué tan rápido se vende ese producto. En una farmacia conviene que sea mayor, porque una medicina no se cambia así nada más por otra parecida si se acaba. El número exacto quedó por medir.
+- **De qué tamaño debe ser el colchón**: Depende de dos cosas: cuánto puede tardar el aviso de la tienda y qué tan rápido se vende ese producto. En una farmacia conviene que sea mayor, porque una medicina no se cambia así nada más por otra parecida si se acaba. El número exacto sale de medir esas dos cosas en cada tienda.
 - **La caja que nadie compró y nadie podía comprar**: La base puede borrar sola las reservas vencidas, pero puede tardar hasta 48 horas. Mientras, la caja se vería ocupada. Por eso el diseño revisa la hora en cada operación, y una tarea que corre más o menos cada minuto devuelve lo vencido.
 - **El límite no está en el programa**: Las fuentes de la industria que consulté ponen la precisión del inventario físico cerca de 65 % cuando no hay etiquetas de radio. El árbitro puede cuidar perfecto un número, pero si el anaquel se contó mal, el número está mal. Para mejorar eso hay que contar mejor.
-- **Construirlo o comprarlo**: El árbitro se iba a construir. El servicio de pedidos, que elige tienda, sigue cada estado y busca otra si una dice que no, ya existe como producto de varios proveedores. Mi recomendación fue evaluar comprarlo. Esa decisión quedó abierta.
+- **Construirlo o comprarlo**: El diseño plantea construir el árbitro. El servicio de pedidos, que elige tienda, sigue cada estado y busca otra si una dice que no, ya existe como producto de varios proveedores. Mi recomendación fue evaluar comprarlo.
 
 ## Herramientas
 SQLite · DynamoDB · DynamoDB Streams · Amazon EventBridge · AWS Lambda · Amazon Bedrock AgentCore

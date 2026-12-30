@@ -15,7 +15,7 @@ Una empresa de salud digital quería orientar a los papás que preguntan por fie
 ## Ficha
 - **Mercado**: Salud digital
 - **Empresa**: Una empresa de salud digital que orienta a papás
-- **Hasta dónde llegó**: Dos fases, entregadas y aceptadas
+- **Tipo de trabajo**: Dos fases, entregadas y aceptadas
 - **Mi papel**: Lideré las dos fases; el código lo escribió el equipo
 - **Tamaño**: 1 tema, la fiebre; 3 rutas posibles por mensaje y 12 datos por reunir
 - **A quién le sirve**: Cualquier servicio que debe detectar lo urgente antes de contestar

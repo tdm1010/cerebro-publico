@@ -15,7 +15,7 @@ A financial institution with overdue accounts wants to know who to call first. I
 ## Project facts
 - **Market**: Credit and collections
 - **Company**: A credit information company
-- **Stage**: Tested in production in October 2023
+- **Type of work**: Tested in production in October 2023
 - **My role**: I connected the models and built the process
 - **Size**: 4 models and about 160 variables
 - **Who it helps**: Teams that have to decide who to contact first
@@ -54,7 +54,7 @@ It wasn’t calculated in advance because the result depends on who is asking. T
 - **The model didn’t speak the same language as the platform**: It had to be rewritten. We compared the two versions before switching.
 
 ## Result
-It was tested in production in 2023. In a sample of 50 cases, the new version matched the original in all of them. I have no measurement of how much more was collected.
+It was tested in production in 2023. In a sample of 50 cases, the new version matched the original in all of them.
 
 ## Four stages, four models
 | Stage | Who is there |

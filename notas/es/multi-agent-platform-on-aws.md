@@ -14,7 +14,7 @@ Una empresa de software todavía no tenía agentes de IA. Diseñé la plataforma
 ## Ficha
 - **Mercado**: Software para empresas
 - **Empresa**: Una empresa de software que aún no tenía agentes de IA
-- **Hasta dónde llegó**: En producción
+- **Tipo de trabajo**: En producción
 - **Mi papel**: Arquitecto líder y desarrollador principal
 - **Tamaño**: Un agente principal y varios especialistas
 - **A quién le sirve**: Equipos que revisan muchos documentos y números a mano

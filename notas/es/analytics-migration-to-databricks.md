@@ -14,7 +14,7 @@ El equipo de analítica avanzada corría su análisis en servidores Windows prop
 ## Ficha
 - **Mercado**: Crédito
 - **Empresa**: Una empresa de información crediticia
-- **Hasta dónde llegó**: Construido en 2022
+- **Tipo de trabajo**: Construido en 2022
 - **Mi papel**: Pasé el proceso y lo reescribí
 - **Tamaño**: De cuatro semanas a un día
 - **A quién le sirve**: Análisis que tardan días en un solo servidor

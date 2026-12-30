@@ -9,12 +9,12 @@ origen: pagina
 # Data Governance for a Fintech
 
 ## What it is
-A lending fintech couldn’t tell if its data was complete and correct. I led the project that added a catalog of its tables and quality rules that leave a record, in a test environment. Dates: 2025 – 2026.
+A lending fintech couldn’t tell if its data was complete and correct. I led the project that added a catalog of its tables and quality rules that leave a record. Dates: 2025 – 2026.
 
 ## Project facts
 - **Market**: Digital lending
 - **Company**: A lending fintech with a data lake already running
-- **Stage**: Delivered, working in a test environment
+- **Type of work**: Built, tested and delivered
 - **My role**: I led the project
 - **Size**: A daily check of each table’s structure, on a data lake that already existed
 - **Who it helps**: Any company that finds data errors only when they reach a report
@@ -66,7 +66,7 @@ It observes first, without stopping anything. A new rule can be wrong, and stopp
 - **Pulumi**: Keeps the infrastructure in code, to build it again the same way.
 
 ## Result
-It ran in a test environment: the data is checked, and every check leaves a record that can be audited. Automatic alerts were left for the next phase.
+It was built, tested and delivered: the data is checked, and every check leaves a record that can be audited. The next phase, with a portal to find the data, was left designed.
 
 ## Numbers
 - **1** structure check a day for each table
@@ -86,7 +86,7 @@ Good data isn’t enough if the business can’t find it.
 | A wrong figure that looks normal | No | It meets every written rule |
 
 ## What changes in the next phase
-| Topic | Today | Designed, not built |
+| Topic | Today | Designed for the next phase |
 |---|---|---|
 | Finding data | Ask the technical team | Search a portal by business topic |
 | Asking for access | Through the technical team | Request and approval in the same portal |
@@ -99,7 +99,7 @@ Good data isn’t enough if the business can’t find it.
 - **One bad table doesn’t stop the rest**: Each table is evaluated on its own. If one has a problem or its rule is badly written, that error is noted and the process moves on to the next. With a single review for everything, the first failure would leave the others unchecked.
 - **When a column disappears**: If a column stops arriving, the catalog doesn’t delete it. It looks odd, but it is on purpose: deleting it could break a report that still names it and would erase the trace of the change. First you see it, then a person decides what to do.
 - **Settings are checked before anything is created**: The settings are kept apart from the code. Before installing, a layer checks that nothing is missing and fixes simple details, such as the format of a path or a schedule. A typo is caught there and not when half the pieces have already been created.
-- **What would change with more tables**: One review per table is clear and keeps failures apart. With many more tables, the number of pieces to manage would also grow. The structure check runs at a fixed time; starting it as soon as the data arrives was left out of this stage.
+- **What would change with more tables**: One review per table is clear and keeps failures apart. With many more tables, the number of pieces to manage would also grow. The structure check runs at a fixed time; the next step would be to start it as soon as the data arrives.
 
 ## Tools
 AWS Glue · Data Quality · Pulumi

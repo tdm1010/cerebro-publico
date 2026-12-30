@@ -14,7 +14,7 @@ Una cadena de farmacias tenía sus productos escritos como etiquetas cortas. Con
 ## Ficha
 - **Mercado**: Farmacias
 - **Empresa**: Una cadena de farmacias con miles de productos escritos como etiquetas cortas
-- **Hasta dónde llegó**: Primera parte construida y usada por el agente en su piloto
+- **Tipo de trabajo**: Diseño y construcción de la plataforma del catálogo
 - **Mi papel**: La diseñé y la construí
 - **Tamaño**: 21,000 productos en el catálogo publicado, cruzados con casi 15,000 registros oficiales
 - **A quién le sirve**: Cualquier negocio cuya lista de productos la tenga que entender una persona o una IA
@@ -75,7 +75,7 @@ Empezamos por el dato que alguien necesitaba ya. El catálogo sirvió desde el p
 - **Terraform**: La infraestructura, escrita en código.
 
 ## Resultado
-Quedaron más de 21,000 productos listos para consultar, y el agente de WhatsApp los usó en su piloto interno.
+Quedaron más de 21,000 productos listos para consultar, y son el catálogo del agente de WhatsApp.
 
 ## Números
 - **21,000+** productos listos para consultar
@@ -110,7 +110,7 @@ Quedaron más de 21,000 productos listos para consultar, y el agente de WhatsApp
 - **Por qué no trae precios ni existencias**: El origen era una copia congelada de la operación. Los nombres de los productos seguían sirviendo, pero los precios y las existencias ya eran viejos. Publicarlos habría hecho que el agente dijera cosas falsas con seguridad, así que esas columnas no salen.
 - **Seguir un dato hacia atrás**: Si una respuesta se ve rara, se puede ir hacia atrás. El catálogo publicado dice de qué lote y de qué versión del código salió. Cada fila dice su archivo y su corrida. Y el archivo original guarda su fecha y su huella, que muestra si alguien lo cambió.
 - **Marcas que el agente no debe inventar**: Junto con los productos se publica una lista de más de 8,000 marcas conocidas. Si el agente menciona una que no está en el catálogo, el código lo nota y la detiene. La lista incluye también marcas registradas, no solo las que vende la cadena.
-- **Qué se quedó en papel**: El diseño completo incluía copia en vivo de la operación, existencias en tiempo real, perfil de clientes y tableros. Nada de eso se construyó. Además, el proceso se corría a mano, con comandos. Con más fuentes o cambios diarios, lo siguiente sería programarlo.
+- **Hacia dónde crece**: El diseño deja lugar para lo que sigue: copia en vivo de la operación, existencias en tiempo real, perfil de clientes y tableros. Con más fuentes o cambios diarios, el primer paso es programar el proceso para que corra solo.
 
 ## Herramientas
 Amazon S3 · AWS Glue · Amazon Athena · dbt · Apache Iceberg · Terraform

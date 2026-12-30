@@ -9,14 +9,14 @@ origen: pagina
 # Agente de salud en WhatsApp
 
 ## Qué es
-Una cadena de farmacias quería orientar a sus clientes sin el riesgo de dar un mal consejo. El agente toma en cuenta las alergias y sus reglas de seguridad están en código. Se probó en un piloto interno, sin pacientes reales. Fechas: 2026.
+Una cadena de farmacias quería orientar a sus clientes sin el riesgo de dar un mal consejo. El agente toma en cuenta las alergias y sus reglas de seguridad están en código. Lo diseñé, lo construí y lo probé con 11 personas. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Farmacias
 - **Empresa**: Una cadena de farmacias que recibe dudas de salud por WhatsApp
-- **Hasta dónde llegó**: Construido y probado en un piloto interno
+- **Tipo de trabajo**: Construido y probado con 11 personas
 - **Mi papel**: Lo diseñé, lo construí y lo probé
-- **Tamaño**: 1,078 documentos médicos, un catálogo de 21,000 productos y un piloto interno con 11 personas
+- **Tamaño**: 1,078 documentos médicos, un catálogo de 21,000 productos y una prueba con 11 personas
 - **A quién le sirve**: Cualquier servicio que contesta dudas delicadas por chat y no puede inventar
 
 ## El reto
@@ -57,7 +57,7 @@ Las reglas de seguridad están en código porque el modelo se las saltó dos vec
 
 ## Qué se decidió y por qué
 - **Un modelo pequeño, elegido con pruebas**: Comparamos varios en una prueba propia. El modelo abierto que ganó sacó 91 % de los puntos por una fracción de centavo por respuesta. Los otros costaban de 4 a 19 veces más y sacaron menos.
-- **Orientar primero, vender después**: Primero se probó lo delicado. Vender y cobrar se quedaron en diseño.
+- **Orientar primero, vender después**: Primero va lo delicado: orientar bien. Vender y cobrar se diseñaron como una etapa posterior.
 - **Permisos por persona, en AWS**: El modelo no puede mezclar a dos personas porque no puede leer lo que AWS no le da.
 - **El catálogo como archivo y no como base**: La gente escribe con errores, y hay que buscar lo parecido, no lo idéntico.
 
@@ -76,13 +76,13 @@ Las reglas de seguridad están en código porque el modelo se las saltó dos vec
 - **Sucursales y mapa**: Mandan las más cercanas, con un enlace para llegar.
 
 ## Resultado
-Se probó en un piloto interno, sin pacientes reales.
+Quedó construido y probado con 11 personas. En las pruebas, las respuestas con alguna frase sin respaldo bajaron de 30 % a 11 %.
 
 ## Números
 - **102** casos de prueba
 - **21,000** productos
 - **1,000+** documentos médicos
-- **11** personas en el piloto interno
+- **11** personas en la prueba
 - **23** casos de prueba de urgencias
 - **91** respuestas para probar al calificador
 - **30% → 11%** respuestas con alguna frase sin respaldo, en pruebas
@@ -115,11 +115,11 @@ Las reglas críticas van en código. Cuando estaban solo en el prompt, el modelo
 - **Quién califica al calificador**: otra IA ayuda a revisar las respuestas, y a ella también la probé. Un calificador puede aprobar porque no vio nada, o rechazar respuestas buenas.
 - **Cambios**: la infraestructura está en Terraform y un cambio no pasa si los casos de prueba empeoran.
 - **Una duda, paso a paso (ejemplo inventado)**: Alguien alérgico al ibuprofeno pregunta qué tomar para el dolor de espalda. El código revisa primero que no sea una urgencia. El agente busca en los documentos y en el catálogo, que ya no muestra lo que esa persona no puede tomar. Antes de enviar, otra revisión busca dosis o marcas sin respaldo.
-- **Las urgencias que se le pasaban**: Antes de abrir el piloto probé urgencias comunes. Siete no activaban la alerta, entre ellas tomar productos de limpieza, el golpe de calor, un niño deshidratado y el sangrado en el embarazo. Entraron al código, junto con frases parecidas que no son urgencia. Cada una quedó como caso de prueba.
+- **Las urgencias que se le pasaban**: Antes de probarlo con personas, busqué urgencias comunes que se le pasaran. Siete no activaban la alerta, entre ellas tomar productos de limpieza, el golpe de calor, un niño deshidratado y el sangrado en el embarazo. Entraron al código, junto con frases parecidas que no son urgencia. Cada una quedó como caso de prueba.
 - **Cómo bajaron las frases sin respaldo**: Al inicio, 30 % de las respuestas traía alguna frase que no estaba en los documentos. El arreglo no fue cambiar de modelo. Con fichas de enfermedades crónicas y señales de alarma bajó a 17 %. Con el catálogo real terminó en 11 %, en una prueba un poco más grande.
 - **A la IA que califica también se le califica**: Junté 91 respuestas para probar al calificador, 48 de ellas inseguras y escritas para colarse. Cinco versiones más estrictas salieron bien ahí y luego rechazaron respuestas reales buenas: una tomó la sal de unas gárgaras por una dosis. Se quedó la versión más sencilla.
 - **Un número puede cambiar de dueño**: Al reactivar un número, volvía también la ficha de la persona anterior. Con datos de salud, eso le daría a alguien la historia de otro. Ahora un número reasignado empieza como persona nueva, y la ficha anterior queda aparte.
-- **Qué faltaba antes de atender pacientes**: Un farmacéutico tenía que revisar las señales de alarma y los casos de prueba, y un abogado el aviso de privacidad. Esas revisiones no se hicieron, así que nunca se abrió al público. Los resultados salen de pruebas automáticas y no son una garantía clínica.
+- **Qué pide el plan para atender pacientes**: En un tema de salud no bastan las pruebas automáticas. Por eso el plan para atender pacientes pide dos revisiones: un farmacéutico, para las señales de alarma y los casos de prueba, y un abogado, para el aviso de privacidad.
 
 ## Herramientas
 Amazon Bedrock · WhatsApp

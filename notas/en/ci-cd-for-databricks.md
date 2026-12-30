@@ -14,7 +14,7 @@ Together with the DevSecOps team, I designed the process that installs each chan
 ## Project facts
 - **Market**: Credit
 - **Company**: A credit information company
-- **Stage**: Built in 2023
+- **Type of work**: Built in 2023
 - **My role**: I designed it with the DevSecOps team
 - **Size**: Three environments, two reviewed steps
 - **Who it helps**: Teams that still install changes by hand
@@ -49,7 +49,7 @@ Jenkins moves the code and MLflow moves the model. With the same steps every tim
 - **Review by another person**: Before testing and before production.
 
 ## What went wrong and how it was solved
-- **Not everything was automatic**: The first step, from Databricks to the repository, was done by hand because the direct connection wasn’t available.
+- **Databricks wasn’t connected to the repository**: The first step was done by hand, always in the same way. From there on, everything was automated.
 - **It couldn’t see the models**: The deployment user was missing read permission. It is now granted when a model is registered.
 
 ## Components
@@ -77,7 +77,7 @@ Every change follows the same path, with no manual steps.
 
 ## In more detail
 - **The branch says what is installed**: Each environment is tied to a branch. To know what is in production you don’t have to go in and look: you read the branch, with who approved each change and when.
-- **What was still done by hand**: The first step, uploading the notebooks to development, was done from each person’s computer because the platform wasn’t connected to the repository yet. From there on, everything was automatic. Today I would start by connecting it.
+- **The first step**: Uploading the notebooks to development was done from each person’s computer, because the platform wasn’t connected to the repository yet. From there on, everything was automatic. What I learned: today I would start by connecting the platform to the repository.
 - **Why Jenkins**: It was the company’s official tool and it had already passed its audits. Bringing in another one, even if it was newer, meant certifying it from the beginning.
 
 ## Tools

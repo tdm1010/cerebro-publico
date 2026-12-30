@@ -14,7 +14,7 @@ Los documentos tenían imágenes, tablas y formatos que un RAG tradicional no re
 ## Ficha
 - **Mercado**: Conocimiento interno
 - **Empresa**: En EY
-- **Hasta dónde llegó**: Construido
+- **Tipo de trabajo**: Construido
 - **Mi papel**: Construí el proceso de IA
 - **Tamaño**: 4 formatos de documento
 - **A quién le sirve**: Empresas con respuestas enterradas en láminas, PDF y hojas de cálculo

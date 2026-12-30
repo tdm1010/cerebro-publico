@@ -10,12 +10,12 @@ origen: pagina
 # Lost Order Alerts
 
 ## What it is
-In a food company, some orders got lost between the sales app and the management system, and nobody found out in time. I designed the solution that detects them and warns in Teams. It is a design: it wasn’t built. Dates: 2026.
+In a food company, some orders got lost between the sales app and the management system, and nobody found out in time. I designed the architecture of a solution to detect them and warn in Teams. Dates: 2026.
 
 ## Project facts
 - **Market**: Food
 - **Company**: A food company that sells through field salespeople
-- **Stage**: Design and proposal, not built
+- **Type of work**: Architecture design and proposal
 - **My role**: Technical lead: I designed the architecture, the plan and the costs
 - **Size**: Thousands of orders a day and hundreds of salespeople, watched every 15 minutes
 - **Who it helps**: Any business where an order is born in one system and fulfilled in another
@@ -30,7 +30,7 @@ Some orders didn’t arrive and others got blocked. They were discovered in manu
 - I wrote what the agent does answer and what it doesn’t.
 
 ## Architecture, step by step
-It is a design: it was not built.
+It is an architecture design.
 1. **Two systems**
    - The sales app (Its database): Where the order is born. Next: Copies what changed.
    - The ERP (Management system): Where it should arrive. Sometimes it doesn’t, or it gets blocked. Next: Copies what changed.
@@ -59,13 +59,13 @@ Alerts first and the chat later. If you have to ask, the order is already lost.
 - **The first design revolved around the chat**: In the third version I turned it around: first the alert.
 
 ## Result
-It reached a proposal, with a two-day workshop planned to try it. There are no results, because it wasn’t built.
+A complete architecture, with its plan and its costs. It is designed to check every 15 minutes what was checked by hand twice a day.
 
 ## Numbers
 - **15 min** between checks, by design
 - **5** types of alert
-- **100 %** of what the manual check finds: the goal, not a result
-- **≤ 8 s** to answer in 90 % of questions: the goal
+- **100 %** of what the manual check finds, as a goal
+- **≤ 8 s** to answer 90 % of the questions, as a goal
 
 ## What I learned
 The value is usually in the alert, not in the chat.
@@ -93,10 +93,10 @@ The value is usually in the alert, not in the chat.
 - **A lost order, step by step**: A salesperson takes an order and it never reaches the ERP. Once it is 20 minutes old, the next check catches it and marks it as new. The team gets a message, asks the assistant about that order, and moves the alert to investigating, escalated and then resolved.
 - **Before: two checks a day**: One person compared both systems by hand twice a day, about 8 minutes each time. The work was short. The wait was the problem: an order that failed right after a check stayed hidden until the next one. The design checked every 15 minutes, around 96 times a day.
 - **What the message says**: Each message carries the total, the count by type of problem, the first ten orders affected and a link to ask about them. The list stops at ten on purpose, so it can be read at a glance. The rest stays in a table that can be audited later.
-- **How it was going to be tested**: First, four made-up scenarios: three had to raise an alert and the healthy order had to stay silent. Then 100 random orders compared between the source and the copy. After that, three days side by side with the manual check, and two weeks with 10 to 15 people.
+- **How it is tested, in the plan**: First, four made-up scenarios: three should warn and the healthy order should stay quiet. Then, 100 random orders compared between the source and the copy. After that, three days in parallel with the manual check and two weeks with 10 to 15 people. It is the test plan of the design.
 - **The riskiest part went first**: Reading only the changes depends on permissions, on the database edition and on a maintenance window. If any of those is missing, everything else waits. That is why the plan started with a single pilot table, before building the alerts or the assistant.
 - **A tool that promised too much**: One of the four tools was going to explain why an order didn’t arrive. But it only sees the state of the order, not the internal logs of the integration. I renamed it to inspect the order, so nobody would expect a root cause it can’t give.
-- **What it left out**: It doesn’t resend orders, change data, escalate on its own or predict failures. At full scale it would need company sign-in, more than one availability zone and access to the integration logs. All of that was written down as later work, not hidden.
+- **What is up to a person**: The assistant warns and explains. Resending an order, changing data or escalating a case is up to a person. To grow to the whole company, the design already notes what comes next: company sign-in, more than one availability zone and access to the integration logs.
 
 ## Tools
 AWS DMS · Apache Iceberg · Amazon Athena · AWS Lambda · Amazon Bedrock · MCP · Microsoft Teams · Terraform

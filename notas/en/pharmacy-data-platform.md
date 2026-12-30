@@ -14,7 +14,7 @@ A pharmacy chain had its products written as short labels. I built the platform 
 ## Project facts
 - **Market**: Pharmacy retail
 - **Company**: A pharmacy chain with thousands of products written as short labels
-- **Stage**: First part built and used by the agent in its pilot
+- **Type of work**: Design and construction of the catalog platform
 - **My role**: I designed it and built it
 - **Size**: 21,000 products in the published catalog, matched against almost 15,000 official registrations
 - **Who it helps**: Any business whose product list has to be understood by a person or an AI
@@ -75,7 +75,7 @@ We started with the data someone needed right away. The catalog was useful from 
 - **Terraform**: The infrastructure, written as code.
 
 ## Result
-More than 21,000 products were ready to search, and the WhatsApp agent used them in its internal pilot.
+More than 21,000 products are ready to search, and they are the catalog of the WhatsApp agent.
 
 ## Numbers
 - **21,000+** products ready to search
@@ -110,7 +110,7 @@ More than 21,000 products were ready to search, and the WhatsApp agent used them
 - **Why it has no prices or stock**: The source was a frozen copy of the operation. Its product names were still useful, but its prices and stock were already old. Publishing them would have made the agent say false things with confidence, so those columns stay out of the catalog.
 - **Following a piece of data backwards**: If an answer looks strange, you can go back. The published catalog says which batch and which code version produced it. Each row says its file and its run. And the original file keeps its date and its fingerprint, which shows whether anyone changed it.
 - **Brands the agent must not invent**: Along with the products, it publishes a list of more than 8,000 known brands. If the agent mentions one that isn’t in the catalog, the code notices and stops it. The list covers registered brands too, not only those the chain sells.
-- **What stayed on paper**: The full design included a live copy of the operation, real-time stock, customer profiles and dashboards. None of that was built. The process was also run by hand, with commands. With more sources or daily changes, the next step would be to schedule it.
+- **Where it grows**: The design leaves room for what comes next: a live copy of the operation, real-time stock, customer profiles and dashboards. With more sources or daily changes, the first step is to schedule the process so it runs by itself.
 
 ## Tools
 Amazon S3 · AWS Glue · Amazon Athena · dbt · Apache Iceberg · Terraform

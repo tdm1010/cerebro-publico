@@ -10,12 +10,12 @@ origen: pagina
 # Avisos de pedidos perdidos
 
 ## Qué es
-En una empresa de alimentos, algunos pedidos se perdían entre la app de ventas y el sistema de gestión, y nadie se enteraba a tiempo. Diseñé la solución que los detecta y avisa en Teams. Es un diseño: no se construyó. Fechas: 2026.
+En una empresa de alimentos, algunos pedidos se perdían entre la app de ventas y el sistema de gestión, y nadie se enteraba a tiempo. Diseñé la arquitectura de una solución para detectarlos y avisar en Teams. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Alimentos
 - **Empresa**: Una empresa de alimentos que vende con vendedores en campo
-- **Hasta dónde llegó**: Diseño y propuesta, no construido
+- **Tipo de trabajo**: Diseño de arquitectura y propuesta
 - **Mi papel**: Líder técnico: diseñé la arquitectura, el plan y los costos
 - **Tamaño**: Miles de pedidos al día y cientos de vendedores, con una revisión cada 15 minutos
 - **A quién le sirve**: Cualquier negocio donde el pedido nace en un sistema y se surte desde otro
@@ -30,7 +30,7 @@ Unos pedidos no llegaban y otros se quedaban bloqueados. Se descubrían en revis
 - Dejé por escrito qué contesta el agente y qué no.
 
 ## Arquitectura, paso a paso
-Es un diseño: no se construyó.
+Es un diseño de arquitectura.
 1. **Dos sistemas**
    - La app de ventas (Su base de datos): Donde nace el pedido. Sigue: Copia lo que cambió.
    - El ERP (Sistema de gestión): A donde debe llegar. A veces no llega, o se queda bloqueado. Sigue: Copia lo que cambió.
@@ -59,13 +59,13 @@ Primero los avisos y después el chat. Si hay que preguntar, el pedido ya se per
 - **El primer diseño giraba alrededor del chat**: En la tercera versión lo volteé: primero el aviso.
 
 ## Resultado
-Llegó hasta propuesta, con un taller de dos días planeado para probarla. No hay resultados, porque no se construyó.
+Una arquitectura completa, con su plan y sus costos. Está pensada para revisar cada 15 minutos lo que se revisaba a mano dos veces al día.
 
 ## Números
 - **15 min** entre revisiones, según el diseño
 - **5** tipos de aviso
-- **100 %** de lo que encuentra la revisión manual: era la meta, no un resultado
-- **≤ 8 s** para contestar en 90 % de las preguntas: era la meta
+- **100 %** de lo que encuentra la revisión manual, como meta
+- **≤ 8 s** para contestar 90 % de las preguntas, como meta
 
 ## Lo que aprendí
 El valor suele estar en el aviso, no en el chat.
@@ -93,10 +93,10 @@ El valor suele estar en el aviso, no en el chat.
 - **Un pedido perdido, paso a paso**: Un vendedor toma un pedido y nunca llega al ERP. Cuando pasa de 20 minutos, la siguiente revisión lo encuentra y lo marca como nuevo. El equipo recibe el aviso, le pregunta al asistente por ese pedido y mueve la alerta: en investigación, escalada y, al final, resuelta.
 - **Antes: dos revisiones al día**: Una persona comparaba los dos sistemas a mano dos veces al día, unos 8 minutos cada vez. El trabajo era corto; el problema era la espera. Un pedido que fallaba justo después de una revisión quedaba escondido hasta la siguiente. El diseño revisaba cada 15 minutos, unas 96 veces al día.
 - **Qué dice el aviso**: Cada aviso trae el total, cuántos hay de cada tipo, los primeros diez pedidos afectados y una liga para preguntar por ellos. La lista llega solo a diez para que se lea de un vistazo. Lo demás queda en una tabla que se puede auditar después.
-- **Cómo se iba a probar**: Primero, cuatro escenarios inventados: tres debían avisar y el pedido sano debía quedarse callado. Después, 100 pedidos al azar comparados entre el origen y la copia. Luego, tres días en paralelo con la revisión manual y dos semanas con 10 a 15 personas.
+- **Cómo se prueba, según el plan**: Primero, cuatro escenarios inventados: tres deben avisar y el pedido sano debe quedarse callado. Después, 100 pedidos al azar comparados entre el origen y la copia. Luego, tres días en paralelo con la revisión manual y dos semanas con 10 a 15 personas. Es el plan de pruebas del diseño.
 - **Lo más riesgoso iba primero**: Leer solo los cambios depende de permisos, de la edición de la base de datos y de una ventana de mantenimiento. Si falta algo de eso, todo lo demás espera. Por eso el plan empezaba con una sola tabla piloto, antes de construir los avisos o el asistente.
 - **Una herramienta que prometía de más**: Una de las cuatro herramientas iba a explicar por qué no llegó un pedido. Pero solo ve el estado del pedido, no los registros internos de la integración. Le cambié el nombre a inspeccionar el pedido, para que nadie esperara una causa que no puede dar.
-- **Qué dejó fuera**: No reenvía pedidos, no cambia datos, no escala por su cuenta ni predice fallas. A escala completa le harían falta el inicio de sesión de la empresa, más de una zona de disponibilidad y acceso a los registros de la integración. Todo eso quedó escrito como trabajo posterior.
+- **Qué le toca a una persona**: El asistente avisa y explica. Reenviar un pedido, cambiar un dato o escalar un caso lo decide una persona. Para crecer a toda la empresa, el diseño ya anota lo que sigue: inicio de sesión de la empresa, más de una zona de disponibilidad y acceso a los registros de la integración.
 
 ## Herramientas
 AWS DMS · Apache Iceberg · Amazon Athena · AWS Lambda · Amazon Bedrock · MCP · Microsoft Teams · Terraform

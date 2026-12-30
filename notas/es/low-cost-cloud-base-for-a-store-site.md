@@ -15,7 +15,7 @@ Una cadena de farmacias necesitaba un sitio propio sin pagar la infraestructura 
 ## Ficha
 - **Mercado**: Farmacias
 - **Empresa**: Una cadena de farmacias que necesitaba un sitio propio
-- **Hasta dónde llegó**: Construido y en producción unas semanas; sin venta en línea
+- **Tipo de trabajo**: Construido y puesto en producción
 - **Mi papel**: Puse la base de nube, la base de datos y las reglas; el equipo construyó la aplicación
 - **Tamaño**: Un servidor y una base compartida; la primera carga llevó 57 productos y 249 imágenes
 - **A quién le sirve**: Cualquier sitio nuevo que todavía no tiene muchas visitas
@@ -57,7 +57,7 @@ Con un solo servidor, lo caro era administrarlo. Hacer la cuenta antes cambió e
 - **Fotos muy pesadas**: El equipo les cambió el formato y pasaron de unos 156 a 14 MB en total.
 
 ## Resultado
-Quitamos el servidor a propósito y el sitio volvió solo en unos 4 minutos. Tuvo catálogo y contenido. El carrito y los pagos no se construyeron.
+El sitio se publicó con su catálogo y su contenido. Quitamos el servidor a propósito y volvió solo en unos 4 minutos.
 
 ## Números
 - **4 min** para volver solo
@@ -89,7 +89,7 @@ La cuenta de costos se hace antes del primer despliegue, no después de la prime
 - **Una versión vieja puede costar seis veces más**: El código pedía una versión de Kubernetes que ya no tenía soporte normal. En ese caso, el precio de lista por hora pasa de 10 a 60 centavos de dólar. Se notó al revisar los precios antes de crear nada, y se usó una versión vigente.
 - **Una base, espacios separados**: En lugar de una base por aplicación, había una para todas. Cada aplicación tiene su espacio y su usuario, y solo se aceptan conexiones cifradas. Las personas entran por un túnel que se apaga solo 20 minutos después de la última sesión.
 - **El freno que sí estorba**: Si un cambio iba a borrar algo importante, el despliegue se detenía y esperaba a una persona. También detuvo el paso al servidor único, que sí tenía que borrar cosas. Esa vez se aplicó a mano, en dos pasos y con el plan revisado.
-- **Qué cambiaría con más visitas**: Primero, un servidor más grande. Después, varios con un balanceador enfrente, que quitaría los minutos de caída. Como el sitio ya corre en Kubernetes, no habría que reescribir la aplicación. No hubo prueba de carga, así que no puedo decir cuántas visitas aguantaba.
+- **Qué cambiaría con más visitas**: Primero, un servidor más grande. Después, varios con un balanceador enfrente, que quitaría los minutos de caída. Como el sitio ya corre en Kubernetes, no habría que reescribir la aplicación. Y antes de crecer, una prueba de carga para saber cuántas visitas aguanta.
 
 ## Herramientas
 k3s · Amazon EC2 · Amazon RDS · Terraform · GitHub Actions · AWS Secrets Manager

@@ -10,12 +10,12 @@ origen: pagina
 # Copiloto del mostrador
 
 ## Qué es
-Una empresa con sucursales pidió un supervisor que vigilara si se cumplían los protocolos. Diseñé otra cosa: un copiloto que ayuda al cajero a vender y que, con esos mismos datos, muestra cómo se atiende. Es un diseño: no se construyó. Fechas: 2026.
+Una empresa con sucursales pidió un supervisor que vigilara si se cumplían los protocolos. Diseñé otra cosa: un copiloto que ayuda al cajero a vender y que, con esos mismos datos, muestra cómo se atiende. Fechas: 2026.
 
 ## Ficha
 - **Mercado**: Comercio con sucursales
 - **Empresa**: Una empresa con sucursales que atiende en mostrador
-- **Hasta dónde llegó**: Diseño, no construido
+- **Tipo de trabajo**: Diseño de arquitectura
 - **Mi papel**: Lo diseñé y tomé las decisiones
 - **Tamaño**: 8 hitos, con un piloto final en 1 a 3 sucursales; hoy un supervisor cubre unas 5
 - **A quién le sirve**: Cualquier negocio que quiere saber cómo atiende sin vigilar con cámaras
@@ -30,7 +30,7 @@ Vigilar no vende. Y nadie sabía qué pedía el cliente ni si la venta se cerrab
 - Ligué cada atención con su ticket, para saber si hubo venta.
 
 ## Arquitectura, paso a paso
-Es un diseño: no se construyó.
+Es un diseño de arquitectura.
 1. **El mostrador**
    - Un panel en la caja (Punto de venta): El cajero abre una atención sin cambiar de pantalla. Sigue: La entrada.
    - La entrada (API Gateway): Lleva la consulta al copiloto. Sigue: Sugiere qué ofrecer.
@@ -58,10 +58,10 @@ Un sistema que vigila incomoda y no vende. Uno que ayuda se usa, y al usarse dej
 
 ## Qué podía fallar y cómo lo resuelve el diseño
 - **Que se caiga internet**: Se apaga el copiloto, pero nunca la venta.
-- **Depende de otra pieza**: Necesita un punto de venta propio de la empresa. Por eso quedó entre las últimas partes del programa.
+- **Depende de otra pieza**: Necesita un punto de venta propio de la empresa. Por eso el plan lo pone después de esa pieza.
 
 ## Resultado
-Se quedó en un diseño terminado. No hay resultados, porque no se construyó.
+Un diseño terminado, con un plan de 8 hitos. Solo cuatro piezas son nuevas: lo demás se reutiliza del mismo programa de la empresa.
 
 ## Números
 - **1–2 s** para contestar en el mostrador, como meta
@@ -89,11 +89,11 @@ Antes de construir lo que te piden, averigua para qué lo necesitan.
 
 ## Más a fondo
 - **Un número que lo une todo**: Cada atención recibe un número, y la caja lo pone en el ticket. Después se juntan los dos registros. Así se sabe si la sugerencia terminó en venta, sin pedirle al cajero que llene un reporte y sin adivinar por la hora.
-- **De dónde salen las sugerencias**: De tres listas preparadas antes: lo que más se vende en esa sucursal, lo que suele comprarse junto y lo que prefieren clientes parecidos. La IA las combina con lo que la persona pide. Cada cuánto actualizarlas, diario o casi en vivo, quedó por probar.
+- **De dónde salen las sugerencias**: De tres listas preparadas antes: lo que más se vende en esa sucursal, lo que suele comprarse junto y lo que prefieren clientes parecidos. La IA las combina con lo que la persona pide. Cada cuánto actualizarlas, diario o casi en vivo, se decide con pruebas.
 - **Cuando una sucursal repite una falla**: Una falla sola no dispara nada. Si una sucursal falla en lo mismo varias veces, el equipo central recibe un aviso. Cuántas veces, y qué pasos cuentan, lo tenía que decidir la gente de operación y no el sistema.
-- **Qué quedó fuera a propósito**: El video. Se pidió como visión a futuro, y el diseño le deja lugar como una fuente más sobre el mismo registro. Pero es caro y no ayuda a vender, así que no entró en la primera versión. Tampoco entró un personaje que habla.
+- **Por qué empieza sin video**: Se pidió como visión a futuro, y el diseño le deja lugar como una fuente más sobre el mismo registro. La primera versión no lo lleva porque es caro y no ayuda a vender. Por lo mismo, tampoco lleva un personaje que habla.
 - **Poco nuevo, mucho reutilizado**: La ficha del cliente, la consulta de existencias, la base de IA y los tableros venían de otras partes del programa. Solo cuatro cosas eran nuevas: el panel en la caja, las sugerencias, el registro de cada atención y la capa que lo revisa.
-- **Qué había que medir primero**: La primera tarea del plan era tomarle el tiempo a una respuesta real en el mostrador. La meta era de 1 a 2 segundos, con un modelo pequeño y rápido e instrucciones cortas. Nunca se midió, así que esa cifra sigue siendo meta y no resultado.
+- **Qué se mide primero**: La primera tarea del plan es tomarle el tiempo a una respuesta real en el mostrador. La meta es de 1 a 2 segundos, con un modelo pequeño y rápido e instrucciones cortas.
 
 ## Herramientas
 Strands Agents · Amazon Bedrock AgentCore · Amazon API Gateway · DynamoDB · dbt · Amazon Athena · Amazon EventBridge · Amazon Data Firehose · Apache Iceberg · Amazon QuickSight

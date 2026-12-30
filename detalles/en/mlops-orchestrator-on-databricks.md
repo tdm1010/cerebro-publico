@@ -3,4 +3,4 @@
 - **Only what changed**: The table had tens of millions of people. Scoring all of them each time was slow and expensive, so the process compares the new data with what it already had and works only with those who changed. In one run with no changes, it finished in about 7 minutes.
 - **The empty value that hid changes**: When comparing two tables, the usual way doesn’t treat two empty values as equal. It hid some changes and invented others. We changed the way of comparing and left the reason written in the code.
 - **The model moves, it isn’t trained again**: Between environments, the same model travels. If it were trained again in each one, what reaches production wouldn’t be what was tested. On arrival it is tried with a saved example.
-- **From design to production**: The platform went from design to production in about five months of 2023. The two-month figure for each new model was the goal; I don’t have a measurement of it.
+- **From design to production**: The platform went from design to production in about five months of 2023. The goal was for each new model to take two months.

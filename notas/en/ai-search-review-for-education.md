@@ -15,7 +15,7 @@ An AI tutor brought up similar but wrong texts: you asked about seals and it ans
 ## Project facts
 - **Market**: Online education
 - **Company**: An education company with an AI tutor
-- **Stage**: Review delivered; the change wasn’t ours
+- **Type of work**: Architecture review, delivered
 - **My role**: I led the review
 - **Size**: About 5,000 text fragments reviewed and 3 types of database compared
 - **Who it helps**: Any AI search that brings back something similar but wrong
@@ -53,7 +53,7 @@ Everyone thought the database was slow. By measuring each step we saw it was the
 - **The slow part wasn’t where they thought**: Opening a new connection for each question took more time than the search.
 
 ## Result
-The database wasn’t the slow part: it answered in less than 80 milliseconds. The delay was in the startup, the model and opening a connection for each question. It was a review: we didn’t make the change.
+The database wasn’t the slow part: it answered in less than 80 milliseconds. The delay was in the startup, the model and opening a connection for each question. The company received what to change and why.
 
 ## Numbers
 - **< 80 ms** took the search in the database
