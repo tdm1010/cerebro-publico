@@ -21,7 +21,7 @@ This is where my personal page answers from: plain-text notes joined by links, t
 
 ## How it answers
 
-<!-- diagrama: api/chat.js, lib/modos.js, vercel.json | 740c548538 -->
+<!-- diagrama: api/chat.js, lib/modos.js, vercel.json | 326c72f123 -->
 ```mermaid
 flowchart TB
   accTitle: My public brain

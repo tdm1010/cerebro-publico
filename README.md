@@ -21,7 +21,7 @@ De aquí contesta mi página personal. Son notas de texto unidas por enlaces, tr
 
 ## Cómo contesta
 
-<!-- diagrama: api/chat.js, lib/modos.js, vercel.json | 740c548538 -->
+<!-- diagrama: api/chat.js, lib/modos.js, vercel.json | 326c72f123 -->
 ```mermaid
 flowchart TB
   accTitle: Mi cerebro público

@@ -20,7 +20,7 @@ La idea de fondo es una: **la IA redacta y el código decide**. Las cifras, los 
 
 La página no sabe nada de IA: manda la pregunta y dibuja lo que regresa. El servidor junta lo que hace falta, habla con Claude, revisa la respuesta y la manda por partes.
 
-<!-- diagrama: api/chat.js, api/estado.js, lib/modos.js, vercel.json | f139fe3d13 -->
+<!-- diagrama: api/chat.js, api/estado.js, lib/modos.js, lib/agente.js, vercel.json | 99bd0a13c6 -->
 ```mermaid
 flowchart TB
   accTitle: El panorama
@@ -64,7 +64,7 @@ El cerebro tiene hoy esto:
 
 El modelo piensa, pide lo que le falta y contesta. Cada parte de la respuesta sale en cuanto pasa la revisión, por eso el primer párrafo aparece antes de que termine el resto.
 
-<!-- diagrama: api/chat.js, lib/agente.js, lib/motor.js, lib/contrato.js, lib/control.js | 7bc517b21c -->
+<!-- diagrama: api/chat.js, lib/agente.js, lib/motor.js, lib/contrato.js, lib/control.js | 6aa0001b4f -->
 ```mermaid
 sequenceDiagram
   accTitle: Una pregunta al agente del portafolio
@@ -97,11 +97,13 @@ sequenceDiagram
 
 Si no quedó nada que mandar, se le pide una sola vez que la rehaga. El modelo nunca dibuja: dice «aquí va la arquitectura de tal proyecto» y la página la dibuja con sus propios datos. Si preguntan cómo funciona un proyecto y el modelo no pidió el dibujo, el código lo agrega.
 
+Una pestaña abierta desde antes del 30 de diciembre de 2026 pregunta de una forma que ya no existe. A esa el código le contesta que recargue la página, sin llamar al modelo. Las de ahora se actualizan solas.
+
 ## 3. Cómo encuentra la información
 
 Esto es un RAG (primero busca en mis notas y luego escribe con lo que encontró), pero sin base vectorial. Con este número de notas cabe algo mejor: el modelo siempre tiene a la vista un resumen de **todos** los proyectos, y aparte se le dan completas las notas que más vienen al caso.
 
-<!-- diagrama: lib/agente.js, lib/buscar.js, agentes/portafolio/temas.json | 2912c33f22 -->
+<!-- diagrama: lib/agente.js, lib/buscar.js, agentes/portafolio/temas.json | c0689a67ec -->
 ```mermaid
 flowchart TB
   accTitle: Cómo encuentra la información
@@ -240,7 +242,7 @@ flowchart TB
 
 Es la demo de mi app de estudio bíblico.
 
-<!-- diagrama: lib/modos.js, lib/urgencias.js, lib/more.txt | e3d44e081c -->
+<!-- diagrama: lib/modos.js, lib/urgencias.js, lib/more.txt | 995760ab9d -->
 ```mermaid
 flowchart TB
   accTitle: Moré AI
@@ -280,7 +282,7 @@ No se guarda la dirección de quien pregunta ni nada que una dos preguntas de la
 
 Hay varios frenos, del más rápido al que nunca se salta.
 
-<!-- diagrama: lib/control.js, lib/motor.js, api/chat.js | 0cf317cc6b -->
+<!-- diagrama: lib/control.js, lib/motor.js, api/chat.js | a112869468 -->
 ```mermaid
 flowchart TB
   accTitle: Cómo se cuida el gasto
@@ -386,7 +388,6 @@ flowchart LR
   lib_modos_js --> lib_esquema_js
   lib_modos_js --> lib_analista_js
   lib_modos_js --> lib_alba_js
-  lib_modos_js --> lib_buscar_js
   lib_modos_js --> lib_urgencias_js
   lib_motor_js --> lib_modos_js
   lib_motor_js --> lib_control_js
