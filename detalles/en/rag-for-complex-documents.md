@@ -4,6 +4,7 @@
 - **How it was before**: it was a new development, to make use of the AI tools that were starting to come out. It didn’t replace another system.
 - **Which documents it reads**: PDF, Word, slides, Excel and all of the company’s Confluence.
 - **Where it runs**: everything is in Databricks. The modules run with Databricks Jobs, the data lives in Unity Catalog and the search is a Vector Search endpoint, which Databricks now calls AI Search.
+- **What LangChain was used for**: to join all the pieces in the code: the readers, the splitting of the text, the vectors, the search and the model that answers.
 - **How images are handled**: an OCR takes the text out, so it can also be searched.
 - **How tables are handled**: each value stays with its row and its column. The tables in Word and PDF were one of the biggest challenges.
 - **How Confluence is handled**: each page is HTML. The models understood it, but it had to be filtered and cleaned first to leave only the content.

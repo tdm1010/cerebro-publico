@@ -38,6 +38,7 @@ La empresa quería usar IA con sus propios documentos y tener el control total d
    - Confluence: Toda la documentación interna de la empresa. Cada página viene en HTML. Sigue: Lee cada formato.
 2. **Databricks Jobs**
    - Corre los módulos (Databricks Jobs): Arranca los módulos y cuida su orden. Sigue: Lee cada formato.
+   - Une las piezas (LangChain): Es la librería que conecta todo en el código: los lectores, el corte, los vectores, la búsqueda y el modelo que contesta. Cada tipo de documento usa los módulos que necesita. Sigue: Lee cada formato.
    - Lee cada formato (Python · PySpark): Abre cada documento con el lector de su formato y manda cada parte a su módulo. Sigue: Texto de las imágenes, Conserva las tablas, Limpia el HTML.
    - Texto de las imágenes (OCR): Saca el texto de las imágenes, para que también se pueda encontrar lo que dicen. Sigue: Ordena el texto.
    - Conserva las tablas (Python · PySpark): Cada dato se queda con su renglón y su columna. Si no, una tabla se vuelve palabras sueltas. Sigue: Ordena el texto.
@@ -60,6 +61,7 @@ La empresa quería usar IA con sus propios documentos y tener el control total d
 ## En todo el sistema
 - Todo corre en la misma plataforma (Databricks)
 - Código hecho a la medida (Python · PySpark)
+- Une los lectores, la búsqueda y el modelo (LangChain)
 
 ## Por qué está hecha así
 Cada tipo de documento pasa por sus propios módulos antes de volverse vectores. Si el texto llega desordenado, la búsqueda no lo encuentra y el modelo no lo entiende.
@@ -80,6 +82,7 @@ Llegar a la precisión que se necesitaba. Los vectores se tuvieron que hacer a l
 ## Componentes
 - **Databricks Jobs**: Corre los módulos que leen, limpian y parten los documentos.
 - **Python · PySpark**: El código de cada módulo, hecho a la medida.
+- **LangChain**: Une los lectores, el corte, los vectores, la búsqueda y el modelo.
 - **OCR**: Saca el texto de las imágenes.
 - **Unity Catalog**: Guarda los párrafos limpios con sus metadatos.
 - **Vector Search**: Encuentra los párrafos más parecidos en significado a la pregunta.
@@ -115,6 +118,7 @@ Ordenar el texto antes de convertirlo en vectores. Cuando las oraciones llegan d
 - **Cómo era antes**: era un desarrollo nuevo, para aprovechar las herramientas de IA que empezaban a salir. No reemplazó a otro sistema.
 - **Qué documentos lee**: PDF, Word, presentaciones, Excel y todo el Confluence de la empresa.
 - **Dónde corre**: todo está en Databricks. Los módulos corren con Databricks Jobs, los datos viven en Unity Catalog y la búsqueda es un endpoint de Vector Search, que hoy Databricks llama AI Search.
+- **Para qué se usó LangChain**: para unir todas las piezas en el código: los lectores, el corte del texto, los vectores, la búsqueda y el modelo que contesta.
 - **Cómo se tratan las imágenes**: un OCR saca el texto, para que también se pueda buscar.
 - **Cómo se tratan las tablas**: cada dato se queda con su renglón y su columna. Las tablas de Word y PDF fueron uno de los retos más grandes.
 - **Cómo se trata Confluence**: cada página es HTML. Los modelos lo entendían, pero había que filtrarlo y limpiarlo antes para dejar solo el contenido.
@@ -128,7 +132,7 @@ Ordenar el texto antes de convertirlo en vectores. Cuando las oraciones llegan d
 - **Qué aprendí**: el reto mayor de un RAG es darle coherencia a los datos: limpiar, conservar el contexto y ordenar el texto antes de hacer los vectores.
 
 ## Herramientas
-RAG · Databricks Jobs · Unity Catalog · Vector Search · Model endpoints · Databricks Apps · Python · PySpark · OCR · Mistral · Llama
+RAG · Databricks Jobs · Unity Catalog · Vector Search · Model endpoints · Databricks Apps · LangChain · Python · PySpark · OCR · Mistral · Llama
 
 ## Ver también
 - [[more-ai-bible-assistant|Asistente bíblico Moré AI]]
