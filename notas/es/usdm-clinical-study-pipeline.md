@@ -30,25 +30,31 @@ Una empresa con muchos estudios clínicos recibía sus datos de un servicio exte
 - Lo llevé a producción con Jenkins, con sus permisos y librerías.
 
 ## Arquitectura, paso a paso
-1. **Control**
-   - Dirige cada paso (Apache Airflow): Corre todos los días: lee, transforma, revisa y entrega, en ese orden. Sigue: Sabe qué estudios procesar.
-   - Sabe qué estudios procesar (Tablas de control): Guardan la lista de estudios, el calendario y el registro de cada corrida. Así no se reconstruye todo cada vez. Sigue: Los PDF del estudio, Las tablas anteriores.
-2. **Fuentes**
-   - Los PDF del estudio (Amazon S3): Los documentos que describen cada estudio para personas. Una parte de la información solo está aquí. Sigue: Lee cada PDF.
-   - Las tablas anteriores (Amazon Redshift): Otro proceso ya las llenaba con lo que entrega un servicio externo por API. No tenían documentación ni seguían el estándar. Sigue: Construye cada entidad.
-3. **Construcción**
+1. **Despliegue**
+   - Instala cada versión (Jenkins): Arma cada versión del trabajo con sus variables de entrada, sus librerías y los permisos que necesita sobre S3 y Redshift. Sigue: Proceso nuevo.
+2. **Servicio externo**
+   - Entrega los estudios (API): Un servicio fuera de la empresa entregaba los datos de cada estudio, y sus cambios, con su propia estructura. Sigue: Proceso anterior.
+3. **Apache Airflow**
+   - Proceso nuevo (Corre cada día): Arranca el trabajo en EMR y cuida el orden: elegir, leer, construir, revisar y entregar. Sigue: Elige los estudios.
+   - Proceso anterior (Pide datos a la API): Le pide los datos al servicio externo y llena las tablas anteriores. De ahí lee el proceso nuevo. Sigue: Modelo anterior.
+4. **Tablas de apoyo**
+   - Tablas de control (Estudios, calendario y corridas): Guardan la lista de estudios, el calendario y el registro de cada corrida. Así no se reconstruye todo cada vez. Sigue: Elige los estudios.
+   - Códigos oficiales (CDISC): Tablas de consulta que convierten un país, una visita o un tipo de medicamento en su código del estándar. Sigue: Construye cada entidad.
+5. **Amazon S3**
+   - Los PDF del estudio (Documentos): Los documentos que describen cada estudio para personas. Una parte de la información solo está aquí. Sigue: Lee cada PDF.
+   - Un archivo para compartir (JSON de USDM): El estudio completo en el formato estándar, para que otro sistema lo lea.
+6. **Amazon EMR**
+   - Elige los estudios (Python): Consulta las tablas de control para saber qué estudios tocan en esta corrida. Sigue: Lee cada PDF.
    - Lee cada PDF (Librerías de PDF de Python): Encuentra la sección que necesita y convierte las tablas del documento en datos. Sigue: Construye cada entidad.
-   - Construye cada entidad (Python): Hay un constructor por cada entidad del estándar. Cada uno sabe de dónde salen sus datos y qué reglas le tocan. Sigue: Revisa antes de entregar.
-   - Traduce a códigos oficiales (CDISC): Tablas de consulta que convierten un país, una visita o un tipo de medicamento en su código del estándar. Sigue: Construye cada entidad.
-4. **Revisión**
-   - Revisa antes de entregar (Reglas de calidad): Comprueba que los datos sean consistentes y cumplan las reglas del negocio. Si falta un dato, se queda vacío y se reporta. Sigue: Un archivo para compartir, Tablas para consultar.
-5. **Entrega**
-   - Un archivo para compartir (JSON de USDM en Amazon S3): El estudio completo en el formato estándar, para que otro sistema lo lea.
-   - Tablas para consultar (Modelo USDM en Amazon Redshift): El modelo nuevo, con más de 100 tablas basadas en el estándar.
+   - Construye cada entidad (Un constructor por entidad): Junta lo que salió del PDF con el modelo anterior. Cada constructor sabe de dónde salen sus datos, qué reglas le tocan y qué código oficial necesita. Sigue: Revisa los datos.
+   - Revisa los datos (Reglas de calidad): Comprueba que los datos sean consistentes y cumplan las reglas del negocio. Si falta un dato, se queda vacío y se reporta. Sigue: Entrega el estudio.
+   - Entrega el estudio (Archivo y tablas): Escribe el mismo estudio en dos lugares: un archivo en S3 para compartirlo y las tablas del modelo nuevo en Redshift para consultarlo. Sigue: Un archivo para compartir, Modelo nuevo de USDM.
+7. **Amazon Redshift**
+   - Modelo anterior (Tablas sin el estándar): Las tablas que llena el proceso anterior. No tenían documentación ni seguían el estándar, pero ahí estaban los datos. Sigue: Construye cada entidad.
+   - Modelo nuevo de USDM (Más de 100 tablas): El modelo nuevo, basado por completo en el estándar. Se llena con el anterior y con los PDF.
 
 ## En todo el sistema
-- Cada versión se instala igual, con sus permisos (Jenkins)
-- Cada corrida deja un registro (Tablas de monitoreo)
+- Cada corrida deja un registro (Tablas de control)
 - Un estudio nuevo no pide código nuevo
 
 ## Por qué está hecha así
@@ -70,7 +76,8 @@ Entender el modelo. USDM tiene más de 100 tablas y más de 1,000 variables, y y
 - **Las reglas cambiaban en el camino**: El mapeo tomó meses y cada revisión movía algo. Diseñé un control de versiones de los cambios, para saber siempre qué regla estaba vigente.
 
 ## Componentes
-- **Apache Airflow**: Corre el proceso todos los días, paso por paso.
+- **Apache Airflow**: Arranca el proceso todos los días y cuida el orden.
+- **Amazon EMR**: Donde corre todo el trabajo: leer, construir, revisar y entregar.
 - **CDISC USDM**: El estándar de la industria que describe un estudio clínico como datos.
 - **Python**: Lee los PDF, aplica las reglas y construye cada entidad.
 - **Amazon S3**: Guarda los PDF que entran y los archivos JSON que salen.
@@ -121,7 +128,9 @@ Acordaría desde el primer día una sola forma de escribir el mapeo. El nuestro 
 - **Cómo era antes**: un servicio externo entregaba los datos de los estudios por API, con su propia estructura. Un proceso los guardaba en tablas propias de la empresa, sin documentación y sin seguir un estándar. Otra parte de la información solo estaba en los PDF.
 - **El mapeo**: para cada dato del estándar había que contestar tres preguntas: de dónde sale, qué regla lo transforma y qué código oficial le toca. Empezó en Excel, pasó a Markdown y terminó como código, con versiones por entidad.
 - **El simulador**: un programa que aplicaba las reglas acordadas hasta ese momento y producía ejemplos de los archivos JSON y de las tablas, en Excel. Sirvió para que el negocio revisara resultados y no descripciones. De ahí salió la forma del proceso final.
-- **Una corrida, paso a paso**: Airflow arranca el proceso cada día. Las tablas de control dicen qué estudios tocan. El proceso lee las tablas anteriores en Redshift y los PDF en S3. Cada constructor arma su entidad con sus reglas y sus códigos. Después se revisa la calidad, y se entregan el archivo JSON en S3 y las tablas del modelo nuevo en Redshift.
+- **Dónde corre cada cosa**: Airflow dirige y Amazon EMR ejecuta. En EMR corre todo el trabajo: elegir los estudios, leer los PDF, construir cada entidad, revisar y entregar. En S3 están los PDF y los archivos JSON. En Redshift están el modelo anterior y el modelo nuevo de USDM.
+- **Los dos procesos de Airflow**: el anterior ya existía, le pide los datos al servicio externo y llena las tablas anteriores de Redshift. El nuevo es el que diseñé: lee ese modelo anterior y los PDF, y construye el modelo nuevo.
+- **Una corrida, paso a paso**: Airflow arranca el trabajo en EMR cada día. Las tablas de control dicen qué estudios tocan. El proceso lee las tablas anteriores en Redshift y los PDF en S3. Cada constructor arma su entidad con sus reglas y sus códigos. Después se revisa la calidad, y se entregan el archivo JSON en S3 y las tablas del modelo nuevo en Redshift.
 - **Cómo lee los PDF**: con librerías de Python para PDF, sin un servicio especial. Busca en cada documento la sección que necesita, toma el texto y las tablas, y convierte esas tablas en datos con estructura. De ahí pasan al constructor que los usa.
 - **Un modelo de instancias**: en un modelo común, cada tabla habla de una cosa. Aquí una misma tabla de lugares puede guardar dónde se realiza un estudio, la dirección de una organización o el lugar de una visita. Cada renglón es una instancia, y hay que saber a qué pertenece para leerlo bien.
 - **Los códigos oficiales**: el estándar no acepta cualquier texto. Un país, una región, una visita, un cambio al protocolo o un tipo de medicamento tienen su código, y los códigos también cambian de versión. Por eso hay tablas de consulta que traducen cada valor.
@@ -135,7 +144,7 @@ Acordaría desde el primer día una sola forma de escribir el mapeo. El nuestro 
 - **Qué haría distinto**: un mapeo más claro desde el inicio, con un solo formato y versiones desde el primer día.
 
 ## Herramientas
-CDISC USDM · Apache Airflow · Python · AWS · Amazon S3 · Amazon Redshift · Jenkins
+CDISC USDM · Apache Airflow · Python · AWS · Amazon EMR · Amazon S3 · Amazon Redshift · Jenkins
 
 ## Ver también
 - [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]]
