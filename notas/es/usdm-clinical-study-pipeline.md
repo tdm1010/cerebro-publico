@@ -14,7 +14,7 @@ Los datos de cada estudio clínico vivían en archivos PDF y en tablas que no se
 ## Ficha
 - **Mercado**: Farmacéutica, investigación clínica
 - **Empresa**: Una farmacéutica, en EY
-- **Tipo de trabajo**: Construido y desplegado
+- **Tipo de trabajo**: Construido, en producción
 - **Mi papel**: Llevé el mapeo, diseñé la arquitectura y construí el proceso
 - **Tamaño**: Más de 100 tablas y 1,000 variables en el estándar
 - **A quién le sirve**: Organizaciones que necesitan compartir datos complejos con otros
@@ -27,7 +27,7 @@ Una empresa con muchos estudios clínicos recibía sus datos de un servicio exte
 - Diseñé un simulador que mostraba los archivos y las tablas que íbamos a obtener, antes de construir el proceso final.
 - Diseñé la arquitectura de datos y el modelo nuevo, basado en USDM.
 - Construí el proceso diario: lee, transforma, revisa y entrega cada estudio.
-- Lo desplegué con Jenkins, con sus permisos y librerías.
+- Lo llevé a producción con Jenkins, con sus permisos y librerías.
 
 ## Arquitectura, paso a paso
 1. **Control**
@@ -37,7 +37,7 @@ Una empresa con muchos estudios clínicos recibía sus datos de un servicio exte
    - Los PDF del estudio (Amazon S3): Los documentos que describen cada estudio para personas. Una parte de la información solo está aquí. Sigue: Lee cada PDF.
    - Las tablas anteriores (Amazon Redshift): Otro proceso ya las llenaba con lo que entrega un servicio externo por API. No tenían documentación ni seguían el estándar. Sigue: Construye cada entidad.
 3. **Construcción**
-   - Lee cada PDF (Python): Encuentra la sección que necesita y convierte las tablas del documento en datos. Sigue: Construye cada entidad.
+   - Lee cada PDF (Librerías de PDF de Python): Encuentra la sección que necesita y convierte las tablas del documento en datos. Sigue: Construye cada entidad.
    - Construye cada entidad (Python): Hay un constructor por cada entidad del estándar. Cada uno sabe de dónde salen sus datos y qué reglas le tocan. Sigue: Revisa antes de entregar.
    - Traduce a códigos oficiales (CDISC): Tablas de consulta que convierten un país, una visita o un tipo de medicamento en su código del estándar. Sigue: Construye cada entidad.
 4. **Revisión**
@@ -122,12 +122,13 @@ Acordaría desde el primer día una sola forma de escribir el mapeo. El nuestro 
 - **El mapeo**: para cada dato del estándar había que contestar tres preguntas: de dónde sale, qué regla lo transforma y qué código oficial le toca. Empezó en Excel, pasó a Markdown y terminó como código, con versiones por entidad.
 - **El simulador**: un programa que aplicaba las reglas acordadas hasta ese momento y producía ejemplos de los archivos JSON y de las tablas, en Excel. Sirvió para que el negocio revisara resultados y no descripciones. De ahí salió la forma del proceso final.
 - **Una corrida, paso a paso**: Airflow arranca el proceso cada día. Las tablas de control dicen qué estudios tocan. El proceso lee las tablas anteriores en Redshift y los PDF en S3. Cada constructor arma su entidad con sus reglas y sus códigos. Después se revisa la calidad, y se entregan el archivo JSON en S3 y las tablas del modelo nuevo en Redshift.
-- **Cómo lee los PDF**: busca en cada documento la sección que necesita, toma el texto y las tablas, y convierte esas tablas en datos con estructura. De ahí pasan al constructor que los usa.
+- **Cómo lee los PDF**: con librerías de Python para PDF, sin un servicio especial. Busca en cada documento la sección que necesita, toma el texto y las tablas, y convierte esas tablas en datos con estructura. De ahí pasan al constructor que los usa.
 - **Un modelo de instancias**: en un modelo común, cada tabla habla de una cosa. Aquí una misma tabla de lugares puede guardar dónde se realiza un estudio, la dirección de una organización o el lugar de una visita. Cada renglón es una instancia, y hay que saber a qué pertenece para leerlo bien.
 - **Los códigos oficiales**: el estándar no acepta cualquier texto. Un país, una región, una visita, un cambio al protocolo o un tipo de medicamento tienen su código, y los códigos también cambian de versión. Por eso hay tablas de consulta que traducen cada valor.
 - **Un ejemplo inventado**: un dato dice «México y Canadá» y otro dice «mundial». El primero se convierte en dos países, cada uno con su código. El segundo es un alcance global, con otro código. Si los dos se guardaran como texto, otro sistema no podría compararlos.
 - **Qué hace si falta un dato**: lo deja vacío y lo reporta a quien puede llenarlo. En datos clínicos, un valor inventado es peor que uno que falta.
 - **Las tablas de control**: una lista maestra dice qué estudios se están manejando, otra guarda el calendario y otras registran cómo fue cada corrida. Así no se reconstruye todo cada vez y se puede saber qué pasó en un día en particular.
+- **¿Está en producción?**: sí. Corre todos los días.
 - **Cómo se instala**: Jenkins arma cada versión con sus variables de entrada, sus librerías y los permisos que necesita sobre S3 y Redshift.
 - **Por qué un modelo nuevo**: adaptar las tablas anteriores habría conservado su estructura, que no estaba pensada para compartirse. El modelo nuevo toma de ellas los datos y sigue el estándar en todo lo demás.
 - **Por qué importa**: la definición de un estudio se puede compartir y reutilizar sin explicar primero cómo leerla, y dos estudios se pueden comparar campo por campo.

@@ -14,7 +14,7 @@ The data of each clinical study lived in PDFs and in tables that didn’t follow
 ## Project facts
 - **Market**: Pharma, clinical research
 - **Company**: A pharmaceutical company, at EY
-- **Type of work**: Built and deployed
+- **Type of work**: Built, in production
 - **My role**: I led the mapping, designed the architecture and built the process
 - **Size**: More than 100 tables and 1,000 variables in the standard
 - **Who it helps**: Organizations that need to share complex data with others
@@ -27,7 +27,7 @@ A company with many clinical studies received their data from an external servic
 - I designed a simulator that showed the files and tables we would get, before building the final process.
 - I designed the data architecture and the new model, based on USDM.
 - I built the daily process: it reads, transforms, reviews and delivers each study.
-- I deployed it with Jenkins, with its permissions and libraries.
+- I took it to production with Jenkins, with its permissions and libraries.
 
 ## Architecture, step by step
 1. **Control**
@@ -37,7 +37,7 @@ A company with many clinical studies received their data from an external servic
    - The study PDFs (Amazon S3): The documents that describe each study for people. Part of the information is only here. Next: Reads each PDF.
    - The earlier tables (Amazon Redshift): Another process already filled them with what an external service delivers by API. They had no documentation and didn’t follow the standard. Next: Builds each entity.
 3. **Construction**
-   - Reads each PDF (Python): It finds the section it needs and turns the tables in the document into data. Next: Builds each entity.
+   - Reads each PDF (Python PDF libraries): It finds the section it needs and turns the tables in the document into data. Next: Builds each entity.
    - Builds each entity (Python): There is one builder for each entity of the standard. Each one knows where its data comes from and which rules apply. Next: Reviews before delivering.
    - Translates to official codes (CDISC): Lookup tables that turn a country, a visit or a type of medicine into its code in the standard. Next: Builds each entity.
 4. **Review**
@@ -122,12 +122,13 @@ I would agree on a single way to write the mapping from the first day. Ours star
 - **The mapping**: for each piece of data in the standard there were three questions: where it comes from, which rule transforms it and which official code it takes. It started in Excel, moved to Markdown and ended as code, with versions for each entity.
 - **The simulator**: a program that applied the rules agreed so far and produced samples of the JSON files and of the tables, in Excel. It let the business review results and not descriptions. The shape of the final process came from it.
 - **One run, step by step**: Airflow starts the process every day. The control tables say which studies are due. The process reads the earlier tables in Redshift and the PDFs in S3. Each builder puts its entity together with its rules and codes. Then quality is reviewed, and the JSON file goes to S3 and the tables of the new model to Redshift.
-- **How it reads the PDFs**: it looks in each document for the section it needs, takes the text and the tables, and turns those tables into structured data. From there they go to the builder that uses them.
+- **How it reads the PDFs**: with Python PDF libraries, with no special service. It looks in each document for the section it needs, takes the text and the tables, and turns those tables into structured data. From there they go to the builder that uses them.
 - **A model of instances**: in a common model, each table is about one thing. Here the same table of places can hold where a study runs, the address of an organization or the place of a visit. Each row is an instance, and you have to know what it belongs to in order to read it right.
 - **The official codes**: the standard doesn’t accept just any text. A country, a region, a visit, a change to the protocol or a type of medicine has its code, and the codes change version too. That’s why there are lookup tables that translate each value.
 - **An invented example**: one value says “Mexico and Canada” and another says “worldwide”. The first becomes two countries, each with its code. The second is a global scope, with a different code. If both were kept as text, another system couldn’t compare them.
 - **What it does if a value is missing**: it leaves it empty and reports it to whoever can fill it. In clinical data, a made-up value is worse than a missing one.
 - **The control tables**: a master list says which studies are active, another keeps the schedule and others record how each run went. That way it doesn’t rebuild everything each time, and you can find out what happened on a given day.
+- **Is it in production?**: yes. It runs every day.
 - **How it’s installed**: Jenkins builds each version with its input variables, its libraries and the permissions it needs on S3 and Redshift.
 - **Why a new model**: adapting the earlier tables would have kept their structure, which wasn’t meant for sharing. The new model takes the data from them and follows the standard in everything else.
 - **Why it matters**: the definition of a study can be shared and reused without explaining first how to read it, and two studies can be compared field by field.
