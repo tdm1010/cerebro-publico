@@ -16,7 +16,7 @@ The meters of an energy company send a reading every 5 minutes. The totals didn�
 - **Company**: An electricity and gas company, at EY
 - **Type of work**: Taken to production. December 2023 to October 2024
 - **My role**: Data engineer, in charge of the design of the new pipeline
-- **Size**: Billions of rows in the largest table, with new data every 4 hours
+- **Size**: 3 billion rows in the largest table, with new data every 4 hours
 - **Who it helps**: Businesses with sensors, meters or machines that measure all day
 
 ## The challenge
@@ -38,7 +38,7 @@ Each meter sends a loose value every 5 minutes, and not all of them mean the sam
    - Files with readings (CSV): The company’s own software gathers the readings and leaves them here. It is the landing zone. Next: Takes each new file.
 3. **Raw**
    - Takes each new file (Auto Loader · every 4 hours): It is semi-streaming: every 4 hours it takes only the new files, and keeps control of the ones that were already loaded. Next: Keeps everything.
-   - Keeps everything (Billions of rows): Each reading is added as it arrived, without checking if it is repeated. Next: Leaves one per moment.
+   - Keeps everything (3 billion rows): Each reading is added as it arrived, without checking if it is repeated. Next: Leaves one per moment.
 4. **Bronze**
    - Leaves one per moment (Merge · upsert): The meter, the contract and the time identify each reading. If it already exists it is updated, and if it is new it is added. Next: Unique readings.
    - Unique readings (Every 5 minutes): The detail of each meter, with nothing repeated. The totals start from here. Next: Joins every 3 readings.
@@ -46,7 +46,7 @@ Each meter sends a loose value every 5 minutes, and not all of them mean the sam
    - Joins every 3 readings (Window functions): It takes the readings in order of time and turns them into consumption, with the rules of the business. Next: Consumption.
    - Consumption (Every 15 minutes): It is also loaded with upsert, so a correction doesn’t duplicate anything. Next: Adds by hour and day.
 6. **Gold**
-   - Adds by hour and day (Spark SQL · PySpark): It adds up the consumption by hour and by day. Next: Final consumption.
+   - Adds by hour and day (Spark SQL · PySpark): It goes from 15 minutes to the hour, and from the hour to the day. Next: Final consumption.
    - Final consumption (By hour and by day): The tables the business uses. Next: Calculates charges, Decides.
 7. **Control**
    - Runs each layer (Databricks Jobs): The jobs start each layer. Next: Takes each new file.
@@ -68,14 +68,14 @@ Each layer starts from one that was already checked. If a total doesn’t match,
 ## What was decided and why
 - **Keep everything first, and clean it later**: The raw layer receives each file without checking if it is repeated. If something doesn’t match later, the original is there to compare.
 - **The time of the reading is part of the ID**: The same meter can’t have two readings at the same moment. With the meter, the contract and the time, each reading is unique.
-- **Add up in steps**: From 5 to 15 minutes, and from there to the hour and the day. Each layer starts from one that was already checked.
+- **Add up in steps**: From 5 to 15 minutes, from 15 minutes to the hour and from the hour to the day. Each layer starts from one that was already checked.
 
 ## The hardest part
 To find where a number stopped matching. While the new pipeline was being built, the old one kept losing information, and I had to compare layer by layer and table by table until I reached the cause. Sometimes it was an aggregation, and sometimes the file had already arrived wrong.
 
 ## What went wrong and how it was solved
-- **A table with billions of rows**: The raw layer was heavy and hard to maintain. Bronze keeps only the unique readings, so the next layers work with less data.
-- **Homes that also produce energy**: Their meters measure in two directions. The rules separate what they take from the grid and what they give back.
+- **A table with 3 billion rows**: The raw layer was heavy and hard to maintain. Bronze keeps only the unique readings, so the next layers work with less data.
+- **Homes that also produce energy**: Their meters measure in two directions. One of the many rules separates what they take from the grid and what they give back.
 - **Changing a pipeline that is being used**: The changes went to production at night with GitLab, and the data was moved to the new tables.
 
 ## Components
@@ -121,14 +121,14 @@ To understand what each reading means before adding it up. If the rule is wrong,
 - **What it is used for**: to calculate charges with the real consumption by hour and by day, and for the dashboards the business uses to decide.
 - **How it was before**: information was lost, the aggregations weren’t the ones the business needed and the processes took a long time, because they didn’t take advantage of Spark’s parallel processing.
 - **What a meter sends**: a loose value every 5 minutes. To be useful, it has to be turned into accumulated consumption.
-- **The types of meter**: some only measure consumption. Others are in homes with solar energy, which take from the grid and also give back. Each type has its own rules.
+- **The types of meter**: some only measure consumption. Others are in homes with solar energy, which take from the grid and also give back. Each type has its own rules; separating the two directions is one of many.
 - **How the data arrives**: the company’s software leaves CSV files in S3, in the landing zone. Auto Loader takes each new file and controls which ones were already loaded.
 - **How often the data comes in**: the process is semi-streaming. The meters measure every 5 minutes, and Auto Loader runs every 4 hours and loads only the new files.
-- **The raw layer**: it keeps everything that arrives, without checking if it is repeated. It reached billions of rows, which made it heavy and hard to maintain.
+- **The raw layer**: it keeps everything that arrives, without checking if it is repeated. It reached 3 billion rows, which made it heavy and hard to maintain.
 - **The bronze layer**: it keeps the 5-minute detail, but with unique readings. The merge with upsert starts here.
 - **How a reading is identified**: by the meter, the contract and the time it was measured. A meter can’t have two readings at the same moment.
 - **The silver layer**: it joins every 3 readings into a 15-minute total, with the rules of the business. It is also loaded with upsert.
-- **The gold layer**: it has the totals by hour and by day that the business uses.
+- **The gold layer**: it has the totals the business uses. It goes from 15 minutes to the hour, and from the hour to the day.
 - **What it is calculated with**: Spark SQL and PySpark, with many window functions to control the totals at each stage.
 - **The hardest part**: to understand the business rules, and to find where a number stopped matching. It was compared layer by layer and table by table. Sometimes the cause was an aggregation and sometimes the file had already arrived wrong; then it was reported.
 - **Maintaining the tables**: many times data had to be corrected in raw or in bronze. They were the hardest to touch, because they have the most rows.

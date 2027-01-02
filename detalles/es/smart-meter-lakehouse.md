@@ -3,14 +3,14 @@
 - **Para qué se usan**: para calcular los cobros con el consumo real por hora y por día, y para los tableros con los que decide el negocio.
 - **Cómo era antes**: se perdía información, las agregaciones no eran las que el negocio necesitaba y los procesos tardaban mucho, porque no aprovechaban el procesamiento en paralelo de Spark.
 - **Qué manda un medidor**: un valor suelto cada 5 minutos. Para que sirva, hay que convertirlo en consumo acumulado.
-- **Los tipos de medidor**: unos solo miden consumo. Otros son de casas con energía solar, que consumen de la red y también le entregan. Cada tipo tiene sus reglas.
+- **Los tipos de medidor**: unos solo miden consumo. Otros son de casas con energía solar, que consumen de la red y también le entregan. Cada tipo tiene sus reglas; separar los dos sentidos es una de muchas.
 - **Cómo llegan los datos**: el software de la compañía deja archivos CSV en S3, en la zona de llegada. Auto Loader toma cada archivo nuevo y controla cuáles ya se cargaron.
 - **Cada cuánto entran los datos**: el proceso es semi-streaming. Los medidores miden cada 5 minutos, y Auto Loader corre cada 4 horas y carga solo los archivos nuevos.
-- **La capa raw**: guarda todo lo que llega, sin revisar si está repetido. Llegó a tener miles de millones de filas, y por eso era pesada y difícil de mantener.
+- **La capa raw**: guarda todo lo que llega, sin revisar si está repetido. Llegó a tener 3 mil millones de filas, y por eso era pesada y difícil de mantener.
 - **La capa bronze**: mantiene el detalle de cada 5 minutos, pero con lecturas únicas. Aquí empieza el merge con upsert.
 - **Cómo se identifica una lectura**: por el medidor, el contrato y la hora en que se midió. Un medidor no puede tener dos lecturas en el mismo momento.
 - **La capa silver**: junta cada 3 lecturas en una suma de 15 minutos, con las reglas del negocio. También se carga con upsert.
-- **La capa gold**: tiene las sumas por hora y por día que usa el negocio.
+- **La capa gold**: tiene las sumas que usa el negocio. De 15 minutos se pasa a la hora, y de la hora al día.
 - **Con qué se calcula**: Spark SQL y PySpark, con muchas window functions para controlar las sumas en cada etapa.
 - **Lo más difícil**: entender las reglas de negocio, y encontrar dónde dejaba de cuadrar un número. Se comparaba capa por capa y tabla por tabla. A veces la causa era una agregación y a veces el archivo ya había llegado mal; entonces se levantaba un reporte.
 - **El mantenimiento de las tablas**: muchas veces hubo que corregir datos en raw o en bronze. Eran las más difíciles de tocar, porque son las que más filas tienen.
