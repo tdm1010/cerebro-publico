@@ -12,7 +12,7 @@ Trabajo con: Data Engineering, Data Modeling, Data Pipelines, ETL, Databricks, U
 
 ## Dónde las he usado
 - **Databricks**: [[global-financial-lakehouse|Lakehouse financiero global]], [[ml-platform-for-virus-images|Plataforma de ML para imágenes de virus]], [[rag-for-complex-documents|RAG para documentos complejos]], [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]], [[mlops-orchestrator-on-databricks|Orquestador de MLOps en Databricks]]
-- **Unity Catalog**: [[global-financial-lakehouse|Lakehouse financiero global]]
+- **Unity Catalog**: [[global-financial-lakehouse|Lakehouse financiero global]], [[ml-platform-for-virus-images|Plataforma de ML para imágenes de virus]]
 - **Delta Lake**: [[smart-meter-lakehouse|Lakehouse de medidores inteligentes]], [[mlops-orchestrator-on-databricks|Orquestador de MLOps en Databricks]], [[collections-score|Score de cobranza]]
 - **PySpark**: [[global-financial-lakehouse|Lakehouse financiero global]], [[analytics-migration-to-databricks|Migración de analítica a Databricks]], [[contact-center-data-platform|Plataforma de datos para contact center]]
 - **Apache Airflow**: [[usdm-clinical-study-pipeline|Pipeline de estudios clínicos USDM]], [[pipeline-observability-agent|Agente de observabilidad de pipelines]]
