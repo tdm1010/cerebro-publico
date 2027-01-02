@@ -1,0 +1,17 @@
+- **My role**: developer, in charge of the code and the data architecture. I worked with a product manager, a manager and other developers, between 2024 and 2025. It was my first AI project.
+- **What was built**: a common data pipeline, made of modules, that adapts to different ways of turning documents into vectors. It is the base used to build a RAG in Databricks.
+- **Why make it to measure**: the company wanted full control of how its documents were prepared and of how precise the search was. With the tools of that time it was hard to turn a PDF, an Excel file or an HTML page into good vectors.
+- **How it was before**: it was a new development, to make use of the AI tools that were starting to come out. It didn’t replace another system.
+- **Which documents it reads**: PDF, Word, slides, Excel and all of the company’s Confluence.
+- **Where it runs**: everything is in Databricks. The modules run with Databricks Jobs, the data lives in Unity Catalog and the search is a Vector Search endpoint, which Databricks now calls AI Search.
+- **How images are handled**: an OCR takes the text out, so it can also be searched.
+- **How tables are handled**: each value stays with its row and its column. The tables in Word and PDF were one of the biggest challenges.
+- **How Confluence is handled**: each page is HTML. The models understood it, but it had to be filtered and cleaned first to leave only the content.
+- **How slides are handled**: what matters is putting the text in order. With loose or disordered sentences, the models didn’t understand the information well.
+- **What the metadata is for**: each passage is kept with data that describes it, to search faster.
+- **Which models were used**: Mistral and Llama, both to make the vectors and to answer.
+- **How a question works**: a model endpoint connects to the search, receives the passages that were found and answers with them.
+- **How precision was tested**: in several ways. One was unit tests: questions for which the right information was already known, to check if the search brought it.
+- **The hardest part**: to build, with Python and PySpark, custom vectors that reached the precision needed for the questions people asked.
+- **How far it went**: the team’s work was the pipeline. To show that it worked, a demo was made with Databricks Apps, where someone could ask and read the answer.
+- **What I learned**: the biggest challenge of a RAG is making the data coherent: cleaning it, keeping the context and putting the text in order before making the vectors.
