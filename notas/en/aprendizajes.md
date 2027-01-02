@@ -15,6 +15,7 @@ origen: pagina
 - Permissions belong in the data, not in the instructions you give the AI. ([[lakehouse-analyst-agent|Lakehouse Analyst Agent]])
 - When every decision cites its source, the gaps come to light. ([[data-lake-assessment-for-energy|Data Lake Assessment for Energy]])
 - Good data isn’t enough if the business can’t find it. ([[data-governance-for-a-fintech|Data Governance for a Fintech]])
+- I would agree on a single way to write the mapping from the first day. Ours started in Excel, moved to Markdown and ended as code with versions. The code should have come earlier. ([[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]])
 - Protect from deletion what it would hurt to lose. ([[multi-account-aws-landing-zone|Multi-Account AWS Landing Zone]])
 - Rehearse at home before asking the client for access. ([[finops-dashboards-on-aws|FinOps Dashboards on AWS]])
 - “Blocked” isn’t the same as “failed”. Mixing them up blames the app for something it didn’t do. ([[app-testing-agent|App Testing Agent]])

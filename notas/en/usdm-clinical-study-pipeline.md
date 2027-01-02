@@ -2,60 +2,86 @@
 id: usdm-clinical-study-pipeline
 tipo: proyecto
 titulo: USDM Clinical Study Pipeline
-resumen: 3 to 6 minutes per study
+resumen: Clinical studies in one standard model
 origen: pagina
 ---
 
 # USDM Clinical Study Pipeline
 
 ## What it is
-The documents of a clinical study had to be typed again before they could be shared. I built the process that reads them and turns them into standard digital data, with no new code for each study. I did it at EY.
+The data of each clinical study lived in PDFs and in tables that didn’t follow any standard. I designed the new model, based on USDM, and the daily process that fills it: it reads both sources, applies the rules and delivers each study ready to share. I did it at EY.
 
 ## Project facts
 - **Market**: Pharma, clinical research
 - **Company**: A pharmaceutical company, at EY
-- **Type of work**: Built
-- **My role**: I built the whole process
-- **Size**: 3 to 6 minutes for each run
-- **Who it helps**: Organizations that copy the same document into several systems
+- **Type of work**: Built and deployed
+- **My role**: I led the mapping, designed the architecture and built the process
+- **Size**: More than 100 tables and 1,000 variables in the standard
+- **Who it helps**: Organizations that need to share complex data with others
 
 ## The challenge
-The documents of a clinical study had to be typed again before they could be shared.
+A company with many clinical studies received their data from an external service and kept it in tables of its own. Those tables had no documentation and didn’t follow any industry standard, and part of the information was only in PDFs. Sharing a study meant explaining first how to read it.
 
 ## What I did
-- I built the whole process, from the document to the data.
-- I used the industry’s official standard as the model.
-- I made it work for new studies with no new code.
-- If a piece of data is missing, the process says so instead of making it up.
+- I led the mapping for months, with a person from the business: where each piece of data in the standard comes from and which rule applies to it.
+- I designed a simulator that showed the files and tables we would get, before building the final process.
+- I designed the data architecture and the new model, based on USDM.
+- I built the daily process: it reads, transforms, reviews and delivers each study.
+- I deployed it with Jenkins, with its permissions and libraries.
 
 ## Architecture, step by step
-1. **Source**
-   - The study document (Clinical protocol): It describes the study for people: arms, visits, activities and who can take part. Next: Runs step by step.
-2. **The process**
-   - Runs step by step (Apache Airflow): It runs each step in order, on its own. Next: Takes each part to its place.
-   - Takes each part to its place (Python): Conversion rules move each part of the document to its place in the standard. They are the same for every study. Next: If something is missing, it says so.
-3. **Review**
-   - If something is missing, it says so: An empty value stays empty and is reported. It is never made up. Next: The study, as data.
-4. **Standard**
-   - The study, as data (CDISC USDM): The industry standard that describes a clinical study so systems can read it on their own. Next: Ready to share.
-5. **Ready**
-   - Ready to share (3 to 6 minutes): Nobody has to type it again, and two studies can be compared.
+1. **Control**
+   - Directs each step (Apache Airflow): It runs every day: it reads, transforms, reviews and delivers, in that order. Next: Knows which studies to process.
+   - Knows which studies to process (Control tables): They keep the list of studies, the schedule and the record of each run. That way it doesn’t rebuild everything each time. Next: The study PDFs, The earlier tables.
+2. **Sources**
+   - The study PDFs (Amazon S3): The documents that describe each study for people. Part of the information is only here. Next: Reads each PDF.
+   - The earlier tables (Amazon Redshift): Another process already filled them with what an external service delivers by API. They had no documentation and didn’t follow the standard. Next: Builds each entity.
+3. **Construction**
+   - Reads each PDF (Python): It finds the section it needs and turns the tables in the document into data. Next: Builds each entity.
+   - Builds each entity (Python): There is one builder for each entity of the standard. Each one knows where its data comes from and which rules apply. Next: Reviews before delivering.
+   - Translates to official codes (CDISC): Lookup tables that turn a country, a visit or a type of medicine into its code in the standard. Next: Builds each entity.
+4. **Review**
+   - Reviews before delivering (Quality rules): It checks that the data is consistent and follows the business rules. If a value is missing, it stays empty and is reported. Next: A file to share, Tables to query.
+5. **Delivery**
+   - A file to share (USDM JSON in Amazon S3): The full study in the standard format, so another system can read it.
+   - Tables to query (USDM model in Amazon Redshift): The new model, with more than 100 tables based on the standard.
 
 ## Across the whole system
-- It runs in the cloud (AWS)
+- Each version is installed the same way, with its permissions (Jenkins)
+- Each run leaves a record (Monitoring tables)
 - A new study needs no new code
 
 ## Why it is built this way
-Every document is taken to the same standard. That is why a new study needs no new code.
+The standard is organized by entities, so the process is too. Each entity has its own builder: if a rule changes, you change one part and not the whole process.
+
+## What was decided and why
+- **A new model, and not a patch on the old one**: The earlier tables weren’t designed around a standard. The new model follows USDM from the start and takes from the old one only the data.
+- **Simulate before building**: With a model this large, it’s hard to agree on something nobody can see. The simulator produced sample JSON files and tables in Excel, and we reviewed the rules on those.
+- **One builder for each entity**: Each part of the standard has its own rules and its own versions. It can be corrected and tested without touching the others.
+- **Process only what’s needed**: A master table says which studies are active. Without it, each run would rebuild or update everything.
+- **Two deliveries with the same content**: The JSON file is for sharing with other systems. The tables are for querying.
+
+## The hardest part
+Understanding the model. USDM has more than 100 tables and more than 1,000 variables, and I had no background in clinical studies. It was also the first time I saw a model of instances: the same table can hold the country of a study, the address of an organization or the place of a visit. I had to stop thinking in tables and start thinking in what each row represents.
+
+## What went wrong and how it was solved
+- **The earlier tables had no documentation**: We went field by field, with a person from the business, until we knew what each one meant and where it belonged in the standard.
+- **The same idea came written in many ways**: A study can run in a country, a region or the whole world, and each one has its official code. I built lookup tables that translate each value: places, visits, groups, conditions and types of medicine.
+- **The rules changed along the way**: The mapping took months and each review moved something. I designed version control for the changes, so we always knew which rule was current.
 
 ## Components
-- **Apache Airflow**: Runs each step in order, on its own.
+- **Apache Airflow**: Runs the process every day, step by step.
 - **CDISC USDM**: The industry standard that describes a clinical study as data.
-- **Conversion rules**: Put each part of the document in its place in the standard.
-- **AWS**: The cloud where the process runs.
+- **Python**: Reads the PDFs, applies the rules and builds each entity.
+- **Amazon S3**: Keeps the PDFs that come in and the JSON files that go out.
+- **Amazon Redshift**: Has the earlier tables and the new model.
+- **Jenkins**: Installs each version with its settings and permissions.
 
 ## Result
-Each study takes 3 to 6 minutes and is ready to share.
+The studies now live in one standard model that updates on its own. They can be shared inside and outside the company, and whoever receives them can understand the full information.
+
+## What I learned
+I would agree on a single way to write the mapping from the first day. Ours started in Excel, moved to Markdown and ended as code with versions. The code should have come earlier.
 
 ## From a document to data that systems read
 | To… | With a document | With USDM |
@@ -64,6 +90,21 @@ Each study takes 3 to 6 minutes and is ready to share.
 | Compare two studies | Read both side by side | Compare the same field in both |
 | Add a new study | Start over | Run the same process |
 | Know what is missing | Someone has to notice | The process reports it |
+
+## One table, several meanings
+| The row describes… | What it says | What it’s used for |
+|---|---|---|
+| A study | Country, region or whole world | Know where it runs |
+| An organization | Its address | Know who takes part |
+| A visit | The place | Know where each person goes |
+
+## How the mapping evolved
+| Stage | What it was good for | What it lacked |
+|---|---|---|
+| Excel | Agree on the rules with the business | Following the changes |
+| Markdown | Write each rule with its reason | Proving the rule worked |
+| Simulator in code | See the result of each rule | Running every day on its own |
+| Daily process | Apply the same rules to every study | Nothing: this is how it stayed |
 
 ## What the standard describes
 | Part of the study | In plain words |
@@ -75,12 +116,25 @@ Each study takes 3 to 6 minutes and is ready to share.
 | Objectives | What the study wants to answer |
 
 ## In more detail
-- **What USDM is**: the Unified Study Definitions Model, from CDISC. It describes the design of a clinical study (arms, visits, activities, eligibility criteria and objectives) as data and not as a document, so systems can read it on their own. It came out of the Digital Data Flow initiative by CDISC and TransCelerate, and version 4.0 includes the elements of the ICH M11 protocol.
-- **Why it matters**: a study's definition can be shared and reused without retyping it, and two studies can be compared.
-- **Why an empty field is good news**: In clinical data, a made-up value is worse than a missing one. If the document doesn’t say something, the field stays empty and is reported to someone who can fill it in. That way you know what is known and what isn’t.
+- **What USDM is**: the Unified Study Definitions Model, by CDISC. It describes the design of a clinical study (groups, visits, activities, criteria to take part and objectives) as data and not as a document, so systems can read it on their own. It came out of the Digital Data Flow initiative, by CDISC and TransCelerate, and version 4.0 includes the protocol elements of ICH M11.
+- **My role**: I led the mapping for months with a person from the business, who helped decide what each piece of data meant. The architecture design, the simulator, the process and its deployment were mine.
+- **How it was before**: an external service delivered the study data by API, with its own structure. A process kept it in the company’s own tables, with no documentation and without following a standard. Another part of the information was only in the PDFs.
+- **The mapping**: for each piece of data in the standard there were three questions: where it comes from, which rule transforms it and which official code it takes. It started in Excel, moved to Markdown and ended as code, with versions for each entity.
+- **The simulator**: a program that applied the rules agreed so far and produced samples of the JSON files and of the tables, in Excel. It let the business review results and not descriptions. The shape of the final process came from it.
+- **One run, step by step**: Airflow starts the process every day. The control tables say which studies are due. The process reads the earlier tables in Redshift and the PDFs in S3. Each builder puts its entity together with its rules and codes. Then quality is reviewed, and the JSON file goes to S3 and the tables of the new model to Redshift.
+- **How it reads the PDFs**: it looks in each document for the section it needs, takes the text and the tables, and turns those tables into structured data. From there they go to the builder that uses them.
+- **A model of instances**: in a common model, each table is about one thing. Here the same table of places can hold where a study runs, the address of an organization or the place of a visit. Each row is an instance, and you have to know what it belongs to in order to read it right.
+- **The official codes**: the standard doesn’t accept just any text. A country, a region, a visit, a change to the protocol or a type of medicine has its code, and the codes change version too. That’s why there are lookup tables that translate each value.
+- **An invented example**: one value says “Mexico and Canada” and another says “worldwide”. The first becomes two countries, each with its code. The second is a global scope, with a different code. If both were kept as text, another system couldn’t compare them.
+- **What it does if a value is missing**: it leaves it empty and reports it to whoever can fill it. In clinical data, a made-up value is worse than a missing one.
+- **The control tables**: a master list says which studies are active, another keeps the schedule and others record how each run went. That way it doesn’t rebuild everything each time, and you can find out what happened on a given day.
+- **How it’s installed**: Jenkins builds each version with its input variables, its libraries and the permissions it needs on S3 and Redshift.
+- **Why a new model**: adapting the earlier tables would have kept their structure, which wasn’t meant for sharing. The new model takes the data from them and follows the standard in everything else.
+- **Why it matters**: the definition of a study can be shared and reused without explaining first how to read it, and two studies can be compared field by field.
+- **What I would do differently**: a clearer mapping from the start, with a single format and versions from day one.
 
 ## Tools
-CDISC USDM · Apache Airflow · AWS
+CDISC USDM · Apache Airflow · Python · AWS · Amazon S3 · Amazon Redshift · Jenkins
 
 ## See also
 - [[smart-meter-lakehouse|Smart Meter Lakehouse]]

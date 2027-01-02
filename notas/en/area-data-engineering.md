@@ -11,7 +11,7 @@ origen: pagina
 Bring data together, clean it and make it reliable.
 
 Projects in this area:
-- [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: 3 to 6 minutes per study
+- [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: Clinical studies in one standard model
 - [[smart-meter-lakehouse|Smart Meter Lakehouse]]: A US power company
 - [[global-financial-lakehouse|Global Financial Lakehouse]]: A new platform, the same numbers
 - [[contact-center-data-platform|Contact Center Data Platform]]: Every campaign, with the same numbers

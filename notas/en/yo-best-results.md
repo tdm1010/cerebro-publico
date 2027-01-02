@@ -13,9 +13,9 @@ The ones I’m proudest of have a number behind them.
 
 - **−54%** cost of an AI model
 - **1 day** for a process that took 4 weeks
-- **3 to 6 min** to turn a clinical study into standard data
+- **100+** tables in the standard clinical study model I built
 
 See also:
 - [[llm-evaluation-for-voice-ai|LLM Evaluation for Voice AI]]: Cheaper and almost twice as fast
 - [[analytics-migration-to-databricks|Analytics Migration to Databricks]]: From 4 weeks to 1 day
-- [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: 3 to 6 minutes per study
+- [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: Clinical studies in one standard model

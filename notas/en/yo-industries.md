@@ -11,6 +11,6 @@ origen: pagina
 Pharma, health, energy, credit and finance, consumer goods, e-commerce, pharmacies, education, agricultural technology, cybersecurity, contact centers, software and logistics. Three examples:
 
 See also:
-- [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: 3 to 6 minutes per study
+- [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: Clinical studies in one standard model
 - [[smart-meter-lakehouse|Smart Meter Lakehouse]]: A US power company
 - [[real-time-credit-scoring|Real-Time Credit Scoring]]: For people with no credit history

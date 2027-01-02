@@ -12,5 +12,5 @@ origen: pagina
 Diseño soluciones de datos, nube e IA para empresas grandes de farma y energía, con equipos en EE. UU. e India. Algo de lo que he hecho ahí:
 
 - **6** desarrolladores a los que guío
-- **3 a 6 min** para pasar un estudio clínico a datos estándar
+- **Más de 100** tablas en el modelo estándar de estudios clínicos que construí
 - **Minutos** en lugar de 2 horas para explicar una falla (prueba de concepto)
