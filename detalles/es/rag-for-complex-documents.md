@@ -1,0 +1,18 @@
+- **Mi papel**: desarrollador, a cargo del código y de la arquitectura de datos. Trabajé con una Product Manager, un manager y otros desarrolladores, entre 2024 y 2025. Fue mi primer proyecto de IA.
+- **Qué se construyó**: un pipeline de datos común, hecho por módulos, que se adapta a distintas formas de convertir documentos en vectores. Es la base con la que se arma un RAG en Databricks.
+- **Por qué hacerlo a la medida**: la empresa quería tener el control total de cómo se preparaban sus documentos y de la precisión de la búsqueda. Con las herramientas de ese momento era difícil convertir bien en vectores un PDF, un Excel o una página HTML.
+- **Cómo era antes**: era un desarrollo nuevo, para aprovechar las herramientas de IA que empezaban a salir. No reemplazó a otro sistema.
+- **Qué documentos lee**: PDF, Word, presentaciones, Excel y todo el Confluence de la empresa.
+- **Dónde corre**: todo está en Databricks. Los módulos corren con Databricks Jobs, los datos viven en Unity Catalog y la búsqueda es un endpoint de Vector Search, que hoy Databricks llama AI Search.
+- **Para qué se usó LangChain**: para unir todas las piezas en el código: los lectores, el corte del texto, los vectores, la búsqueda y el modelo que contesta.
+- **Cómo se tratan las imágenes**: un OCR saca el texto, para que también se pueda buscar.
+- **Cómo se tratan las tablas**: cada dato se queda con su renglón y su columna. Las tablas de Word y PDF fueron uno de los retos más grandes.
+- **Cómo se trata Confluence**: cada página es HTML. Los modelos lo entendían, pero había que filtrarlo y limpiarlo antes para dejar solo el contenido.
+- **Cómo se tratan las presentaciones**: lo importante es ordenar el texto. Con oraciones sueltas o desordenadas, los modelos no entendían bien la información.
+- **Para qué son los metadatos**: cada párrafo se guarda con datos que lo describen, para buscar más rápido.
+- **Qué modelos se usaron**: Mistral y Llama, los dos para hacer los vectores y para contestar.
+- **Cómo se pregunta**: un model endpoint se conecta con la búsqueda, recibe los párrafos encontrados y contesta con ellos.
+- **Cómo se probó la precisión**: de varias maneras. Una fue con pruebas unitarias: preguntas de las que ya se sabía cuál era la información correcta, para revisar si la búsqueda la traía.
+- **Lo más complicado**: lograr con Python y PySpark una vectorización a la medida que llegara a la precisión necesaria para las preguntas que se hacían.
+- **Hasta dónde llegó**: el trabajo del equipo era el pipeline. Para mostrar que funcionaba se hizo un demo con Databricks Apps, donde se podía preguntar y leer la respuesta.
+- **Qué aprendí**: el reto mayor de un RAG es darle coherencia a los datos: limpiar, conservar el contexto y ordenar el texto antes de hacer los vectores.
