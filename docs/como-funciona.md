@@ -54,8 +54,8 @@ El cerebro tiene hoy esto:
 | --- | --- |
 | Notas en cada idioma | 104 |
 | Proyectos | 52 |
-| Enlaces entre notas | 519 |
-| Dibujos y tablas que el agente puede pedir | 298 |
+| Enlaces entre notas | 520 |
+| Dibujos y tablas que el agente puede pedir | 301 |
 | Temas con su lista completa | 15 |
 
 <!-- /auto -->

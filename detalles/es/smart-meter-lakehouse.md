@@ -1,0 +1,19 @@
+- **Mi papel**: ingeniero de datos, parte de un equipo. Diseñé el pipeline nuevo completo y di soporte al anterior mientras se construía. Fue mi primer proyecto en EY, de diciembre de 2023 a octubre de 2024.
+- **De quién son los datos**: de una compañía que vende luz y gas. El nombre es confidencial. Cada hogar con contrato tiene un medidor.
+- **Para qué se usan**: para calcular los cobros con el consumo real por hora y por día, y para los tableros con los que decide el negocio.
+- **Cómo era antes**: se perdía información, las agregaciones no eran las que el negocio necesitaba y los procesos tardaban mucho, porque no aprovechaban el procesamiento en paralelo de Spark.
+- **Qué manda un medidor**: un valor suelto cada 5 minutos. Para que sirva, hay que convertirlo en consumo acumulado.
+- **Los tipos de medidor**: unos solo miden consumo. Otros son de casas con energía solar, que consumen de la red y también le entregan. Cada tipo tiene sus reglas.
+- **Cómo llegan los datos**: el software de la compañía deja archivos CSV en S3, en la zona de llegada. Auto Loader toma cada archivo nuevo y controla cuáles ya se cargaron.
+- **La capa raw**: guarda todo lo que llega, sin revisar si está repetido. Llegó a tener miles de millones de filas, y por eso era pesada y difícil de mantener.
+- **La capa bronze**: mantiene el detalle de cada 5 minutos, pero con lecturas únicas. Aquí empieza el merge con upsert.
+- **Cómo se identifica una lectura**: por el medidor, el contrato y la hora en que se midió. Un medidor no puede tener dos lecturas en el mismo momento.
+- **La capa silver**: junta cada 3 lecturas en una suma de 15 minutos, con las reglas del negocio. También se carga con upsert.
+- **La capa gold**: tiene las sumas por hora y por día que usa el negocio.
+- **Con qué se calcula**: Spark SQL y PySpark, con muchas window functions para controlar las sumas en cada etapa.
+- **Lo más difícil**: entender las reglas de negocio, y encontrar dónde dejaba de cuadrar un número. Se comparaba capa por capa y tabla por tabla. A veces la causa era una agregación y a veces el archivo ya había llegado mal; entonces se levantaba un reporte.
+- **El mantenimiento de las tablas**: muchas veces hubo que corregir datos en raw o en bronze. Eran las más difíciles de tocar, porque son las que más filas tienen.
+- **Cómo salían los cambios**: con GitLab, tanto el código como los jobs. Las salidas a producción eran de noche: corregir datos, probar versiones nuevas del pipeline, agregar columnas y mover datos a tablas nuevas.
+- **El resultado**: el pipeline nuevo terminó con éxito y los tickets por datos incorrectos bajaron mucho. No hay una cifra pública de cuánto.
+- **Reconocimiento**: al terminar me nombraron colaborador MVP del proyecto.
+- **Qué aprendí**: con este proyecto mejoré en ingeniería y arquitectura de datos. Lo primero es entender qué significa cada lectura, antes de sumarla.
