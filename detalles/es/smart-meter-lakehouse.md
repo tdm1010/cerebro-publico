@@ -5,6 +5,7 @@
 - **Qué manda un medidor**: un valor suelto cada 5 minutos. Para que sirva, hay que convertirlo en consumo acumulado.
 - **Los tipos de medidor**: unos solo miden consumo. Otros son de casas con energía solar, que consumen de la red y también le entregan. Cada tipo tiene sus reglas.
 - **Cómo llegan los datos**: el software de la compañía deja archivos CSV en S3, en la zona de llegada. Auto Loader toma cada archivo nuevo y controla cuáles ya se cargaron.
+- **Cada cuánto entran los datos**: el proceso es semi-streaming. Los medidores miden cada 5 minutos, y Auto Loader corre cada 4 horas y carga solo los archivos nuevos.
 - **La capa raw**: guarda todo lo que llega, sin revisar si está repetido. Llegó a tener miles de millones de filas, y por eso era pesada y difícil de mantener.
 - **La capa bronze**: mantiene el detalle de cada 5 minutos, pero con lecturas únicas. Aquí empieza el merge con upsert.
 - **Cómo se identifica una lectura**: por el medidor, el contrato y la hora en que se midió. Un medidor no puede tener dos lecturas en el mismo momento.

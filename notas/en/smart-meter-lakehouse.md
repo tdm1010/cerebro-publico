@@ -16,7 +16,7 @@ The meters of an energy company send a reading every 5 minutes. The totals didn�
 - **Company**: An electricity and gas company, at EY
 - **Type of work**: Taken to production. December 2023 to October 2024
 - **My role**: Data engineer, in charge of the design of the new pipeline
-- **Size**: Billions of rows in the largest table
+- **Size**: Billions of rows in the largest table, with new data every 4 hours
 - **Who it helps**: Businesses with sensors, meters or machines that measure all day
 
 ## The challenge
@@ -37,7 +37,7 @@ Each meter sends a loose value every 5 minutes, and not all of them mean the sam
 2. **Amazon S3**
    - Files with readings (CSV): The company’s own software gathers the readings and leaves them here. It is the landing zone. Next: Takes each new file.
 3. **Raw**
-   - Takes each new file (Auto Loader): It keeps control of the files that were already loaded and only takes the new ones. Next: Keeps everything.
+   - Takes each new file (Auto Loader · every 4 hours): It is semi-streaming: every 4 hours it takes only the new files, and keeps control of the ones that were already loaded. Next: Keeps everything.
    - Keeps everything (Billions of rows): Each reading is added as it arrived, without checking if it is repeated. Next: Leaves one per moment.
 4. **Bronze**
    - Leaves one per moment (Merge · upsert): The meter, the contract and the time identify each reading. If it already exists it is updated, and if it is new it is added. Next: Unique readings.
@@ -80,7 +80,7 @@ To find where a number stopped matching. While the new pipeline was being built,
 
 ## Components
 - **Amazon S3**: Where the files with the readings arrive, in CSV.
-- **Auto Loader**: Takes each new file and keeps control of which ones were already loaded.
+- **Auto Loader**: Every 4 hours it takes the new files and keeps control of which ones were already loaded (semi-streaming).
 - **Merge / upsert**: Updates what already exists and adds what is new, with no repeated readings.
 - **Window functions**: Add up groups of readings in order of time.
 - **Spark SQL · PySpark**: The rules of the business, written as code.
@@ -123,6 +123,7 @@ To understand what each reading means before adding it up. If the rule is wrong,
 - **What a meter sends**: a loose value every 5 minutes. To be useful, it has to be turned into accumulated consumption.
 - **The types of meter**: some only measure consumption. Others are in homes with solar energy, which take from the grid and also give back. Each type has its own rules.
 - **How the data arrives**: the company’s software leaves CSV files in S3, in the landing zone. Auto Loader takes each new file and controls which ones were already loaded.
+- **How often the data comes in**: the process is semi-streaming. The meters measure every 5 minutes, and Auto Loader runs every 4 hours and loads only the new files.
 - **The raw layer**: it keeps everything that arrives, without checking if it is repeated. It reached billions of rows, which made it heavy and hard to maintain.
 - **The bronze layer**: it keeps the 5-minute detail, but with unique readings. The merge with upsert starts here.
 - **How a reading is identified**: by the meter, the contract and the time it was measured. A meter can’t have two readings at the same moment.

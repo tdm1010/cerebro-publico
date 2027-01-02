@@ -5,6 +5,7 @@
 - **What a meter sends**: a loose value every 5 minutes. To be useful, it has to be turned into accumulated consumption.
 - **The types of meter**: some only measure consumption. Others are in homes with solar energy, which take from the grid and also give back. Each type has its own rules.
 - **How the data arrives**: the company’s software leaves CSV files in S3, in the landing zone. Auto Loader takes each new file and controls which ones were already loaded.
+- **How often the data comes in**: the process is semi-streaming. The meters measure every 5 minutes, and Auto Loader runs every 4 hours and loads only the new files.
 - **The raw layer**: it keeps everything that arrives, without checking if it is repeated. It reached billions of rows, which made it heavy and hard to maintain.
 - **The bronze layer**: it keeps the 5-minute detail, but with unique readings. The merge with upsert starts here.
 - **How a reading is identified**: by the meter, the contract and the time it was measured. A meter can’t have two readings at the same moment.
