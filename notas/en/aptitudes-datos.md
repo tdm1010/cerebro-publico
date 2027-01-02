@@ -21,6 +21,7 @@ I work with: Data Engineering, Data Modeling, Data Pipelines, ETL, Databricks, U
 - **Apache Iceberg**: [[lakehouse-analyst-agent|Lakehouse Analyst Agent]], [[data-lake-assessment-for-energy|Data Lake Assessment for Energy]], [[pharmacy-data-platform|Pharmacy Data Platform]], [[lost-order-alerts|Lost Order Alerts]], [[point-of-sale-that-works-offline|Point of Sale that Works Offline]]
 - **AWS Glue**: [[e-commerce-data-lake|E-commerce Data Lake]], [[data-governance-for-a-fintech|Data Governance for a Fintech]], [[real-time-credit-scoring|Real-Time Credit Scoring]], [[encrypted-credit-scoring-api|Encrypted Credit Scoring API]], [[pharmacy-data-platform|Pharmacy Data Platform]]
 - **Amazon Athena**: [[lakehouse-analyst-agent|Lakehouse Analyst Agent]], [[e-commerce-data-lake|E-commerce Data Lake]], [[pharmacy-data-platform|Pharmacy Data Platform]], [[finops-dashboards-on-aws|FinOps Dashboards on AWS]], [[lost-order-alerts|Lost Order Alerts]]
+- **Amazon EMR**: [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]
 - **Data Quality**: [[data-governance-for-a-fintech|Data Governance for a Fintech]], [[one-version-of-the-truth|One Version of the Truth]]
 - **SQL**: [[lakehouse-analyst-agent|Lakehouse Analyst Agent]], [[smart-meter-lakehouse|Smart Meter Lakehouse]], [[electricity-market-forecasting|Electricity Market Forecasting]], [[electricity-market-data-automation|Electricity Market Data Automation]], [[finops-dashboards-on-aws|FinOps Dashboards on AWS]]
 - **Power BI**: [[sales-data-warehouse|Sales Data Warehouse]]

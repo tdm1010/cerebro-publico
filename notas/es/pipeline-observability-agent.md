@@ -34,7 +34,7 @@ Un proceso de datos puede fallar de dos formas. A veces se detiene y salta una a
    - Crea datos de prueba (AWS Lambda): No había una fuente que se pudiera usar, así que se construyó una. Esta función contesta con datos inventados, buenos o con una falla a propósito. Sigue: Los entrega.
    - Los entrega (API Gateway): La puerta de esa fuente. El proceso pide aquí los datos, como lo haría con un sistema de verdad, y los recibe en JSON. Sigue: Dirige cada paso.
 2. **Quien dirige**
-   - Dirige cada paso (Apache Airflow, en Docker): Pide los datos, guarda cada tabla por separado y arranca cada paso en su orden. También despierta al agente. Sigue: Datos como llegan, Despierta al agente.
+   - Dirige cada paso (Apache Airflow, en Docker): Pide los datos, guarda cada tabla por separado y arranca cada paso en su orden. También despierta al agente. Sigue: Datos como llegan, Corrige los tipos, Despierta al agente.
 3. **El proceso de datos**
    - Datos como llegan (Amazon S3): La primera parada. Cada tabla se guarda tal como vino, para poder volver siempre al original. Sigue: Corrige los tipos, Razona la causa.
    - Corrige los tipos (EMR Serverless): Un trabajo de Spark convierte textos en fechas y números, y hace la limpieza básica. Se apaga al terminar. Sigue: Datos limpios, Registros y código.

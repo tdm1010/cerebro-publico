@@ -34,7 +34,7 @@ A data process can fail in two ways. Sometimes it stops and an alert goes off. O
    - Creates test data (AWS Lambda): There was no source we could use, so we built one. This function answers with invented data, good or with a failure on purpose. Next: Hands them over.
    - Hands them over (API Gateway): The door to that source. The process asks for the data here, the way it would with a real system, and gets it as JSON. Next: Directs each step.
 2. **The conductor**
-   - Directs each step (Apache Airflow, in Docker): It asks for the data, saves each table separately and starts each step in its order. It also wakes the agent up. Next: Data as it arrives, Wakes the agent up.
+   - Directs each step (Apache Airflow, in Docker): It asks for the data, saves each table separately and starts each step in its order. It also wakes the agent up. Next: Data as it arrives, Fixes the types, Wakes the agent up.
 3. **The data process**
    - Data as it arrives (Amazon S3): The first stop. Each table is saved exactly as it came, so you can always go back to the original. Next: Fixes the types, Reasons about the cause.
    - Fixes the types (EMR Serverless): A Spark job turns text into dates and numbers, and does the basic cleaning. It switches off when it finishes. Next: Clean data, Logs and code.

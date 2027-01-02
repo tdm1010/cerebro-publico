@@ -30,25 +30,31 @@ A company with many clinical studies received their data from an external servic
 - I took it to production with Jenkins, with its permissions and libraries.
 
 ## Architecture, step by step
-1. **Control**
-   - Directs each step (Apache Airflow): It runs every day: it reads, transforms, reviews and delivers, in that order. Next: Knows which studies to process.
-   - Knows which studies to process (Control tables): They keep the list of studies, the schedule and the record of each run. That way it doesn’t rebuild everything each time. Next: The study PDFs, The earlier tables.
-2. **Sources**
-   - The study PDFs (Amazon S3): The documents that describe each study for people. Part of the information is only here. Next: Reads each PDF.
-   - The earlier tables (Amazon Redshift): Another process already filled them with what an external service delivers by API. They had no documentation and didn’t follow the standard. Next: Builds each entity.
-3. **Construction**
+1. **Deployment**
+   - Installs each version (Jenkins): It builds each version of the job with its input variables, its libraries and the permissions it needs on S3 and Redshift. Next: New process.
+2. **External service**
+   - Delivers the studies (API): A service outside the company delivered the data of each study, and its changes, with its own structure. Next: Earlier process.
+3. **Apache Airflow**
+   - New process (Runs every day): It starts the job in EMR and takes care of the order: choose, read, build, review and deliver. Next: Chooses the studies.
+   - Earlier process (It asks the API for data): It asks the external service for the data and fills the earlier tables. The new process reads from there. Next: Earlier model.
+4. **Support tables**
+   - Control tables (Studies, schedule and runs): They keep the list of studies, the schedule and the record of each run. That way it doesn’t rebuild everything each time. Next: Chooses the studies.
+   - Official codes (CDISC): Lookup tables that turn a country, a visit or a type of medicine into its code in the standard. Next: Builds each entity.
+5. **Amazon S3**
+   - The study PDFs (Documents): The documents that describe each study for people. Part of the information is only here. Next: Reads each PDF.
+   - A file to share (USDM JSON): The full study in the standard format, so another system can read it.
+6. **Amazon EMR**
+   - Chooses the studies (Python): It checks the control tables to know which studies are due in this run. Next: Reads each PDF.
    - Reads each PDF (Python PDF libraries): It finds the section it needs and turns the tables in the document into data. Next: Builds each entity.
-   - Builds each entity (Python): There is one builder for each entity of the standard. Each one knows where its data comes from and which rules apply. Next: Reviews before delivering.
-   - Translates to official codes (CDISC): Lookup tables that turn a country, a visit or a type of medicine into its code in the standard. Next: Builds each entity.
-4. **Review**
-   - Reviews before delivering (Quality rules): It checks that the data is consistent and follows the business rules. If a value is missing, it stays empty and is reported. Next: A file to share, Tables to query.
-5. **Delivery**
-   - A file to share (USDM JSON in Amazon S3): The full study in the standard format, so another system can read it.
-   - Tables to query (USDM model in Amazon Redshift): The new model, with more than 100 tables based on the standard.
+   - Builds each entity (One builder per entity): It joins what came from the PDF with the earlier model. Each builder knows where its data comes from, which rules apply and which official code it needs. Next: Reviews the data.
+   - Reviews the data (Quality rules): It checks that the data is consistent and follows the business rules. If a value is missing, it stays empty and is reported. Next: Delivers the study.
+   - Delivers the study (File and tables): It writes the same study in two places: a file in S3 to share it and the tables of the new model in Redshift to query it. Next: A file to share, New USDM model.
+7. **Amazon Redshift**
+   - Earlier model (Tables without the standard): The tables the earlier process fills. They had no documentation and didn’t follow the standard, but the data was there. Next: Builds each entity.
+   - New USDM model (More than 100 tables): The new model, based completely on the standard. It is filled from the earlier one and from the PDFs.
 
 ## Across the whole system
-- Each version is installed the same way, with its permissions (Jenkins)
-- Each run leaves a record (Monitoring tables)
+- Each run leaves a record (Control tables)
 - A new study needs no new code
 
 ## Why it is built this way
@@ -70,7 +76,8 @@ Understanding the model. USDM has more than 100 tables and more than 1,000 varia
 - **The rules changed along the way**: The mapping took months and each review moved something. I designed version control for the changes, so we always knew which rule was current.
 
 ## Components
-- **Apache Airflow**: Runs the process every day, step by step.
+- **Apache Airflow**: Starts the process every day and takes care of the order.
+- **Amazon EMR**: Where the whole job runs: read, build, review and deliver.
 - **CDISC USDM**: The industry standard that describes a clinical study as data.
 - **Python**: Reads the PDFs, applies the rules and builds each entity.
 - **Amazon S3**: Keeps the PDFs that come in and the JSON files that go out.
@@ -121,7 +128,9 @@ I would agree on a single way to write the mapping from the first day. Ours star
 - **How it was before**: an external service delivered the study data by API, with its own structure. A process kept it in the company’s own tables, with no documentation and without following a standard. Another part of the information was only in the PDFs.
 - **The mapping**: for each piece of data in the standard there were three questions: where it comes from, which rule transforms it and which official code it takes. It started in Excel, moved to Markdown and ended as code, with versions for each entity.
 - **The simulator**: a program that applied the rules agreed so far and produced samples of the JSON files and of the tables, in Excel. It let the business review results and not descriptions. The shape of the final process came from it.
-- **One run, step by step**: Airflow starts the process every day. The control tables say which studies are due. The process reads the earlier tables in Redshift and the PDFs in S3. Each builder puts its entity together with its rules and codes. Then quality is reviewed, and the JSON file goes to S3 and the tables of the new model to Redshift.
+- **Where each thing runs**: Airflow directs and Amazon EMR executes. The whole job runs in EMR: choosing the studies, reading the PDFs, building each entity, reviewing and delivering. S3 has the PDFs and the JSON files. Redshift has the earlier model and the new USDM model.
+- **The two Airflow processes**: the earlier one was already there; it asks the external service for the data and fills the earlier Redshift tables. The new one is the one I designed: it reads that earlier model and the PDFs, and builds the new model.
+- **One run, step by step**: Airflow starts the job in EMR every day. The control tables say which studies are due. The process reads the earlier tables in Redshift and the PDFs in S3. Each builder puts its entity together with its rules and codes. Then quality is reviewed, and the JSON file goes to S3 and the tables of the new model to Redshift.
 - **How it reads the PDFs**: with Python PDF libraries, with no special service. It looks in each document for the section it needs, takes the text and the tables, and turns those tables into structured data. From there they go to the builder that uses them.
 - **A model of instances**: in a common model, each table is about one thing. Here the same table of places can hold where a study runs, the address of an organization or the place of a visit. Each row is an instance, and you have to know what it belongs to in order to read it right.
 - **The official codes**: the standard doesn’t accept just any text. A country, a region, a visit, a change to the protocol or a type of medicine has its code, and the codes change version too. That’s why there are lookup tables that translate each value.
@@ -135,7 +144,7 @@ I would agree on a single way to write the mapping from the first day. Ours star
 - **What I would do differently**: a clearer mapping from the start, with a single format and versions from day one.
 
 ## Tools
-CDISC USDM · Apache Airflow · Python · AWS · Amazon S3 · Amazon Redshift · Jenkins
+CDISC USDM · Apache Airflow · Python · AWS · Amazon EMR · Amazon S3 · Amazon Redshift · Jenkins
 
 ## See also
 - [[smart-meter-lakehouse|Smart Meter Lakehouse]]
