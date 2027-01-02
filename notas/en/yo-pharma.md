@@ -10,9 +10,9 @@ origen: pagina
 # Pharma
 
 At EY I designed and built the model and the process that turn clinical studies into standard data, ready to share.
-I also built the AWS foundation of a platform that helps identify viruses in lab images.
+I also led the team that built on AWS the application that connects a lab with the AI models that look for viruses in its photos.
 
 See also:
 - [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: Clinical studies in one standard model
-- [[ml-platform-for-virus-images|ML Platform for Virus Images]]: A global pharmaceutical company
+- [[ml-platform-for-virus-images|ML Platform for Virus Images]]: From the microscope to the result
 - [[sales-data-warehouse|Sales Data Warehouse]]: From Excel by hand to a report that is already done

@@ -1,0 +1,18 @@
+- **My role**: technical lead and architect, with a team of 3 developers, for about 8 months in 2025. The design of the architecture and the solution was mine, and I reviewed everything: code, deployments and how it worked. I also ran the work plan and the sessions with the client.
+- **Who did what**: the company’s data scientists trained the models. My team built the application that connects them with the lab, and the infrastructure it runs on.
+- **How it was before**: the sample incubated for at least 7 days, and then a person checked it under the microscope and labeled it by hand.
+- **The goal**: to detect the presence of a virus in 4 days instead of 7 or more. That way the inventory of samples rotates faster and there are savings. It is the goal of the whole project, not a measurement. The time reduction comes from the models; my team built the application that makes it possible to use them from the lab.
+- **How the model reads a photo**: it divides the sample into quadrants, like a matrix, zooms in on each one and looks for signs. Each virus shows up in its own way: particles, color changes and others.
+- **What the model receives**: the photo and its data: type of microscope, zoom, virus ID and date of the photo. The data science team defined which ones were needed.
+- **How a photo is uploaded**: the lab’s software asks an API for permission (API Gateway and Lambda). The API answers with a temporary link, a presigned URL, and the photo goes straight to S3. Each link works for a single file and expires after the time we set. It is a safe way for an outside system to upload and read files without giving it access to the storage.
+- **What starts the process**: when the photo lands in S3, EventBridge sends an event with the plate ID and starts Step Functions.
+- **What Step Functions does**: it takes care of the order of the Lambdas: prepare the data, call the model once per photo, receive the answer, apply the rules and save. What fails goes to a separate queue (DLQ).
+- **The lab’s rules**: they say how many positives make a quadrant positive and how many quadrants make the plate positive. They were defined with the client and live in the Lambdas, not in the model.
+- **What Amazon RDS keeps**: the results by quadrant and by plate, the manual labels and the record of each run with its failures.
+- **Why RDS and not querying Databricks**: the lab checks results many times, and a transactional database answers more efficiently.
+- **How results are read**: with a second API, made like the first one. It also allows downloading the photos.
+- **The network**: the application, Databricks and the lab’s servers were in different accounts. They were joined with shared VPCs so the Lambdas could talk to the models. It was one of the biggest challenges, because of the security that companies of this size ask for.
+- **The other big challenge**: understanding the business rules and turning them into the steps of Step Functions.
+- **How it compares with a person**: the manual label is kept next to the model’s. That makes it possible to calculate how often each version of the model is right.
+- **What I would do differently**: have the business rules well defined before starting to build. They changed a lot during the project, and that means redoing work.
+- **How it is installed**: all the infrastructure is in Terraform.

@@ -16,6 +16,7 @@ origen: pagina
 - Cuando cada decisión cita su fuente, los huecos salen a la luz. ([[data-lake-assessment-for-energy|Assessment de data lake para energía]])
 - Los datos buenos no bastan si el negocio no los encuentra. ([[data-governance-for-a-fintech|Gobierno de datos para una fintech]])
 - Acordaría desde el primer día una sola forma de escribir el mapeo. El nuestro empezó en Excel, pasó a Markdown y terminó como código con versiones. El código debió llegar antes. ([[usdm-clinical-study-pipeline|Pipeline de estudios clínicos USDM]])
+- Tener las reglas bien definidas antes de empezar a construir. Las del laboratorio cambiaron mucho durante el proyecto, y cada cambio obligaba a rehacer trabajo. ([[ml-platform-for-virus-images|Plataforma de ML para imágenes de virus]])
 - Hay que proteger contra el borrado lo que duele perder. ([[multi-account-aws-landing-zone|Landing zone multicuenta en AWS]])
 - Hay que ensayar en casa antes de pedirle accesos al cliente. ([[finops-dashboards-on-aws|Tableros de FinOps en AWS]])
 - «Bloqueado» no es lo mismo que «fallido». Confundirlos culpa a la app de algo que no hizo. ([[app-testing-agent|Agente que prueba una app]])
