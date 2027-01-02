@@ -128,7 +128,7 @@ To put the text in order before turning it into vectors. When the sentences arri
 - **How a question works**: a model endpoint connects to the search, receives the passages that were found and answers with them.
 - **How precision was tested**: in several ways. One was unit tests: questions for which the right information was already known, to check if the search brought it.
 - **The hardest part**: to build, with Python and PySpark, custom vectors that reached the precision needed for the questions people asked.
-- **How far it went**: the team’s work was the pipeline. To show that it worked, a demo was made with Databricks Apps, where someone could ask and read the answer.
+- **How far it went**: the team’s work was the pipeline. To show that it worked, the team made a demo with Databricks Apps, where someone could ask and read the answer.
 - **What I learned**: the biggest challenge of a RAG is making the data coherent: cleaning it, keeping the context and putting the text in order before making the vectors.
 
 ## Tools

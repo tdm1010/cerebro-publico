@@ -18,6 +18,7 @@ origen: pagina
 - I would agree on a single way to write the mapping from the first day. Ours started in Excel, moved to Markdown and ended as code with versions. The code should have come earlier. ([[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]])
 - To have the rules well defined before building anything. The lab’s rules changed a lot during the project, and each change meant redoing work. ([[ml-platform-for-virus-images|ML Platform for Virus Images]])
 - To put the text in order before turning it into vectors. When the sentences arrive out of order, the model doesn’t understand what the document says. ([[rag-for-complex-documents|RAG for Complex Documents]])
+- To understand what each reading means before adding it up. If the rule is wrong, the total comes out wrong even if the process is fast. ([[smart-meter-lakehouse|Smart Meter Lakehouse]])
 - Protect from deletion what it would hurt to lose. ([[multi-account-aws-landing-zone|Multi-Account AWS Landing Zone]])
 - Rehearse at home before asking the client for access. ([[finops-dashboards-on-aws|FinOps Dashboards on AWS]])
 - “Blocked” isn’t the same as “failed”. Mixing them up blames the app for something it didn’t do. ([[app-testing-agent|App Testing Agent]])

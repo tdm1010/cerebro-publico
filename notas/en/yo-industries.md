@@ -12,5 +12,5 @@ Pharma, health, energy, credit and finance, consumer goods, e-commerce, pharmaci
 
 See also:
 - [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: Clinical studies in one standard model
-- [[smart-meter-lakehouse|Smart Meter Lakehouse]]: A US power company
+- [[smart-meter-lakehouse|Smart Meter Lakehouse]]: From a reading every 5 minutes to the consumption of each day
 - [[real-time-credit-scoring|Real-Time Credit Scoring]]: For people with no credit history

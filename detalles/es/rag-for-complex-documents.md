@@ -14,5 +14,5 @@
 - **Cómo se pregunta**: un model endpoint se conecta con la búsqueda, recibe los párrafos encontrados y contesta con ellos.
 - **Cómo se probó la precisión**: de varias maneras. Una fue con pruebas unitarias: preguntas de las que ya se sabía cuál era la información correcta, para revisar si la búsqueda la traía.
 - **Lo más complicado**: lograr con Python y PySpark una vectorización a la medida que llegara a la precisión necesaria para las preguntas que se hacían.
-- **Hasta dónde llegó**: el trabajo del equipo era el pipeline. Para mostrar que funcionaba se hizo un demo con Databricks Apps, donde se podía preguntar y leer la respuesta.
+- **Hasta dónde llegó**: el trabajo del equipo era el pipeline. Para mostrar que funcionaba el equipo hizo un demo con Databricks Apps, donde se podía preguntar y leer la respuesta.
 - **Qué aprendí**: el reto mayor de un RAG es darle coherencia a los datos: limpiar, conservar el contexto y ordenar el texto antes de hacer los vectores.

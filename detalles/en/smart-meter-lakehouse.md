@@ -1,0 +1,20 @@
+- **My role**: data engineer, part of a team. I designed the complete new pipeline and supported the old one while the new one was being built. It was my first project at EY, from December 2023 to October 2024.
+- **Whose data it is**: a company that sells electricity and gas. The name is confidential. Each home with a contract has a meter.
+- **What it is used for**: to calculate charges with the real consumption by hour and by day, and for the dashboards the business uses to decide.
+- **How it was before**: information was lost, the aggregations weren’t the ones the business needed and the processes took a long time, because they didn’t take advantage of Spark’s parallel processing.
+- **What a meter sends**: a loose value every 5 minutes. To be useful, it has to be turned into accumulated consumption.
+- **The types of meter**: some only measure consumption. Others are in homes with solar energy, which take from the grid and also give back. Each type has its own rules; separating the two directions is one of many.
+- **How the data arrives**: the company’s software leaves CSV files in S3, in the landing zone. Auto Loader takes each new file and controls which ones were already loaded.
+- **How often the data comes in**: the process is semi-streaming. The meters measure every 5 minutes, and Auto Loader runs every 4 hours and loads only the new files.
+- **The raw layer**: it keeps everything that arrives, without checking if it is repeated. It reached 3 billion rows, which made it heavy and hard to maintain.
+- **The bronze layer**: it keeps the 5-minute detail, but with unique readings. The merge with upsert starts here.
+- **How a reading is identified**: by the meter, the contract and the time it was measured. A meter can’t have two readings at the same moment.
+- **The silver layer**: it joins every 3 readings into a 15-minute total, with the rules of the business. It is also loaded with upsert.
+- **The gold layer**: it has the totals the business uses. It goes from 15 minutes to the hour, and from the hour to the day.
+- **What it is calculated with**: Spark SQL and PySpark, with many window functions to control the totals at each stage.
+- **The hardest part**: to understand the business rules, and to find where a number stopped matching. It was compared layer by layer and table by table. Sometimes the cause was an aggregation and sometimes the file had already arrived wrong; then it was reported.
+- **Maintaining the tables**: many times data had to be corrected in raw or in bronze. They were the hardest to touch, because they have the most rows.
+- **How changes were released**: with GitLab, both the code and the jobs. Releases to production were at night: correcting data, testing new versions of the pipeline, adding columns and moving data to new tables.
+- **The result**: the new pipeline finished successfully and the tickets for incorrect data dropped sharply. There is no public figure of how much.
+- **Recognition**: at the end I was named MVP collaborator of the project.
+- **What I learned**: with this project I improved in data engineering and data architecture. The first thing is to understand what each reading means, before adding it up.
