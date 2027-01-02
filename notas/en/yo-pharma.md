@@ -9,10 +9,10 @@ origen: pagina
 
 # Pharma
 
-At EY I built the process that turns clinical study documents into standard digital data in 3 to 6 minutes.
+At EY I designed and built the model and the process that turn clinical studies into standard data, ready to share.
 I also built the AWS foundation of a platform that helps identify viruses in lab images.
 
 See also:
-- [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: 3 to 6 minutes per study
+- [[usdm-clinical-study-pipeline|USDM Clinical Study Pipeline]]: Clinical studies in one standard model
 - [[ml-platform-for-virus-images|ML Platform for Virus Images]]: A global pharmaceutical company
 - [[sales-data-warehouse|Sales Data Warehouse]]: From Excel by hand to a report that is already done

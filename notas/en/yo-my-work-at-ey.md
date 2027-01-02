@@ -12,5 +12,5 @@ origen: pagina
 I design data, cloud and AI solutions for large pharma and energy companies, with teams in the US and India. Some of what I’ve done there:
 
 - **6** developers I guide
-- **3 to 6 min** to turn a clinical study into standard data
+- **100+** tables in the standard clinical study model I built
 - **Minutes** instead of 2 hours to explain a failure (proof of concept)
