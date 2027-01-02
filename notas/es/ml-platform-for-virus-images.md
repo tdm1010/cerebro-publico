@@ -40,7 +40,7 @@ Para saber si una muestra tenía virus, el laboratorio la dejaba incubar 7 días
 4. **EventBridge**
    - Llegó una foto (Evento): Cuando una foto cae en S3, manda un aviso con el ID del plato. Así se controla qué arranca y para qué foto. Sigue: Prepara la pregunta.
 5. **Step Functions**
-   - Prepara la pregunta (AWS Lambda): Junta lo que el modelo necesita saber además de la foto: tipo de microscopio, zoom, virus y fecha. Sigue: Llama al modelo.
+   - Prepara la pregunta (AWS Lambda): Junta lo que el modelo necesita saber además de la foto: tipo de microscopio, zoom, virus y fecha. Esa lista la definió el equipo de ciencia de datos. Sigue: Llama al modelo.
    - Llama al modelo (AWS Lambda): Hace una llamada por cada foto y espera la respuesta. Sigue: Busca el virus, Aparta lo que falla.
    - Aparta lo que falla (DLQ): Una cola aparte para lo que no se pudo procesar. Lo demás sigue su camino. Sigue: Registro de cada corrida.
    - Aplica las reglas (AWS Lambda): Cuenta los positivos de cada cuadrante y decide si el cuadrante es positivo. Luego hace lo mismo con el plato completo, y lo etiqueta. Sigue: Resultados.
@@ -66,7 +66,7 @@ Recibir, procesar y consultar son partes separadas. El modelo puede cambiar sin 
 
 ## Qué se decidió y por qué
 - **Módulos separados**: Recibir fotos, procesarlas y consultar resultados son partes separadas. El modelo puede cambiar sin tocar cómo manda sus fotos el laboratorio.
-- **Un enlace temporal para subir cada foto**: La foto va directo al almacén y no pasa por la API. El enlace solo sirve para esa foto y por un rato.
+- **Un enlace temporal para subir cada foto**: Es la forma segura de que un sistema externo suba y lea archivos en S3 por su cuenta. Cada enlace sirve para una sola foto y nosotros controlamos cuándo vence.
 - **Una base propia para los resultados**: El laboratorio consulta los resultados muchas veces. Leerlos de una base transaccional es más eficiente que preguntarle a Databricks cada vez.
 - **La etiqueta manual junto a la del modelo**: Guardar las dos permite compararlas y saber qué tanto acierta el modelo.
 
@@ -88,7 +88,10 @@ La red. La aplicación tenía que hablar con los modelos de Databricks y con los
 - **Terraform**: Instala todo desde código.
 
 ## Resultado
-El laboratorio puede mandar sus fotos desde el software que ya usa y recibir qué cuadrantes y qué platos salen positivos. El objetivo del proyecto era pasar de 7 días o más a 4, para que las muestras pasen menos tiempo guardadas.
+El laboratorio puede mandar sus fotos desde el software que ya usa y recibir qué cuadrantes y qué platos salen positivos. El objetivo de todo el proyecto era pasar de 7 días o más a 4. Esa reducción viene de los modelos; mi equipo construyó lo que permite usarlos desde el laboratorio.
+
+## Lo que aprendí
+Tener las reglas bien definidas antes de empezar a construir. Las del laboratorio cambiaron mucho durante el proyecto, y cada cambio obligaba a rehacer trabajo.
 
 ## El camino de una foto
 | Paso | Qué pasa | Dónde |
@@ -118,10 +121,10 @@ El laboratorio puede mandar sus fotos desde el software que ya usa y recibir qu�
 - **Mi papel**: líder técnico y arquitecto, con un equipo de 3 desarrolladores, durante unos 8 meses de 2025. El diseño de la arquitectura y de la solución fue mío, y revisé todo: código, despliegues y funcionamiento. También llevé el plan de trabajo y las sesiones con el cliente.
 - **Qué hizo cada quién**: los científicos de datos de la empresa entrenaron los modelos. Mi equipo construyó la aplicación que los conecta con el laboratorio y la infraestructura donde corre.
 - **Cómo era antes**: la muestra incubaba 7 días como mínimo, y después una persona la revisaba en el microscopio y la etiquetaba a mano.
-- **El objetivo**: detectar la presencia de virus en 4 días en lugar de 7 o más. Así rota más rápido el inventario de muestras y se ahorra. Es la meta del proyecto, no una medición.
+- **El objetivo**: detectar la presencia de virus en 4 días en lugar de 7 o más. Así rota más rápido el inventario de muestras y se ahorra. Es la meta de todo el proyecto, no una medición. La reducción de tiempo viene de los modelos; mi equipo hizo la aplicación que permite usarlos desde el laboratorio.
 - **Cómo lee el modelo una foto**: divide la muestra en cuadrantes, como una matriz, se acerca a cada uno y busca señales. Cada virus se nota a su manera: partículas, cambios de color y otras.
-- **Qué recibe el modelo**: la foto y sus datos: tipo de microscopio, zoom, ID del virus y fecha de la foto. Sin ellos no puede interpretarla bien.
-- **Cómo sube una foto**: el software del laboratorio le pide permiso a una API (API Gateway y Lambda). La API contesta con un enlace temporal, una URL prefirmada, y la foto va directo a S3.
+- **Qué recibe el modelo**: la foto y sus datos: tipo de microscopio, zoom, ID del virus y fecha de la foto. El equipo de ciencia de datos definió cuáles hacían falta.
+- **Cómo sube una foto**: el software del laboratorio le pide permiso a una API (API Gateway y Lambda). La API contesta con un enlace temporal, una URL prefirmada, y la foto va directo a S3. Cada enlace sirve para un solo archivo y vence en el tiempo que se le fija. Es una forma segura de que un sistema externo suba y lea archivos sin darle acceso al almacén.
 - **Qué arranca el proceso**: al caer la foto en S3, EventBridge manda un evento con el ID del plato y arranca Step Functions.
 - **Qué hace Step Functions**: cuida el orden de las Lambdas: preparar los datos, llamar al modelo una vez por foto, recibir la respuesta, aplicar las reglas y guardar. Lo que falla se va a una cola aparte (DLQ).
 - **Las reglas del laboratorio**: dicen cuántos positivos hacen positivo a un cuadrante y cuántos cuadrantes hacen positivo al plato. Se definieron con el cliente y viven en las Lambdas, no en el modelo.
@@ -131,6 +134,7 @@ El laboratorio puede mandar sus fotos desde el software que ya usa y recibir qu�
 - **La red**: la aplicación, Databricks y los servidores del laboratorio estaban en cuentas distintas. Se unieron con VPC compartidas para que las Lambdas hablaran con los modelos. Fue uno de los retos más grandes, por la seguridad que piden empresas de este tamaño.
 - **El otro reto grande**: entender las reglas del negocio y convertirlas en los pasos de Step Functions.
 - **Cómo se compara con una persona**: la etiqueta manual se guarda junto a la del modelo. Eso permite calcular qué tanto acierta cada versión del modelo.
+- **Qué haría distinto**: dejar las reglas del negocio bien definidas antes de empezar a construir. Cambiaron mucho durante el proyecto, y eso obliga a rehacer trabajo.
 - **Cómo se instala**: toda la infraestructura está en Terraform.
 
 ## Herramientas

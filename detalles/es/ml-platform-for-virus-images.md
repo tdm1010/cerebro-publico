@@ -1,10 +1,10 @@
 - **Mi papel**: líder técnico y arquitecto, con un equipo de 3 desarrolladores, durante unos 8 meses de 2025. El diseño de la arquitectura y de la solución fue mío, y revisé todo: código, despliegues y funcionamiento. También llevé el plan de trabajo y las sesiones con el cliente.
 - **Qué hizo cada quién**: los científicos de datos de la empresa entrenaron los modelos. Mi equipo construyó la aplicación que los conecta con el laboratorio y la infraestructura donde corre.
 - **Cómo era antes**: la muestra incubaba 7 días como mínimo, y después una persona la revisaba en el microscopio y la etiquetaba a mano.
-- **El objetivo**: detectar la presencia de virus en 4 días en lugar de 7 o más. Así rota más rápido el inventario de muestras y se ahorra. Es la meta del proyecto, no una medición.
+- **El objetivo**: detectar la presencia de virus en 4 días en lugar de 7 o más. Así rota más rápido el inventario de muestras y se ahorra. Es la meta de todo el proyecto, no una medición. La reducción de tiempo viene de los modelos; mi equipo hizo la aplicación que permite usarlos desde el laboratorio.
 - **Cómo lee el modelo una foto**: divide la muestra en cuadrantes, como una matriz, se acerca a cada uno y busca señales. Cada virus se nota a su manera: partículas, cambios de color y otras.
-- **Qué recibe el modelo**: la foto y sus datos: tipo de microscopio, zoom, ID del virus y fecha de la foto. Sin ellos no puede interpretarla bien.
-- **Cómo sube una foto**: el software del laboratorio le pide permiso a una API (API Gateway y Lambda). La API contesta con un enlace temporal, una URL prefirmada, y la foto va directo a S3.
+- **Qué recibe el modelo**: la foto y sus datos: tipo de microscopio, zoom, ID del virus y fecha de la foto. El equipo de ciencia de datos definió cuáles hacían falta.
+- **Cómo sube una foto**: el software del laboratorio le pide permiso a una API (API Gateway y Lambda). La API contesta con un enlace temporal, una URL prefirmada, y la foto va directo a S3. Cada enlace sirve para un solo archivo y vence en el tiempo que se le fija. Es una forma segura de que un sistema externo suba y lea archivos sin darle acceso al almacén.
 - **Qué arranca el proceso**: al caer la foto en S3, EventBridge manda un evento con el ID del plato y arranca Step Functions.
 - **Qué hace Step Functions**: cuida el orden de las Lambdas: preparar los datos, llamar al modelo una vez por foto, recibir la respuesta, aplicar las reglas y guardar. Lo que falla se va a una cola aparte (DLQ).
 - **Las reglas del laboratorio**: dicen cuántos positivos hacen positivo a un cuadrante y cuántos cuadrantes hacen positivo al plato. Se definieron con el cliente y viven en las Lambdas, no en el modelo.
@@ -14,4 +14,5 @@
 - **La red**: la aplicación, Databricks y los servidores del laboratorio estaban en cuentas distintas. Se unieron con VPC compartidas para que las Lambdas hablaran con los modelos. Fue uno de los retos más grandes, por la seguridad que piden empresas de este tamaño.
 - **El otro reto grande**: entender las reglas del negocio y convertirlas en los pasos de Step Functions.
 - **Cómo se compara con una persona**: la etiqueta manual se guarda junto a la del modelo. Eso permite calcular qué tanto acierta cada versión del modelo.
+- **Qué haría distinto**: dejar las reglas del negocio bien definidas antes de empezar a construir. Cambiaron mucho durante el proyecto, y eso obliga a rehacer trabajo.
 - **Cómo se instala**: toda la infraestructura está en Terraform.
